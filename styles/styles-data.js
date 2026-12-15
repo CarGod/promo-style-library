@@ -2358,14 +2358,7 @@ window.PROMO_STYLE_LIBRARY = {
         "赛博城市探索与多人模式揭晓",
         "游戏展发布会与资料片首曝"
       ],
-      "demo": {
-        "title": "租号王 · 赛博电竞风实拍样片",
-        "subtitle": "1080p 60fps · 战术黄硬切与 3A HUD",
-        "video": "demos/zuhaowang-promo.mp4",
-        "poster": "demos/zuhaowang-promo-poster.jpg",
-        "duration": "19.8s",
-        "button_label": "查看 赛博电竞风 配方"
-      },
+      "demo": null,
       "order_prompt": "请使用 promo-style-library 的 `cyberpunk-aaa` 风格，为【游戏名称】制作 20 秒 1080p 60fps 宣传片。突出【核心玩法】、【视觉亮点】、【平台与发行信息】，落版【一句话 Slogan】。按 `styles/cyberpunk-aaa.json` 的五幕分镜表现高能战术黄切入暗色 HUD，准星框定虚构城市场景，数据流短暂错位。用 Google Flow Music 生成 132 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
     },
     {

@@ -11,7 +11,7 @@
 
 - **26 套跨行业大品牌风格配方 (`styles/`)**：覆盖科技硬件、SaaS / AI / 开发者工具、消费教育游戏化、时尚生活方式、强节奏潮流广告、奢品与服装高定、游戏行业、艺术与电影叙事八大类。每套配方均包含精准 Hex 色板、字体体系、GPU 无卡顿缓动参数、5 幕分镜结构、英文配乐 Prompt、推荐 BPM 与一键下单口令。
 - **零外部依赖可视化画廊 (`index.html`)**：支持分类筛选与关键词搜索；每张卡片内建实时 CSS / SVG 微型动态预览舞台；点击卡片打开详情抽屉即可复制色板、Music Prompt 与 Agent 口令。
-- **实拍成片样片 (`demos/`)**：内置 `v2.0.0` 旗舰代表作 **《云织 · 60 秒电影院级品牌大片》**（融合历史实拍胶片、AI 透明分层、原生 60fps 排版与 Google Flow Music + 物理建模音效），以及 `apple-keynote`、`duolingo-launch`、`cyberpunk-aaa`、`ghibli-pastoral` 共五支 1080p 60fps HyperFrames 实机渲染成片，可直接在画廊播放验看。
+- **实拍成片样片 (`demos/`)**：内置 `v2.0.0` 旗舰代表作 **《云织 · 60 秒电影院级品牌大片》**（融合历史实拍胶片、AI 透明分层、原生 60fps 排版与 Google Flow Music + 物理建模音效），以及 `apple-keynote`、`duolingo-launch`、`ghibli-pastoral` 共四支 1080p 60fps HyperFrames 实机渲染成片，可直接在画廊播放验看。
 - **电影级四层混合编排协议 (`v2.0.0`)**：从 `SKILL.md` 到工具链完整沉淀电影级多媒材混合制作方法论——真实视频片段层（跨时代胶片/4K 滤镜递进）+ AI 透明分层层（`scripts/chroma-unmix.py`）+ 原生 HTML/CSS/SVG 60fps 排版动效层 + Google Flow Music (`Lyria 3.5`) 与物理建模音效母带层，由共享毫秒级 `cue-sheet` 精准驱动。
 - **开箱即用的标准 Agent Skill (`SKILL.md`)**：可直接接入 Claude Code、Codex、Antigravity、Cindy 等支持 `SKILL.md` 规范的 AI Agent，内置统一的 60fps 节拍锁帧工作流、四层多媒材混合编排规范与工程红线。
 
@@ -41,7 +41,7 @@
 | 奢品与服装高定 | `jacquemus-sunlit` | 南法阳光先锋时装 · Jacquemus Sunlit | 120 | — |
 | 游戏行业 | `hoyoverse-anime` | 米哈游 · 二次元旗舰手游大片 · HoYoverse Anime | 120 | — |
 | 游戏行业 | `supercell-arcade` | Supercell · 休闲竞技手游爆发风 · Supercell Arcade | 144 | — |
-| 游戏行业 | `cyberpunk-aaa` | PC 3A 科幻 · 战术射击发布会 · Cyberpunk AAA | 132 | Live Demo |
+| 游戏行业 | `cyberpunk-aaa` | PC 3A 科幻 · 战术射击发布会 · Cyberpunk AAA | 132 | — |
 | 游戏行业 | `nintendo-direct` | 任天堂 · 主机游戏直面会 · Nintendo Direct | 108 | — |
 | 艺术与电影叙事 | `little-prince-storybook` | 小王子 · 星空绘本童话 · Little Prince Storybook | 72 | — |
 | 艺术与电影叙事 | `ghibli-pastoral` | 宫崎骏 / 吉卜力 · 治愈系手绘动画 · Ghibli Pastoral | 84 | Live Demo |
@@ -188,7 +188,7 @@ promo-style-library/
 │   ├── styles.json     # Master catalog of all 26 style recipes
 │   ├── styles-data.js  # Browser bundle mirror for offline / GitHub Pages
 │   └── <style_id>.json # Individual structured style recipe files
-├── demos/              # Flagship v2.0.0 60s cinema film + 4x 1080p 60fps showcase MP4s & posters
+├── demos/              # Flagship v2.0.0 60s cinema film + 3x 1080p 60fps showcase MP4s & posters
 ├── README.md
 └── LICENSE             # MIT
 ```

@@ -1711,8 +1711,8 @@
 
     .showcase-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
     }
 
     .showcase-card {
@@ -1742,8 +1742,8 @@
     .showcase-info {
       padding: 18px 20px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      align-items: flex-start;
       gap: 14px;
       flex: 1;
     }
@@ -1753,15 +1753,17 @@
     }
 
     .showcase-info .btn-pill {
+      margin-top: auto;
       flex-shrink: 0;
       white-space: nowrap;
     }
 
     .showcase-info h3 {
       font-family: var(--font-display);
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 650;
-      margin-bottom: 3px;
+      line-height: 1.4;
+      margin-bottom: 4px;
     }
 
     .showcase-info p {
@@ -2229,6 +2231,12 @@
       }
     }
 
+    @media (max-width: 980px) {
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 760px) {
       .container {
         padding: 0 16px;
@@ -2395,7 +2403,7 @@
             <span>GPU 丝滑红线</span>
           </div>
           <div class="meta-stat">
-            <strong>5</strong>
+            <strong>4</strong>
             <span>实拍高清样片</span>
           </div>
         </div>
@@ -2420,7 +2428,7 @@
       <div class="section-header">
         <div>
           <h2>实拍成片样片</h2>
-          <p>顶部为 v2.0.0 旗舰代表作《云织 60 秒电影院级大片》（真实胶片蒙太奇 + AI 透明分层 + 原生排版 + Lyria 3.5 &amp; 物理音效），下方四支 1080p 60fps 样片同步覆盖原生向量与透明分层工艺，均可直接播放验看。</p>
+          <p>顶部为 v2.0.0 旗舰代表作《云织 60 秒电影院级大片》（真实胶片蒙太奇 + AI 透明分层 + 原生排版 + Lyria 3.5 &amp; 物理音效），下方三支 1080p 60fps 样片同步覆盖原生向量与透明分层工艺，均可直接播放验看。</p>
         </div>
       </div>
       <div class="showcase-featured" id="showcaseFeatured"></div>
