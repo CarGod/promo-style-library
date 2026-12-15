@@ -1,8 +1,9 @@
 {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "style_count": 26,
   "updated_at": "2026-12-15",
   "changelog": [
+    "Preserve the full preview and mobile copy button height in scrollable recipe drawers.",
     "Add Cinema & Art with four original animated previews and five-act recipes for storybooks, pastoral animation, epic trailers and isometric architecture."
   ]
 }

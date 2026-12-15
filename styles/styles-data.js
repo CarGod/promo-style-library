@@ -1,6 +1,6 @@
 // Auto-generated from styles/styles.json — keep in sync.
 window.PROMO_STYLE_LIBRARY = {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "updated_at": "2026-12-15",
   "categories": [
     {

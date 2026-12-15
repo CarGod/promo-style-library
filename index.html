@@ -1773,6 +1773,11 @@
       gap: 26px;
     }
 
+    .drawer-content > * {
+      flex: none;
+      min-width: 0;
+    }
+
     .drawer-stage {
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -2235,6 +2240,7 @@
 
       .btn-order,
       .btn-secondary {
+        flex: none;
         width: 100%;
       }
     }
@@ -2362,7 +2368,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./styles/styles-data.js?v=1.4.0"></script>
+  <script src="./styles/styles-data.js?v=1.4.1"></script>
   <script>
     (function () {
       const state = {
