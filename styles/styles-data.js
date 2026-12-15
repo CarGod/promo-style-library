@@ -1,6 +1,6 @@
 // Auto-generated from styles/styles.json — keep in sync.
 window.PROMO_STYLE_LIBRARY = {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "updated_at": "2026-12-15",
   "categories": [
     {
@@ -148,7 +148,7 @@ window.PROMO_STYLE_LIBRARY = {
       ],
       "demo": {
         "title": "LayQ 视觉排版工具 · 苹果发布会风实拍样片",
-        "subtitle": "1080p 60fps · HyperFrames 实机渲染 + 节拍锁帧",
+        "subtitle": "1080p 60fps · HyperFrames 节拍锁帧",
         "video": "demos/layq-apple-keynote-promo.mp4",
         "poster": "demos/layq-apple-keynote-poster.jpg",
         "duration": "19.5s"
@@ -698,8 +698,8 @@ window.PROMO_STYLE_LIBRARY = {
         "小红书、抖音、App Store 预览视频等高点击率投放场景"
       ],
       "demo": {
-        "title": "翻翻背单词 · 多邻国活力风实拍样片",
-        "subtitle": "1080p 60fps · 3D 触感按钮 + 扇形闪卡阵实机渲染",
+        "title": "翻翻词卡 · 多邻国活力风实拍样片",
+        "subtitle": "1080p 60fps · 3D 触感按钮与扇形闪卡",
         "video": "demos/fanfan-duo-launch-promo.mp4",
         "poster": "demos/fanfan-duo-launch-poster.jpg",
         "duration": "19.5s"

@@ -106,7 +106,7 @@
   ],
   "demo": {
     "title": "LayQ 视觉排版工具 · 苹果发布会风实拍样片",
-    "subtitle": "1080p 60fps · HyperFrames 实机渲染 + 节拍锁帧",
+    "subtitle": "1080p 60fps · HyperFrames 节拍锁帧",
     "video": "demos/layq-apple-keynote-promo.mp4",
     "poster": "demos/layq-apple-keynote-poster.jpg",
     "duration": "19.5s"

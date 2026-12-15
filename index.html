@@ -1538,7 +1538,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .showcase-info > div {
+      min-width: 0;
+    }
+
+    .showcase-info .btn-pill {
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .showcase-info h3 {
@@ -1980,6 +1989,22 @@
     }
 
     /* Responsive */
+    @media (max-width: 1199px) {
+      .showcase-info {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .showcase-info h3 {
+        font-size: 15px;
+        text-wrap: balance;
+      }
+
+      .showcase-info .btn-pill {
+        margin-top: auto;
+      }
+    }
+
     @media (max-width: 1080px) {
       .gallery-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2208,7 +2233,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./styles/styles-data.js?v=1.1.0"></script>
+  <script src="./styles/styles-data.js?v=1.1.1"></script>
   <script>
     (function () {
       const state = {
