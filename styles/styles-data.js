@@ -1,6 +1,6 @@
 // Auto-generated from styles/styles.json — keep in sync.
 window.PROMO_STYLE_LIBRARY = {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "updated_at": "2026-12-15",
   "categories": [
     {
@@ -42,6 +42,11 @@ window.PROMO_STYLE_LIBRARY = {
       "id": "gaming",
       "name_zh": "游戏行业",
       "name_en": "Gaming"
+    },
+    {
+      "id": "cinema-art",
+      "name_zh": "艺术与电影叙事",
+      "name_en": "Cinema & Art"
     }
   ],
   "styles": [
@@ -2454,6 +2459,442 @@ window.PROMO_STYLE_LIBRARY = {
       ],
       "demo": null,
       "order_prompt": "请使用 promo-style-library 的 `nintendo-direct` 风格，为【游戏名称】制作 20 秒 1080p 60fps 宣传片。突出【核心玩法】、【视觉亮点】、【平台与发行信息】，落版【一句话 Slogan】。按 `styles/nintendo-direct.json` 的五幕分镜表现白底红色横拉转场，玩法标签跟随实机镜头依次就位。用 Google Flow Music 生成 108 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+    },
+    {
+      "id": "little-prince-storybook",
+      "name_zh": "小王子 · 星空绘本童话",
+      "name_en": "Little Prince Storybook",
+      "category": "cinema-art",
+      "category_zh": "艺术与电影叙事",
+      "tagline": "午夜蓝里星尘明灭，金色弧线勾出 B612，一朵玫瑰在地平线上轻轻摇曳",
+      "tone": "亲密、温柔，像睡前翻到一张写着远方来信的插页",
+      "mode": "dark",
+      "palette": [
+        {
+          "role": "午夜星空蓝",
+          "name": "Midnight Sky",
+          "hex": "#1B2845"
+        },
+        {
+          "role": "暖金麦田黄",
+          "name": "Wheat Gold",
+          "hex": "#F2C14E"
+        },
+        {
+          "role": "玫瑰红",
+          "name": "Rose Red",
+          "hex": "#D94E4E"
+        },
+        {
+          "role": "纸页白",
+          "name": "Book Ivory",
+          "hex": "#FFF2CF"
+        },
+        {
+          "role": "暮色蓝",
+          "name": "Twilight Blue",
+          "hex": "#324D78"
+        },
+        {
+          "role": "橄榄叶",
+          "name": "Olive Leaf",
+          "hex": "#9DAF7A"
+        }
+      ],
+      "typography": {
+        "display": "Georgia Italic / Kaiti SC Regular，手写感标题",
+        "body": "Songti SC / Georgia Regular",
+        "mono": "Menlo 标记星球编号与页码",
+        "hierarchy": "用弧线分隔夜空和地面，标题留在星尘稀疏的一侧，每页一句话"
+      },
+      "motion": {
+        "easing_primary": "cubic-bezier(0.37, 0, 0.26, 1)",
+        "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "duration_range": "0.72s – 0.90s",
+        "stagger": "110ms – 150ms",
+        "signature_moves": [
+          "两组星光轮流淡亮",
+          "沿星球弧线平移镜头，玫瑰从远景进入近景",
+          "花茎以根部为支点偏转三度，末尾回到静止"
+        ],
+        "anti_jank_rules": [
+          "星点按明暗分组，使用固定矢量路径",
+          "纸纹预先烘焙，整页淡入时不更新噪点",
+          "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+        ]
+      },
+      "storyboard": [
+        {
+          "act": "Act 1",
+          "title": "来信",
+          "time": "0.00s – 3.33s",
+          "goal": "午夜蓝画面留出一角，一颗金星亮起，钢琴只弹一个音"
+        },
+        {
+          "act": "Act 2",
+          "title": "小小世界",
+          "time": "3.33s – 6.67s",
+          "goal": "星光滑到地平线，勾出小星球的弧度与手写编号"
+        },
+        {
+          "act": "Act 3",
+          "title": "照料",
+          "time": "6.67s – 13.33s",
+          "goal": "镜头停在玫瑰旁，一滴水顺着花瓣落下，映出想介绍的物件"
+        },
+        {
+          "act": "Act 4",
+          "title": "回信",
+          "time": "13.33s – 16.67s",
+          "goal": "物件的轮廓变成信封上的小印章，八音盒接过旋律"
+        },
+        {
+          "act": "Act 5",
+          "title": "晚安",
+          "time": "16.67s – 20.00s",
+          "goal": "镜头退远，星球缩成句点，纸白色片名与寄语停留到尾音消失"
+        }
+      ],
+      "music": {
+        "genre": "Felt Piano / Music Box",
+        "bpm": 72,
+        "energy": "从安静的独奏过渡到近在耳边的八音盒，再轻轻收住",
+        "prompt": "20-second instrumental in 4/4 at 72 BPM, 6 bars. Write an original bedtime miniature. Let one felt piano note ring out in bar 1, then answer it with a soft broken chord. Add sparse music box chimes over bars 3–4. Hand the melody to the chimes in bar 5 and let a final piano harmonic fade in bar 6. No vocals."
+      },
+      "use_cases": [
+        "绘本出版与亲子阅读",
+        "纪念日礼物与手写书信",
+        "星空主题公益短片与品牌故事"
+      ],
+      "demo": null,
+      "order_prompt": "请使用 promo-style-library 的 `little-prince-storybook` 风格，为【作品名称】制作 20 秒 1080p 60fps 宣传片。突出【叙事主题】、【关键意象】、【情绪转折】，落版【一句话 Slogan】。按 `styles/little-prince-storybook.json` 的五幕分镜表现午夜蓝里星尘明灭，金色弧线勾出 B612，一朵玫瑰在地平线上轻轻摇曳。用 Google Flow Music 生成 72 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+    },
+    {
+      "id": "ghibli-pastoral",
+      "name_zh": "宫崎骏 / 吉卜力 · 治愈系手绘动画",
+      "name_en": "Ghibli Pastoral",
+      "category": "cinema-art",
+      "category_zh": "艺术与电影叙事",
+      "tagline": "夏日积雨云在远山上缓缓漂移，风沿草坡吹来，光斑越过屋顶和田埂",
+      "tone": "清新、舒展，让一阵风串起午后乡间的细小变化",
+      "mode": "light",
+      "palette": [
+        {
+          "role": "夏日晴空蓝",
+          "name": "Summer Sky",
+          "hex": "#4A90D9"
+        },
+        {
+          "role": "积雨云暖白",
+          "name": "Cloud Cream",
+          "hex": "#FFFDF7"
+        },
+        {
+          "role": "青草绿",
+          "name": "Meadow Green",
+          "hex": "#6BAA75"
+        },
+        {
+          "role": "远山青",
+          "name": "Distant Ridge",
+          "hex": "#427F83"
+        },
+        {
+          "role": "日照浅绿",
+          "name": "Sunlit Grass",
+          "hex": "#D4E99A"
+        },
+        {
+          "role": "瓦片红",
+          "name": "Clay Tile",
+          "hex": "#C86649"
+        }
+      ],
+      "typography": {
+        "display": "Kaiti SC / Georgia Regular，用轻松的手写笔触",
+        "body": "PingFang SC / Hiragino Sans Regular",
+        "mono": "Menlo Light 标注时间与地点",
+        "hierarchy": "片名放在天空的整块蓝色留白，地平线低于中心，保留屋顶轮廓"
+      },
+      "motion": {
+        "easing_primary": "cubic-bezier(0.42, 0, 0.58, 1)",
+        "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "duration_range": "0.70s – 0.90s",
+        "stagger": "120ms – 160ms",
+        "signature_moves": [
+          "云底与云顶整体慢移，保持积雨云体积",
+          "远山、草坡与前景分三层错速跟拍",
+          "浅色光斑沿草坡掠过，草叶延迟半拍偏转"
+        ],
+        "anti_jank_rules": [
+          "将手绘云团与阴影合为一层，避免逐帧模糊",
+          "固定草叶根部，大片草地只使用两组轻量变换",
+          "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+        ]
+      },
+      "storyboard": [
+        {
+          "act": "Act 1",
+          "title": "午后",
+          "time": "0.00s – 2.86s",
+          "goal": "从檐下一片摇动的叶影抬头，看到晴空和积雨云"
+        },
+        {
+          "act": "Act 2",
+          "title": "山路",
+          "time": "2.86s – 8.57s",
+          "goal": "沿弯曲田埂向前，远山缓移，红瓦屋从坡后出现"
+        },
+        {
+          "act": "Act 3",
+          "title": "一阵风",
+          "time": "8.57s – 11.43s",
+          "goal": "草尖朝同一方向弯下，光斑落到窗台上的主物件"
+        },
+        {
+          "act": "Act 4",
+          "title": "日常",
+          "time": "11.43s – 17.14s",
+          "goal": "跟随打开的窗扇切进室内，用两个生活细节展示物件的用途"
+        },
+        {
+          "act": "Act 5",
+          "title": "归家",
+          "time": "17.14s – 20.00s",
+          "goal": "回到草坡远景，弦乐收束，在蓝天留白处落下片名"
+        }
+      ],
+      "music": {
+        "genre": "Pastoral Chamber / Piano & Strings",
+        "bpm": 84,
+        "energy": "钢琴带出轻快步伐，中提琴和小提琴在风起时接续",
+        "prompt": "20-second instrumental in 4/4 at 84 BPM, 7 bars. Compose an original summer vignette. Begin with a warm upright piano pickup. Add pizzicato viola and a lilting left hand in bars 2–3. Let a flute trace the breeze in bar 4, then bring in soft legato strings for bars 5–6. Return to solo piano for bar 7. No vocals."
+      },
+      "use_cases": [
+        "乡村旅行与夏日文旅",
+        "独立动画与自然教育",
+        "生活器物、家居与食品短片"
+      ],
+      "demo": null,
+      "order_prompt": "请使用 promo-style-library 的 `ghibli-pastoral` 风格，为【作品名称】制作 20 秒 1080p 60fps 宣传片。突出【叙事主题】、【关键意象】、【情绪转折】，落版【一句话 Slogan】。按 `styles/ghibli-pastoral.json` 的五幕分镜表现夏日积雨云在远山上缓缓漂移，风沿草坡吹来，光斑越过屋顶和田埂。用 Google Flow Music 生成 84 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+    },
+    {
+      "id": "hollywood-imax",
+      "name_zh": "好莱坞 IMAX · 史诗大片预告片",
+      "name_en": "Hollywood IMAX",
+      "category": "cinema-art",
+      "category_zh": "艺术与电影叙事",
+      "tagline": "2.39:1 宽银幕里青橙光束在山脊交汇，大字距金属标题随低频缓缓显影",
+      "tone": "先静后响，远景建立尺度，重拍把注意力收回片名",
+      "mode": "dark",
+      "palette": [
+        {
+          "role": "深夜青黑",
+          "name": "Night Carbon",
+          "hex": "#0A1118"
+        },
+        {
+          "role": "地平线橙",
+          "name": "Horizon Ember",
+          "hex": "#E07A2F"
+        },
+        {
+          "role": "冰川青",
+          "name": "Glacier Cyan",
+          "hex": "#38BDF8"
+        },
+        {
+          "role": "金属浅金",
+          "name": "Brushed Gold",
+          "hex": "#D1B57E"
+        },
+        {
+          "role": "银色高光",
+          "name": "Silver Light",
+          "hex": "#E6EEF3"
+        },
+        {
+          "role": "遮幅黑",
+          "name": "Letterbox Black",
+          "hex": "#000000"
+        }
+      ],
+      "typography": {
+        "display": "Trajan Pro / Georgia / Songti SC Semibold，英文大写字距 0.20em",
+        "body": "Helvetica Neue / PingFang SC Medium",
+        "mono": "Menlo 标注章节或日期",
+        "hierarchy": "成片使用 16:9 容器与居中 2.39:1 画窗，标题与日期留在有效画面内，左右各留 8%"
+      },
+      "motion": {
+        "easing_primary": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "duration_range": "0.65s – 0.85s",
+        "stagger": "90ms – 120ms",
+        "signature_moves": [
+          "黑场抬起青色天际光，前景山脊缓推",
+          "橙色逆光随铜管从山口展开",
+          "预绘金属字由 96% 推至原大，亮度随整体透明度提升"
+        ],
+        "anti_jank_rules": [
+          "遮幅上下对称且全程固定，禁用逐帧裁切计算",
+          "预制标题渐变与镜头光晕，禁用发光滤镜动画",
+          "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+        ]
+      },
+      "storyboard": [
+        {
+          "act": "Act 1",
+          "title": "远雷",
+          "time": "0.00s – 2.50s",
+          "goal": "在固定遮幅内，从黑场露出一条青蓝山脊，低频先于画面出现"
+        },
+        {
+          "act": "Act 2",
+          "title": "尺度",
+          "time": "2.50s – 7.50s",
+          "goal": "一道橙色逆光照亮山口，渺小的前景标记交代空间尺度"
+        },
+        {
+          "act": "Act 3",
+          "title": "逼近",
+          "time": "7.50s – 12.50s",
+          "goal": "从地貌全景切到主体的金属表面，重拍之间留出一次短暂停顿"
+        },
+        {
+          "act": "Act 4",
+          "title": "揭名",
+          "time": "12.50s – 17.50s",
+          "goal": "铜管齐奏，主体退入剪影，宽字距片名从暗处浮出"
+        },
+        {
+          "act": "Act 5",
+          "title": "余震",
+          "time": "17.50s – 20.00s",
+          "goal": "保留片名与已确认的日期，最后一击后让混响自然衰减"
+        }
+      ],
+      "music": {
+        "genre": "Epic Hybrid Orchestra / Low Brass",
+        "bpm": 96,
+        "energy": "从单一低音脉冲累积到铜管齐奏，尾部保留空间感",
+        "prompt": "20-second instrumental in 4/4 at 96 BPM, 8 bars. Start with sub bass and a distant bowed drone. Introduce slow bass trombone swells in bars 2–3. Alternate deep drums and restrained string ostinatos through bars 4–5. Leave a short breath before a broad brass theme in bars 6–7. Finish with one impact and a long decay. No vocals."
+      },
+      "use_cases": [
+        "院线概念预告与科幻短片",
+        "大型展览与品牌开场",
+        "自然地理、汽车和旗舰硬件揭幕"
+      ],
+      "demo": null,
+      "order_prompt": "请使用 promo-style-library 的 `hollywood-imax` 风格，为【作品名称】制作 20 秒 1080p 60fps 宣传片。突出【叙事主题】、【关键意象】、【情绪转折】，落版【一句话 Slogan】。按 `styles/hollywood-imax.json` 的五幕分镜表现2.39:1 宽银幕里青橙光束在山脊交汇，大字距金属标题随低频缓缓显影。用 Google Flow Music 生成 96 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+    },
+    {
+      "id": "monument-valley-iso",
+      "name_zh": "纪念碑谷 · 等距几何建筑美学",
+      "name_en": "Monument Valley Isometric",
+      "category": "cinema-art",
+      "category_zh": "艺术与电影叙事",
+      "tagline": "柔雾粉衬托薄荷青塔楼，珊瑚橙机关转过四分之一圈，光影沿等距阶梯移动",
+      "tone": "安静、有秩序，留出时间让观众看清空间如何重新连接",
+      "mode": "light",
+      "palette": [
+        {
+          "role": "莫兰迪柔雾粉",
+          "name": "Misty Rose",
+          "hex": "#EAC9CF"
+        },
+        {
+          "role": "薄荷青",
+          "name": "Soft Mint",
+          "hex": "#91CFC4"
+        },
+        {
+          "role": "珊瑚橙",
+          "name": "Coral Turn",
+          "hex": "#ED866B"
+        },
+        {
+          "role": "石膏白",
+          "name": "Plaster",
+          "hex": "#FFF4DD"
+        },
+        {
+          "role": "阴影青",
+          "name": "Muted Teal",
+          "hex": "#548F96"
+        },
+        {
+          "role": "远景藕紫",
+          "name": "Mauve Shadow",
+          "hex": "#AE8FA7"
+        }
+      ],
+      "typography": {
+        "display": "Avenir Next / Futura Medium，字距 0.14em",
+        "body": "PingFang SC / Avenir Next Regular",
+        "mono": "Menlo Light 标注层级编号",
+        "hierarchy": "等距轴线相对水平线倾斜 30 度，主体围绕画面中心，章节字标置于空白角落"
+      },
+      "motion": {
+        "easing_primary": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "duration_range": "0.70s – 0.90s",
+        "stagger": "100ms – 130ms",
+        "signature_moves": [
+          "阶梯按高度由低到高依次出现",
+          "在水平面内旋转机关，再投影到等距坐标",
+          "旋转结束后让塔楼投影缓慢淡移"
+        ],
+        "anti_jank_rules": [
+          "将阶梯与侧墙绘制成静态矢量组",
+          "转台只改变局部旋转角度，静态投影矩阵不参与逐帧计算",
+          "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+        ]
+      },
+      "storyboard": [
+        {
+          "act": "Act 1",
+          "title": "起点",
+          "time": "0.00s – 4.44s",
+          "goal": "柔雾粉背景里升起一小块薄荷色平台，单音标记空间原点"
+        },
+        {
+          "act": "Act 2",
+          "title": "拾级",
+          "time": "4.44s – 8.89s",
+          "goal": "台阶依次接到塔楼，镜头保持平行投影，观众能看清每一级落差"
+        },
+        {
+          "act": "Act 3",
+          "title": "转向",
+          "time": "8.89s – 13.33s",
+          "goal": "珊瑚色机关缓慢转过九十度，原先错开的路径接通"
+        },
+        {
+          "act": "Act 4",
+          "title": "抵达",
+          "time": "13.33s – 17.78s",
+          "goal": "光点沿新路径到达高台，塔影移开露出主物件"
+        },
+        {
+          "act": "Act 5",
+          "title": "静观",
+          "time": "17.78s – 20.00s",
+          "goal": "画面停在完整建筑轮廓，让片名和极短寄语接替最后一个合成器音符"
+        }
+      ],
+      "music": {
+        "genre": "Ambient Electronica / Glass Mallets",
+        "bpm": 108,
+        "energy": "稀疏的玻璃敲击标记每次机械转动，柔和长音维持空间",
+        "prompt": "20-second instrumental in 4/4 at 108 BPM, 9 bars. Use spacious half-time phrasing. Start with two glass mallet notes over a soft sine pad. Add muted plucks on alternate beats in bars 3–4. Pan a quiet granular chord through bars 5–6 as the mechanism turns. Resolve on a clear bell in bar 7 and let the pad dissolve by bar 9. No vocals."
+      },
+      "use_cases": [
+        "等距建筑与空间设计展",
+        "独立解谜游戏与互动艺术",
+        "创意工具和模块化产品说明"
+      ],
+      "demo": null,
+      "order_prompt": "请使用 promo-style-library 的 `monument-valley-iso` 风格，为【作品名称】制作 20 秒 1080p 60fps 宣传片。突出【叙事主题】、【关键意象】、【情绪转折】，落版【一句话 Slogan】。按 `styles/monument-valley-iso.json` 的五幕分镜表现柔雾粉衬托薄荷青塔楼，珊瑚橙机关转过四分之一圈，光影沿等距阶梯移动。用 Google Flow Music 生成 108 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
     }
   ]
 };

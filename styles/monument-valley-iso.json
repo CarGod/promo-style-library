@@ -1,0 +1,109 @@
+{
+  "id": "monument-valley-iso",
+  "name_zh": "纪念碑谷 · 等距几何建筑美学",
+  "name_en": "Monument Valley Isometric",
+  "category": "cinema-art",
+  "category_zh": "艺术与电影叙事",
+  "tagline": "柔雾粉衬托薄荷青塔楼，珊瑚橙机关转过四分之一圈，光影沿等距阶梯移动",
+  "tone": "安静、有秩序，留出时间让观众看清空间如何重新连接",
+  "mode": "light",
+  "palette": [
+    {
+      "role": "莫兰迪柔雾粉",
+      "name": "Misty Rose",
+      "hex": "#EAC9CF"
+    },
+    {
+      "role": "薄荷青",
+      "name": "Soft Mint",
+      "hex": "#91CFC4"
+    },
+    {
+      "role": "珊瑚橙",
+      "name": "Coral Turn",
+      "hex": "#ED866B"
+    },
+    {
+      "role": "石膏白",
+      "name": "Plaster",
+      "hex": "#FFF4DD"
+    },
+    {
+      "role": "阴影青",
+      "name": "Muted Teal",
+      "hex": "#548F96"
+    },
+    {
+      "role": "远景藕紫",
+      "name": "Mauve Shadow",
+      "hex": "#AE8FA7"
+    }
+  ],
+  "typography": {
+    "display": "Avenir Next / Futura Medium，字距 0.14em",
+    "body": "PingFang SC / Avenir Next Regular",
+    "mono": "Menlo Light 标注层级编号",
+    "hierarchy": "等距轴线相对水平线倾斜 30 度，主体围绕画面中心，章节字标置于空白角落"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.65, 0, 0.35, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.70s – 0.90s",
+    "stagger": "100ms – 130ms",
+    "signature_moves": [
+      "阶梯按高度由低到高依次出现",
+      "在水平面内旋转机关，再投影到等距坐标",
+      "旋转结束后让塔楼投影缓慢淡移"
+    ],
+    "anti_jank_rules": [
+      "将阶梯与侧墙绘制成静态矢量组",
+      "转台只改变局部旋转角度，静态投影矩阵不参与逐帧计算",
+      "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "起点",
+      "time": "0.00s – 4.44s",
+      "goal": "柔雾粉背景里升起一小块薄荷色平台，单音标记空间原点"
+    },
+    {
+      "act": "Act 2",
+      "title": "拾级",
+      "time": "4.44s – 8.89s",
+      "goal": "台阶依次接到塔楼，镜头保持平行投影，观众能看清每一级落差"
+    },
+    {
+      "act": "Act 3",
+      "title": "转向",
+      "time": "8.89s – 13.33s",
+      "goal": "珊瑚色机关缓慢转过九十度，原先错开的路径接通"
+    },
+    {
+      "act": "Act 4",
+      "title": "抵达",
+      "time": "13.33s – 17.78s",
+      "goal": "光点沿新路径到达高台，塔影移开露出主物件"
+    },
+    {
+      "act": "Act 5",
+      "title": "静观",
+      "time": "17.78s – 20.00s",
+      "goal": "画面停在完整建筑轮廓，让片名和极短寄语接替最后一个合成器音符"
+    }
+  ],
+  "music": {
+    "genre": "Ambient Electronica / Glass Mallets",
+    "bpm": 108,
+    "energy": "稀疏的玻璃敲击标记每次机械转动，柔和长音维持空间",
+    "prompt": "20-second instrumental in 4/4 at 108 BPM, 9 bars. Use spacious half-time phrasing. Start with two glass mallet notes over a soft sine pad. Add muted plucks on alternate beats in bars 3–4. Pan a quiet granular chord through bars 5–6 as the mechanism turns. Resolve on a clear bell in bar 7 and let the pad dissolve by bar 9. No vocals."
+  },
+  "use_cases": [
+    "等距建筑与空间设计展",
+    "独立解谜游戏与互动艺术",
+    "创意工具和模块化产品说明"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `monument-valley-iso` 风格，为【作品名称】制作 20 秒 1080p 60fps 宣传片。突出【叙事主题】、【关键意象】、【情绪转折】，落版【一句话 Slogan】。按 `styles/monument-valley-iso.json` 的五幕分镜表现柔雾粉衬托薄荷青塔楼，珊瑚橙机关转过四分之一圈，光影沿等距阶梯移动。用 Google Flow Music 生成 108 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+}

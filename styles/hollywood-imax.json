@@ -1,0 +1,109 @@
+{
+  "id": "hollywood-imax",
+  "name_zh": "好莱坞 IMAX · 史诗大片预告片",
+  "name_en": "Hollywood IMAX",
+  "category": "cinema-art",
+  "category_zh": "艺术与电影叙事",
+  "tagline": "2.39:1 宽银幕里青橙光束在山脊交汇，大字距金属标题随低频缓缓显影",
+  "tone": "先静后响，远景建立尺度，重拍把注意力收回片名",
+  "mode": "dark",
+  "palette": [
+    {
+      "role": "深夜青黑",
+      "name": "Night Carbon",
+      "hex": "#0A1118"
+    },
+    {
+      "role": "地平线橙",
+      "name": "Horizon Ember",
+      "hex": "#E07A2F"
+    },
+    {
+      "role": "冰川青",
+      "name": "Glacier Cyan",
+      "hex": "#38BDF8"
+    },
+    {
+      "role": "金属浅金",
+      "name": "Brushed Gold",
+      "hex": "#D1B57E"
+    },
+    {
+      "role": "银色高光",
+      "name": "Silver Light",
+      "hex": "#E6EEF3"
+    },
+    {
+      "role": "遮幅黑",
+      "name": "Letterbox Black",
+      "hex": "#000000"
+    }
+  ],
+  "typography": {
+    "display": "Trajan Pro / Georgia / Songti SC Semibold，英文大写字距 0.20em",
+    "body": "Helvetica Neue / PingFang SC Medium",
+    "mono": "Menlo 标注章节或日期",
+    "hierarchy": "成片使用 16:9 容器与居中 2.39:1 画窗，标题与日期留在有效画面内，左右各留 8%"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.65s – 0.85s",
+    "stagger": "90ms – 120ms",
+    "signature_moves": [
+      "黑场抬起青色天际光，前景山脊缓推",
+      "橙色逆光随铜管从山口展开",
+      "预绘金属字由 96% 推至原大，亮度随整体透明度提升"
+    ],
+    "anti_jank_rules": [
+      "遮幅上下对称且全程固定，禁用逐帧裁切计算",
+      "预制标题渐变与镜头光晕，禁用发光滤镜动画",
+      "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "远雷",
+      "time": "0.00s – 2.50s",
+      "goal": "在固定遮幅内，从黑场露出一条青蓝山脊，低频先于画面出现"
+    },
+    {
+      "act": "Act 2",
+      "title": "尺度",
+      "time": "2.50s – 7.50s",
+      "goal": "一道橙色逆光照亮山口，渺小的前景标记交代空间尺度"
+    },
+    {
+      "act": "Act 3",
+      "title": "逼近",
+      "time": "7.50s – 12.50s",
+      "goal": "从地貌全景切到主体的金属表面，重拍之间留出一次短暂停顿"
+    },
+    {
+      "act": "Act 4",
+      "title": "揭名",
+      "time": "12.50s – 17.50s",
+      "goal": "铜管齐奏，主体退入剪影，宽字距片名从暗处浮出"
+    },
+    {
+      "act": "Act 5",
+      "title": "余震",
+      "time": "17.50s – 20.00s",
+      "goal": "保留片名与已确认的日期，最后一击后让混响自然衰减"
+    }
+  ],
+  "music": {
+    "genre": "Epic Hybrid Orchestra / Low Brass",
+    "bpm": 96,
+    "energy": "从单一低音脉冲累积到铜管齐奏，尾部保留空间感",
+    "prompt": "20-second instrumental in 4/4 at 96 BPM, 8 bars. Start with sub bass and a distant bowed drone. Introduce slow bass trombone swells in bars 2–3. Alternate deep drums and restrained string ostinatos through bars 4–5. Leave a short breath before a broad brass theme in bars 6–7. Finish with one impact and a long decay. No vocals."
+  },
+  "use_cases": [
+    "院线概念预告与科幻短片",
+    "大型展览与品牌开场",
+    "自然地理、汽车和旗舰硬件揭幕"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `hollywood-imax` 风格，为【作品名称】制作 20 秒 1080p 60fps 宣传片。突出【叙事主题】、【关键意象】、【情绪转折】，落版【一句话 Slogan】。按 `styles/hollywood-imax.json` 的五幕分镜表现2.39:1 宽银幕里青橙光束在山脊交汇，大字距金属标题随低频缓缓显影。用 Google Flow Music 生成 96 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+}

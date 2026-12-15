@@ -1,6 +1,6 @@
 ---
 name: promo-style-library
-description: Use when creating, storyboarding, or rendering flagship product launch videos, promo reels, or keynote trailers with HyperFrames. Provides 22 benchmark cross-industry brand style recipes (palettes, typography, 5-act storyboards, BPM/music prompts, GPU-safe motion curves) and strict 60fps rendering redlines.
+description: Use when creating, storyboarding, or rendering flagship product launch videos, promo reels, or keynote trailers with HyperFrames. Provides 26 benchmark cross-industry brand style recipes (palettes, typography, 5-act storyboards, BPM/music prompts, GPU-safe motion curves) and strict 60fps rendering redlines.
 ---
 
 # Promo Style Library — Agent Skill
@@ -40,7 +40,7 @@ npm install -g hyperframes
 
 Alternatively use `npx hyperframes` in place of `hyperframes` throughout. Recheck the installation, read the installed `hyperframes` Skill before authoring, and resolve required FFmpeg, FFprobe or browser issues reported by the checks before rendering. Recipe browsing alone does not require a renderer.
 
-Produce studio-grade, 60fps product launch videos and promo reels modeled after 22 cross-industry benchmark brand styles. Every recipe lives as structured JSON in `styles/<style_id>.json` alongside a master index at `styles/styles.json`.
+Produce studio-grade, 60fps product launch videos and promo reels modeled after 26 cross-industry benchmark brand styles. Every recipe lives as structured JSON in `styles/<style_id>.json` alongside a master index at `styles/styles.json`.
 
 ## Available Style IDs
 
@@ -68,6 +68,12 @@ Produce studio-grade, 60fps product launch videos and promo reels modeled after 
 | `supercell-arcade` | Supercell · 休闲竞技手游爆发风 / Supercell Arcade | Gaming | Light | 144 | Mobile competitions, party games, score challenges |
 | `cyberpunk-aaa` | PC 3A 科幻 · 战术射击发布会 / Cyberpunk AAA | Gaming | Dark | 132 | PC sci-fi reveals, tactical game showcases, expansions |
 | `nintendo-direct` | 任天堂 · 主机游戏直面会 / Nintendo Direct | Gaming | Light | 108 | Console showcases, co-op games, gameplay roundups |
+| `little-prince-storybook` | 小王子 · 星空绘本童话 / Little Prince Storybook | Cinema & Art | Dark | 72 | Picture books, keepsakes, poetic brand stories |
+| `ghibli-pastoral` | 宫崎骏 / 吉卜力 · 治愈系手绘动画 / Ghibli Pastoral | Cinema & Art | Light | 84 | Pastoral animation, travel, everyday rituals |
+| `hollywood-imax` | 好莱坞 IMAX · 史诗大片预告片 / Hollywood IMAX | Cinema & Art | Dark | 96 | Epic trailers, landscape films, flagship reveals |
+| `monument-valley-iso` | 纪念碑谷 · 等距几何建筑美学 / Monument Valley Isometric | Cinema & Art | Light | 108 | Isometric architecture, spatial puzzles, modular design |
+
+For Cinema & Art, choose `little-prince-storybook` for an intimate visual fable, `ghibli-pastoral` for a hand-drawn landscape, `hollywood-imax` for a 2.39:1 letterboxed reveal or `monument-valley-iso` for isometric architecture. Compose original scenes and use original or licensed music. Keep type inside the visible picture area.
 
 For Gaming (mobile, PC and console), use `hoyoverse-anime` for character and world reveals, `supercell-arcade` for scoring, `cyberpunk-aaa` for sci-fi and `nintendo-direct` for gameplay roundups. Use original or licensed assets. Label concept footage clearly and confirm platform, player count and release details before publishing.
 

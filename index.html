@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>宣传片风格灵感库 · Promo Style Library</title>
-  <meta name="description" content="22 套跨行业大品牌产品发布会与宣传片动效风格配方，内置实时微预览画廊、实拍 60fps 样片、配乐 Prompt 与 Agent Skill。" />
+  <meta name="description" content="26 套跨行业大品牌产品发布会与宣传片动效风格配方，内置实时微预览画廊、实拍 60fps 样片、配乐 Prompt 与 Agent Skill。" />
   <style>
     :root {
       --bg: #f6f6f3;
@@ -238,7 +238,7 @@
     }
 
     .filter-tab {
-      padding: 7px 14px;
+      padding: 7px 11px;
       border-radius: 999px;
       font-size: 13.5px;
       font-weight: 500;
@@ -499,7 +499,7 @@
     }
 
     /* ======================================================
-       22 BESPOKE LIVE ANIMATED MINI STAGES (GPU transform/opacity only)
+       26 BESPOKE LIVE ANIMATED MINI STAGES (GPU transform/opacity only)
        ====================================================== */
     .stage {
       width: 100%;
@@ -1402,7 +1402,7 @@
       color: #8a8a8a;
     }
 
-    /* Luxury & Fashion and Gaming · each composition shares a 400 × 250 artboard. */
+    /* Each SVG composition shares a 400 × 250 artboard. */
     .stage-art {
       display: block;
       width: 100%;
@@ -1472,9 +1472,10 @@
       87% { transform: translateY(-3px); }
     }
 
-    /* Gaming · four previews in a balanced two-by-two selection. */
+    /* Collections with four previews in a balanced two-by-two selection. */
     @media (min-width: 1081px) {
-      .gallery-grid[data-category="gaming"] {
+      .gallery-grid[data-category="gaming"],
+      .gallery-grid[data-category="cinema-art"] {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
@@ -1536,6 +1537,68 @@
     @keyframes platformHop {
       0%, 50%, 100% { transform: translateY(0); }
       24% { transform: translateY(-22px); }
+    }
+
+    /* Cinema & Art */
+    .book-stars { animation: starlight 3.3s ease-in-out infinite alternate; }
+    .book-stars.late { animation-delay: -2.1s; }
+    .book-rose {
+      transform-origin: 274px 160px;
+      animation: roseSway 4.8s ease-in-out infinite alternate;
+    }
+    @keyframes starlight {
+      from { opacity: .28; }
+      to { opacity: 1; }
+    }
+    @keyframes roseSway {
+      from { transform: rotate(-3deg); }
+      to { transform: rotate(4deg); }
+    }
+
+    .summer-cloud { animation: cloudDrift 12s ease-in-out infinite alternate; }
+    .summer-light { animation: meadowLight 5.7s ease-in-out infinite alternate; }
+    .summer-grass {
+      transform-origin: bottom;
+      animation: grassSway 2.85s ease-in-out infinite alternate;
+    }
+    @keyframes cloudDrift {
+      from { transform: translateX(-12px); }
+      to { transform: translateX(14px); }
+    }
+    @keyframes meadowLight {
+      from { transform: translateX(-20px); opacity: .24; }
+      to { transform: translateX(32px); opacity: .64; }
+    }
+    @keyframes grassSway { to { transform: skewX(-9deg); } }
+
+    .epic-title, .epic-flare {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .epic-title { animation: epicReveal 7.5s ease-in-out infinite; }
+    .epic-flare { animation: flareBloom 5s ease-in-out infinite alternate; }
+    @keyframes epicReveal {
+      0%, 100% { opacity: .75; transform: scale(.96); }
+      48%, 79% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes flareBloom {
+      from { transform: scaleX(.7); opacity: .82; }
+      to { transform: scaleX(1.12); opacity: 1; }
+    }
+
+    .iso-turn {
+      transform-origin: 0 0;
+      animation: quarterTurn 8.88s cubic-bezier(.65, 0, .35, 1) infinite;
+    }
+    .iso-shadow { animation: towerShade 4.44s ease-in-out infinite alternate; }
+    @keyframes quarterTurn {
+      0%, 18% { transform: rotate(0); }
+      42%, 70% { transform: rotate(90deg); }
+      95%, 100% { transform: rotate(180deg); }
+    }
+    @keyframes towerShade {
+      from { opacity: .26; transform: translateX(-6px); }
+      to { opacity: .54; transform: translateX(4px); }
     }
 
     /* ======================================================
@@ -2222,11 +2285,11 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <h1>大品牌发布会与宣传片风格库</h1>
-          <p>精选 22 套跨行业标杆动效配方，覆盖精准色板、5 幕分镜、配乐 Prompt 与 HyperFrames 60fps 零卡顿规范。点击任意风格即可预览细则并一键复制制作口令。</p>
+          <p>精选 26 套跨行业标杆动效配方，覆盖精准色板、5 幕分镜、配乐 Prompt 与 HyperFrames 60fps 零卡顿规范。点击任意风格即可预览细则并一键复制制作口令。</p>
         </div>
         <div class="hero-meta" aria-label="风格库统计">
           <div class="meta-stat">
-            <strong>22</strong>
+            <strong>26</strong>
             <span>标杆风格配方</span>
           </div>
           <div class="meta-stat">
@@ -2299,7 +2362,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./styles/styles-data.js?v=1.3.0"></script>
+  <script src="./styles/styles-data.js?v=1.4.0"></script>
   <script>
     (function () {
       const state = {
@@ -2791,6 +2854,140 @@
                 <path fill="#FFFFFF" d="M178 88H203L240 125 203 162H178L215 125Z"/>
               </g>`);
 
+          case "little-prince-storybook":
+            return stageArt(`
+              <defs>
+                <path id="spark-${scope}" d="M0 -8Q1 -1 6 0Q1 1 0 8Q-1 1 -6 0Q-1 -1 0 -8Z"/>
+                <linearGradient id="night-${scope}" x2="0" y2="1">
+                  <stop stop-color="#1B2845"/><stop offset="1" stop-color="#324D78"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="250" fill="url(#night-${scope})"/>
+              <path d="M-18 128Q110 15 186 53T427 44" fill="none" stroke="#FFF2CF" stroke-dasharray="1 6" opacity=".52"/>
+              <g class="book-stars" fill="#F2C14E">
+                <use href="#spark-${scope}" x="55" y="61"/>
+                <use href="#spark-${scope}" x="216" y="94"/>
+                <use href="#spark-${scope}" x="325" y="50"/>
+                <circle cx="162" cy="36" r="2"/><circle cx="28" cy="178" r="1.5"/>
+                <circle cx="235" cy="129" r="1.7"/><circle cx="344" cy="106" r="1.5"/>
+              </g>
+              <g class="book-stars late" fill="#FFF2CF">
+                <use href="#spark-${scope}" x="361" y="136"/>
+                <use href="#spark-${scope}" x="73" y="170"/>
+                <use href="#spark-${scope}" x="248" y="41"/>
+                <circle cx="187" cy="158" r="1.5"/><circle cx="35" cy="125" r="1.5"/>
+                <circle cx="92" cy="39" r="1.8"/><circle cx="378" cy="65" r="2"/>
+              </g>
+              <path d="M44 261Q233 76 438 220V260Z" fill="#1B2845" stroke="#F2C14E" stroke-width="2"/>
+              <path d="M82 245Q234 104 410 207" fill="none" stroke="#F2C14E" stroke-dasharray="2 5" opacity=".5"/>
+              <g class="book-rose">
+                <path d="M274 160Q266 138 282 113" fill="none" stroke="#9DAF7A" stroke-width="2.5"/>
+                <path fill="#9DAF7A" d="M273 149Q271 132 249 132Q257 151 273 149M274 141Q299 140 304 122Q281 122 274 141"/>
+                <path fill="#D94E4E" d="M280 119Q255 111 260 89L269 93Q279 73 296 89L302 87Q305 114 280 119"/>
+                <path fill="none" stroke="#F2C14E" stroke-width="1.4" d="M262 91Q286 96 287 114M268 94Q274 82 288 91Q296 100 281 101M301 90Q292 93 285 107"/>
+              </g>
+              <text x="66" y="130" font-family="Georgia, serif" font-style="italic" font-size="49" fill="#FFF2CF">B612</text>
+              <path d="M65 141Q114 137 163 142" fill="none" stroke="#F2C14E"/>`);
+
+          case "ghibli-pastoral":
+            return stageArt(`
+              <defs>
+                <linearGradient id="sky-${scope}" x2="0" y2="1">
+                  <stop stop-color="#4A90D9"/><stop offset=".75" stop-color="#D3F2F4"/>
+                </linearGradient>
+                <path id="sprig-${scope}" d="M0 0Q-1 -27 -15 -40Q-6 -25 -6 -12L-21 -25L-7 -4Z"/>
+              </defs>
+              <rect width="400" height="250" fill="url(#sky-${scope})"/>
+              <g class="summer-cloud" fill="#FFFDF7">
+                <path d="M-28 116Q0 96 31 100Q38 78 62 84Q76 56 103 74Q125 67 135 88Q169 83 181 111Z"/>
+                <path d="M117 126Q120 103 158 102Q152 82 177 79Q181 59 202 65Q193 40 221 41Q237 12 265 33Q294 29 293 55Q326 48 329 84Q348 76 357 96Q401 89 436 124Z"/>
+                <path fill="#B5DCEF" d="M123 124Q145 108 168 112Q176 94 193 100Q205 76 225 90Q253 75 272 96Q294 82 322 105Q350 93 372 114L430 124ZM198 69Q215 60 223 71Q238 55 260 64Q247 57 240 46Q232 64 214 53Z"/>
+                <path d="M161 127Q183 107 215 114Q233 93 263 112Q283 107 296 123Z"/>
+              </g>
+              <path d="M0 147L51 122 79 133 131 111 158 118 191 102 234 130 293 115 329 135 376 110 400 116V220H0Z" fill="#609CA2"/>
+              <path d="M0 128Q115 142 201 166Q307 119 400 136V250H0Z" fill="#6BAA75"/>
+              <path d="M0 158Q139 127 222 168Q341 197 400 173V250H0Z" fill="#D4E99A"/>
+              <g fill="#427F83">
+                <path d="M113 161Q116 64 128 157ZM132 158Q139 72 145 159ZM207 159Q215 70 223 159Z"/>
+                <path d="M148 161V132L163 117 202 132V161Z"/>
+              </g>
+              <path d="M146 160V133L161 117 176 132V160ZM178 135H200V160H178Z" fill="#FFFDF7"/>
+              <path fill="#C86649" d="M139 137L160 113H190L208 135H175L160 119 145 137Z"/>
+              <path d="M155 160V144H165V160M183 141H193V151H183Z" fill="#427F83"/>
+              <path fill="#FFFDF7" d="M152 159Q226 166 179 182Q122 199 285 226L205 224Q95 194 167 178Q211 167 152 159"/>
+              <path fill="#6BAA75" d="M0 174Q115 173 213 214Q309 180 400 163V250H0Z"/>
+              <g class="summer-light" fill="#D4E99A">
+                <ellipse cx="63" cy="195" rx="44" ry="4"/><ellipse cx="112" cy="205" rx="18" ry="3"/>
+                <ellipse cx="316" cy="209" rx="62" ry="5"/><ellipse cx="366" cy="189" rx="22" ry="3"/>
+              </g>
+              <path d="M0 208Q123 253 260 226T400 205V250H0Z" fill="#427F83"/>
+              <g class="summer-grass" fill="#427F83">
+                ${Array.from({length: 24}, (_, i) => `<use href="#sprig-${scope}" transform="translate(${i*18} 252) scale(${i%2 ? -.9 : 1} ${.7 + (i%5)*.14})"/>`).join("")}
+              </g>
+              <path d="M48 50q6 -2 9 4q2 -7 9 -7M76 41q4 -1 6 3q2 -5 6 -5M97 55q5 -1 7 3q2 -6 8 -5" fill="none" stroke="#1B2845" stroke-width="1.6"/>`);
+
+          case "hollywood-imax":
+            return stageArt(`
+              <defs>
+                <linearGradient id="metal-${scope}" x2="0" y2="1">
+                  <stop stop-color="#E6EEF3"/><stop offset=".47" stop-color="#D1B57E"/>
+                  <stop offset=".51" stop-color="#FFF4DC"/><stop offset="1" stop-color="#D1B57E"/>
+                </linearGradient>
+                <radialGradient id="ember-${scope}">
+                  <stop stop-color="#FFF4DC"/><stop offset=".17" stop-color="#E07A2F"/>
+                  <stop offset="1" stop-color="#E07A2F" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="summit-${scope}" x2="0" y2="1">
+                  <stop stop-color="#0A1118"/><stop offset=".48" stop-color="#173144"/>
+                  <stop offset=".74" stop-color="#38BDF8"/><stop offset="1" stop-color="#0A1118"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="250" fill="#000000"/>
+              <svg class="scope-window" y="41.318" width="400" height="167.364" overflow="hidden">
+                <rect width="400" height="167.364" fill="url(#summit-${scope})"/>
+                <g class="epic-flare" fill="url(#ember-${scope})">
+                  <ellipse cx="224" cy="113" rx="176" ry="54"/>
+                  <ellipse cx="224" cy="113" rx="176" ry="2"/>
+                </g>
+                <path d="M0 65L28 78 56 76 93 104 109 99 175 122 226 124 252 114 275 117 305 94 327 99 380 58 400 71V167.364H0Z" fill="#173144"/>
+                <path d="M0 88L43 114 89 109 130 135 184 125 220 138 276 119 308 118 359 92 400 103V167.364H0Z" fill="#0A1118"/>
+                <path d="M0 65L28 78 56 76 93 104M305 94L327 99 380 58 400 71" fill="none" stroke="#38BDF8" opacity=".65"/>
+                <g class="epic-title" fill="url(#metal-${scope})" text-anchor="middle" font-family="Georgia, serif">
+                  <text x="205" y="81" font-size="35" letter-spacing="10">HORIZON</text>
+                </g>
+              </svg>`);
+
+          case "monument-valley-iso":
+            return stageArt(`
+              <rect width="400" height="250" fill="#EAC9CF"/>
+              <circle cx="305" cy="67" r="31" fill="#FFF4DD"/>
+              <path class="iso-shadow" d="M66 175L142 145 232 153 296 167 364 207 268 229 158 219Z" fill="#AE8FA7"/>
+              <path fill="#548F96" d="M141 74L176 94V186L141 166Z"/>
+              <path fill="#91CFC4" d="M176 94L211 74V166L176 186Z"/>
+              <path fill="#FFF4DD" d="M141 74L176 54 211 74 176 94Z"/>
+              <path fill="#548F96" d="M185 116V103C185 88 202 78 202 93V106Z"/>
+              <path fill="#ED866B" d="M185 116L202 106 269 145 252 155Z"/>
+              <path fill="#AE8FA7" d="M185 116L252 155V162L185 123Z"/>
+              <path fill="#548F96" d="M228 141L266 163V221L228 199Z"/>
+              <path fill="#91CFC4" d="M266 163L304 141V199L266 221Z"/>
+              <path fill="#FFF4DD" d="M228 141L266 119 304 141 266 163Z"/>
+              <g transform="matrix(1 .57735 -1 .57735 266 141)">
+                <circle r="24" fill="#91CFC4"/>
+                <g class="iso-turn">
+                  <rect x="-33" y="-8" width="66" height="16" rx="2" fill="#ED866B"/>
+                  <circle r="4.5" fill="#FFF4DD"/>
+                </g>
+              </g>
+              <path fill="#91CFC4" d="M96 187L176 94V186L96 232Z"/>
+              <path fill="#548F96" d="M61 167L96 187V232L61 212Z"/>
+              ${Array.from({length: 8}, (_, i) => `
+                <g transform="translate(${61+i*10} ${167-i*11.625})">
+                  <path fill="#548F96" d="M10 -5.8L45 14.2V8.375L10 -11.625Z"/>
+                  <path fill="#FFF4DD" d="M0 0L35 20 45 14.2 10 -5.8Z"/>
+                </g>`).join("")}
+              <path d="M176 72V33" stroke="#548F96" stroke-width="2"/>
+              <path fill="#ED866B" d="M177 33L201 40 177 47Z"/>`);
+
           default:
             return `<div class="stage" style="background:#161615;color:#fff;">${escapeHtml(id)}</div>`;
         }
@@ -2824,6 +3021,7 @@
             s.name_zh,
             s.name_en,
             s.category,
+            state.data.categories.find((cat) => cat.id === s.category)?.name_en,
             s.category_zh,
             s.tagline,
             s.tone,

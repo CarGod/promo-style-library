@@ -1,0 +1,109 @@
+{
+  "id": "little-prince-storybook",
+  "name_zh": "小王子 · 星空绘本童话",
+  "name_en": "Little Prince Storybook",
+  "category": "cinema-art",
+  "category_zh": "艺术与电影叙事",
+  "tagline": "午夜蓝里星尘明灭，金色弧线勾出 B612，一朵玫瑰在地平线上轻轻摇曳",
+  "tone": "亲密、温柔，像睡前翻到一张写着远方来信的插页",
+  "mode": "dark",
+  "palette": [
+    {
+      "role": "午夜星空蓝",
+      "name": "Midnight Sky",
+      "hex": "#1B2845"
+    },
+    {
+      "role": "暖金麦田黄",
+      "name": "Wheat Gold",
+      "hex": "#F2C14E"
+    },
+    {
+      "role": "玫瑰红",
+      "name": "Rose Red",
+      "hex": "#D94E4E"
+    },
+    {
+      "role": "纸页白",
+      "name": "Book Ivory",
+      "hex": "#FFF2CF"
+    },
+    {
+      "role": "暮色蓝",
+      "name": "Twilight Blue",
+      "hex": "#324D78"
+    },
+    {
+      "role": "橄榄叶",
+      "name": "Olive Leaf",
+      "hex": "#9DAF7A"
+    }
+  ],
+  "typography": {
+    "display": "Georgia Italic / Kaiti SC Regular，手写感标题",
+    "body": "Songti SC / Georgia Regular",
+    "mono": "Menlo 标记星球编号与页码",
+    "hierarchy": "用弧线分隔夜空和地面，标题留在星尘稀疏的一侧，每页一句话"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.37, 0, 0.26, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.72s – 0.90s",
+    "stagger": "110ms – 150ms",
+    "signature_moves": [
+      "两组星光轮流淡亮",
+      "沿星球弧线平移镜头，玫瑰从远景进入近景",
+      "花茎以根部为支点偏转三度，末尾回到静止"
+    ],
+    "anti_jank_rules": [
+      "星点按明暗分组，使用固定矢量路径",
+      "纸纹预先烘焙，整页淡入时不更新噪点",
+      "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "来信",
+      "time": "0.00s – 3.33s",
+      "goal": "午夜蓝画面留出一角，一颗金星亮起，钢琴只弹一个音"
+    },
+    {
+      "act": "Act 2",
+      "title": "小小世界",
+      "time": "3.33s – 6.67s",
+      "goal": "星光滑到地平线，勾出小星球的弧度与手写编号"
+    },
+    {
+      "act": "Act 3",
+      "title": "照料",
+      "time": "6.67s – 13.33s",
+      "goal": "镜头停在玫瑰旁，一滴水顺着花瓣落下，映出想介绍的物件"
+    },
+    {
+      "act": "Act 4",
+      "title": "回信",
+      "time": "13.33s – 16.67s",
+      "goal": "物件的轮廓变成信封上的小印章，八音盒接过旋律"
+    },
+    {
+      "act": "Act 5",
+      "title": "晚安",
+      "time": "16.67s – 20.00s",
+      "goal": "镜头退远，星球缩成句点，纸白色片名与寄语停留到尾音消失"
+    }
+  ],
+  "music": {
+    "genre": "Felt Piano / Music Box",
+    "bpm": 72,
+    "energy": "从安静的独奏过渡到近在耳边的八音盒，再轻轻收住",
+    "prompt": "20-second instrumental in 4/4 at 72 BPM, 6 bars. Write an original bedtime miniature. Let one felt piano note ring out in bar 1, then answer it with a soft broken chord. Add sparse music box chimes over bars 3–4. Hand the melody to the chimes in bar 5 and let a final piano harmonic fade in bar 6. No vocals."
+  },
+  "use_cases": [
+    "绘本出版与亲子阅读",
+    "纪念日礼物与手写书信",
+    "星空主题公益短片与品牌故事"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `little-prince-storybook` 风格，为【作品名称】制作 20 秒 1080p 60fps 宣传片。突出【叙事主题】、【关键意象】、【情绪转折】，落版【一句话 Slogan】。按 `styles/little-prince-storybook.json` 的五幕分镜表现午夜蓝里星尘明灭，金色弧线勾出 B612，一朵玫瑰在地平线上轻轻摇曳。用 Google Flow Music 生成 72 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+}

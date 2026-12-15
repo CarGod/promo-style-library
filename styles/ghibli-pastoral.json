@@ -1,0 +1,109 @@
+{
+  "id": "ghibli-pastoral",
+  "name_zh": "宫崎骏 / 吉卜力 · 治愈系手绘动画",
+  "name_en": "Ghibli Pastoral",
+  "category": "cinema-art",
+  "category_zh": "艺术与电影叙事",
+  "tagline": "夏日积雨云在远山上缓缓漂移，风沿草坡吹来，光斑越过屋顶和田埂",
+  "tone": "清新、舒展，让一阵风串起午后乡间的细小变化",
+  "mode": "light",
+  "palette": [
+    {
+      "role": "夏日晴空蓝",
+      "name": "Summer Sky",
+      "hex": "#4A90D9"
+    },
+    {
+      "role": "积雨云暖白",
+      "name": "Cloud Cream",
+      "hex": "#FFFDF7"
+    },
+    {
+      "role": "青草绿",
+      "name": "Meadow Green",
+      "hex": "#6BAA75"
+    },
+    {
+      "role": "远山青",
+      "name": "Distant Ridge",
+      "hex": "#427F83"
+    },
+    {
+      "role": "日照浅绿",
+      "name": "Sunlit Grass",
+      "hex": "#D4E99A"
+    },
+    {
+      "role": "瓦片红",
+      "name": "Clay Tile",
+      "hex": "#C86649"
+    }
+  ],
+  "typography": {
+    "display": "Kaiti SC / Georgia Regular，用轻松的手写笔触",
+    "body": "PingFang SC / Hiragino Sans Regular",
+    "mono": "Menlo Light 标注时间与地点",
+    "hierarchy": "片名放在天空的整块蓝色留白，地平线低于中心，保留屋顶轮廓"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.42, 0, 0.58, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.70s – 0.90s",
+    "stagger": "120ms – 160ms",
+    "signature_moves": [
+      "云底与云顶整体慢移，保持积雨云体积",
+      "远山、草坡与前景分三层错速跟拍",
+      "浅色光斑沿草坡掠过，草叶延迟半拍偏转"
+    ],
+    "anti_jank_rules": [
+      "将手绘云团与阴影合为一层，避免逐帧模糊",
+      "固定草叶根部，大片草地只使用两组轻量变换",
+      "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "午后",
+      "time": "0.00s – 2.86s",
+      "goal": "从檐下一片摇动的叶影抬头，看到晴空和积雨云"
+    },
+    {
+      "act": "Act 2",
+      "title": "山路",
+      "time": "2.86s – 8.57s",
+      "goal": "沿弯曲田埂向前，远山缓移，红瓦屋从坡后出现"
+    },
+    {
+      "act": "Act 3",
+      "title": "一阵风",
+      "time": "8.57s – 11.43s",
+      "goal": "草尖朝同一方向弯下，光斑落到窗台上的主物件"
+    },
+    {
+      "act": "Act 4",
+      "title": "日常",
+      "time": "11.43s – 17.14s",
+      "goal": "跟随打开的窗扇切进室内，用两个生活细节展示物件的用途"
+    },
+    {
+      "act": "Act 5",
+      "title": "归家",
+      "time": "17.14s – 20.00s",
+      "goal": "回到草坡远景，弦乐收束，在蓝天留白处落下片名"
+    }
+  ],
+  "music": {
+    "genre": "Pastoral Chamber / Piano & Strings",
+    "bpm": 84,
+    "energy": "钢琴带出轻快步伐，中提琴和小提琴在风起时接续",
+    "prompt": "20-second instrumental in 4/4 at 84 BPM, 7 bars. Compose an original summer vignette. Begin with a warm upright piano pickup. Add pizzicato viola and a lilting left hand in bars 2–3. Let a flute trace the breeze in bar 4, then bring in soft legato strings for bars 5–6. Return to solo piano for bar 7. No vocals."
+  },
+  "use_cases": [
+    "乡村旅行与夏日文旅",
+    "独立动画与自然教育",
+    "生活器物、家居与食品短片"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `ghibli-pastoral` 风格，为【作品名称】制作 20 秒 1080p 60fps 宣传片。突出【叙事主题】、【关键意象】、【情绪转折】，落版【一句话 Slogan】。按 `styles/ghibli-pastoral.json` 的五幕分镜表现夏日积雨云在远山上缓缓漂移，风沿草坡吹来，光斑越过屋顶和田埂。用 Google Flow Music 生成 84 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+}
