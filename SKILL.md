@@ -5,6 +5,41 @@ description: Use when creating, storyboarding, or rendering flagship product lau
 
 # Promo Style Library — Agent Skill
 
+## Step 0 — Pre-Flight Update Check（每次使用前必做）
+
+With Node.js 22.19+ available, run this once **on every invocation**, before choosing a style or reading a cached recipe. Resolve the directory containing this `SKILL.md` first, following symlinks. Run the command there, or pass the absolute path to the script from the video project. Keep the video project separate from the Skill checkout.
+
+```bash
+node scripts/check-update.mjs
+```
+
+- In an official Git clone, fetch `origin/main` and compare its fetched commit with `HEAD`. The checker automatically updates a clean `main` that is behind upstream with `git pull --ff-only`. After an update, **reload this SKILL.md, version.json and styles/styles.json** in the same invocation and continue below without repeating Step 0.
+- For a copied installation, compare local `version.json` with [upstream version.json](https://raw.githubusercontent.com/CarGod/promo-style-library/main/version.json). If the version or style count increased, show the fresh-clone command printed by the checker and explain how to select that copy. Preserve edits, forks, non-main branches and local commits. Never reset, stash or force a checkout.
+- If the check is blocked, offline or fails, disclose that freshness is unknown. Use the available local catalog. If a requested style is missing, offer the fresh clone in the README. Never substitute a different style silently.
+
+### HyperFrames prerequisites for production
+
+Use Node.js 22.19+ with npm/npx. For video work, check the **video project** and the agent's available skills for the [official HyperFrames Core Skills](https://github.com/heygen-com/hyperframes), including `hyperframes` and `hyperframes-cli`. Check the CLI separately.
+
+```bash
+node --version
+npm --version
+ffmpeg -version
+ffprobe -version
+hyperframes --version
+hyperframes skills check
+hyperframes doctor
+```
+
+If missing, follow the README setup with the user's installation permissions. Run only the needed commands from the video workspace. Select **Core Skills** for the intended agent and installation scope.
+
+```bash
+npx skills add heygen-com/hyperframes
+npm install -g hyperframes
+```
+
+Alternatively use `npx hyperframes` in place of `hyperframes` throughout. Recheck the installation, read the installed `hyperframes` Skill before authoring, and resolve required FFmpeg, FFprobe or browser issues reported by the checks before rendering. Recipe browsing alone does not require a renderer.
+
 Produce studio-grade, 60fps product launch videos and promo reels modeled after 18 cross-industry benchmark brand styles. Every recipe lives as structured JSON in `styles/<style_id>.json` alongside a master index at `styles/styles.json`.
 
 ## Available Style IDs
@@ -82,14 +117,14 @@ Strictly enforce these rendering rules on every frame so HyperFrames outputs cri
 
 Never deliver a video blindly after rendering. Always inspect rendered frames with your own eyes:
 
-1. Render to `1920x1080`, `60fps`, `H.264` (`yuv420p` pixel format for universal browser/mobile playback) with muxed audio.
+1. In the authored project, run `hyperframes check`, fix any issues, then run `hyperframes render --fps 60 --format mp4 --output promo.mp4` using an unused output name. Render to `1920x1080`, `60fps`, `H.264` (`yuv420p` pixel format for universal browser/mobile playback) with muxed audio.
 2. Extract 5–6 representative frames covering every act (for a ~20s video, e.g., `1.5s`, `5.0s`, `9.0s`, `14.0s`, `17.5s`, `19.0s`) via `ffmpeg`:
    ```bash
-   ffmpeg -y -ss 1.5 -i output.mp4 -vframes 1 /tmp/check-act1.jpg
-   ffmpeg -y -ss 5.0 -i output.mp4 -vframes 1 /tmp/check-act2.jpg
-   ffmpeg -y -ss 9.0 -i output.mp4 -vframes 1 /tmp/check-act3.jpg
-   ffmpeg -y -ss 14.0 -i output.mp4 -vframes 1 /tmp/check-act4.jpg
-   ffmpeg -y -ss 17.5 -i output.mp4 -vframes 1 /tmp/check-act5.jpg
+   ffmpeg -n -ss 1.5 -i promo.mp4 -vframes 1 check-act1.jpg
+   ffmpeg -n -ss 5.0 -i promo.mp4 -vframes 1 check-act2.jpg
+   ffmpeg -n -ss 9.0 -i promo.mp4 -vframes 1 check-act3.jpg
+   ffmpeg -n -ss 14.0 -i promo.mp4 -vframes 1 check-act4.jpg
+   ffmpeg -n -ss 17.5 -i promo.mp4 -vframes 1 check-act5.jpg
    ```
 3. Visually open and inspect every extracted frame, checking:
    - Zero text clipping, zero overlapping elements, zero broken fonts/fallback boxes

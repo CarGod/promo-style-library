@@ -1,0 +1,9 @@
+{
+  "version": "1.2.0",
+  "style_count": 18,
+  "updated_at": "2026-12-15",
+  "changelog": [
+    "Check for new releases and styles before each use, with fast-forward updates for clean main clones.",
+    "Add HyperFrames Core Skills, CLI setup and a local MP4 workflow."
+  ]
+}

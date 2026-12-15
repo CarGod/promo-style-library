@@ -45,32 +45,95 @@
 
 ---
 
-## 安装 Agent Skill / Install the Agent Skill
+## 安装与首次出片 / Setup
 
-将本仓库克隆到你的 Agent Skills 目录（或直接软链）：
+### 1. 准备视频制作环境
+
+安装 [Node.js 22.19 或更高版本](https://nodejs.org/)、Git 和包含 `ffprobe` 的 [FFmpeg](https://ffmpeg.org/download.html)。先在制作视频的工作目录检查已有工具。
 
 ```bash
-# Generic (Claude Code / Codex / Antigravity / Cindy)
+node --version
+npm --version
+npx --version
+git --version
+ffmpeg -version
+ffprobe -version
+hyperframes --version
+```
+
+[HyperFrames](https://github.com/heygen-com/hyperframes) 的 **Core Skills** 负责指导 Agent 编排画面，**CLI** 负责检查、预览和渲染。缺少哪项就安装哪项。第一条命令中选中 **Core Skills**、实际使用的 Agent 和安装范围。项目级安装请在视频项目中执行。
+
+```bash
+npx skills add heygen-com/hyperframes
+npm install -g hyperframes
+```
+
+不想全局安装 CLI 时，可把下文的 `hyperframes` 命令统一换成 `npx hyperframes`。重新加载 Agent 后，确认能找到 `hyperframes` 和 `hyperframes-cli` 两个 Skill，再检查环境。
+
+```bash
+hyperframes --version
+hyperframes skills check
+hyperframes doctor
+```
+
+先解决缺失的核心 Skill、浏览器或 FFmpeg 等渲染依赖。仅浏览画廊无需安装这些工具。
+
+### 2. 安装风格库
+
+使用支持 `~/.agents/skills` 的 Agent 时，克隆一次即可。
+
+```bash
 git clone https://github.com/CarGod/promo-style-library.git ~/.agents/skills/promo-style-library
 ```
 
-或在任意项目中仅引用仓库目录：
+也可以在项目根目录将已有的独立克隆软链到 `.agents/skills/promo-style-library`。确保 Agent 能读取整个目录，包括 `scripts/` 和 `styles/`。
+
+### 3. 每次调用前检查更新
+
+Agent 按 [SKILL.md 的 Step 0](./SKILL.md) 在选风格前运行一次检查。全局安装后也可手动运行。旧版安装尚未包含检查脚本，首次升级请在干净的官方克隆中运行一次 `git pull --ff-only origin main`，再重新加载 Skill。
 
 ```bash
-git clone https://github.com/CarGod/promo-style-library.git
-ln -s "$(pwd)/promo-style-library" .agents/skills/promo-style-library
+node ~/.agents/skills/promo-style-library/scripts/check-update.mjs
 ```
 
-安装后，直接向你的 Agent 发送任意风格口令即可启动制作，例如：
+- 官方 Git 克隆会抓取远端 `main`，比较提交。仅在当前分支为 `main`、工作区干净且能快进时自动执行 `git pull --ff-only`，然后重新读取 Skill 和风格目录。
+- 复制安装或使用其他来源时，检查器比较本地与[远端 version.json](https://raw.githubusercontent.com/CarGod/promo-style-library/main/version.json) 的版本号和风格数。任一增加都会提示重新克隆。想保留本地修改或分支时，也可在空闲目录执行以下命令，核对后将 Agent 的 Skill 路径切换到新副本。
 
-> 请使用 `promo-style-library` 的 `apple-keynote` 风格，为我的产品「FlowNote」制作一条 20 秒 1080p 60fps 宣传片，核心卖点是离线秒开、双向图谱、一键出版。
+```bash
+git clone https://github.com/CarGod/promo-style-library.git promo-style-library-latest
+```
+
+网络不可用时会提示无法确认版本，仍可使用本地配方。检查只在调用 Skill 时执行，无常驻进程。维护者发布时请同步更新 `version.json` 的版本、风格总数、日期和更新说明，以及总目录、浏览器数据和页面引用的版本号。
+
+### 4. 制作并验证第一条视频
+
+在风格库之外创建示例项目。已有 HyperFrames 项目可直接进入项目目录。下面假设已安装 Core Skills。
+
+```bash
+hyperframes init my-video --skip-skills
+cd my-video
+```
+
+向 Agent 提供产品素材和有权使用的配乐，例如：
+
+> 请使用 `promo-style-library` 的 `apple-keynote` 配方和 HyperFrames，为「FlowNote」制作 20 秒 1080p 60fps 宣传片。突出离线秒开、双向图谱、一键出版。用我提供的音乐锁拍，完成五幕并导出 MP4。
+
+Agent 完成画面编排与音轨接入后，在项目目录执行以下命令。检查失败时先修正问题，再渲染。
+
+```bash
+hyperframes check
+hyperframes render --fps 60 --format mp4 --output promo.mp4
+ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,pix_fmt -of json promo.mp4
+```
+
+确认视频为 1920×1080、60 fps、H.264，并有音轨。最后抽看五幕，试听转场与收尾。
 
 ---
 
 ## 搭配 HyperFrames 与配乐锁拍工作流 / HyperFrames Workflow
 
 1. **选定风格配方**：在[在线画廊](https://luffyliu.com/promo-style-library/)挑选心仪风格，复制对应的 `style_id` 与口令，或让 Agent 读取 `styles/<style_id>.json`。
-2. **生成或导入配乐**：使用配方中的 `music.prompt` 与 `music.bpm`，通过 [Google Flow Music](https://flow.google.com)（进入 Music 模块）生成无版权定制配乐，或使用任意匹配 BPM 的无版权音乐。
+2. **生成或导入配乐**：使用配方中的 `music.prompt` 与 `music.bpm`，通过 [Google Flow Music](https://flow.google.com)（进入 Music 模块）生成定制配乐并确认使用权限，或导入已获授权且节拍匹配的音乐。
 3. **精准节拍锁帧**：运行 `hyperframes beats <audio-file>` 提取真实节拍点，将 5 幕切换与视觉爆点精准对齐到重拍。
 4. **严格执行 60fps 零卡顿红线**：
    - 运动层禁用 `backdrop-filter: blur()`；
@@ -84,6 +147,9 @@ ln -s "$(pwd)/promo-style-library" .agents/skills/promo-style-library
 
 ```text
 promo-style-library/
+├── version.json        # Version, style count, date and changelog
+├── scripts/
+│   └── check-update.mjs # Per-invocation update check
 ├── index.html          # Zero-dependency interactive visual style gallery
 ├── SKILL.md            # Standard Agent Skill definition & 60fps workflow
 ├── styles/
