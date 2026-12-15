@@ -9,11 +9,12 @@
 
 ## 核心特性 / Highlights
 
+- **自主导演决策体系 (`v2.1.0 · Autonomous Creative Director`)**：升级 `SKILL.md` 开拍前置大脑——Agent 动笔写代码或找素材前必须先完成 **Step 1（导演顶层设计 + 逐幕媒材与音频决策表，严禁跨片套壳复用同一转场噱头）** 与 **Step 2（画面选型矩阵 + 音频 4 档自主处理决策表）**，自主判断何时用实拍视频、何时用 AI 绿幕分层、何时用原生 HTML/SVG 动效，以及每段原声究竟全静音、`demucs` 剥离 BGM 留纯干声，还是保留现场氛围压低配乐。
 - **26 套跨行业大品牌风格配方 (`styles/`)**：覆盖科技硬件、SaaS / AI / 开发者工具、消费教育游戏化、时尚生活方式、强节奏潮流广告、奢品与服装高定、游戏行业、艺术与电影叙事八大类。每套配方均包含精准 Hex 色板、字体体系、GPU 无卡顿缓动参数、5 幕分镜结构、英文配乐 Prompt、推荐 BPM 与一键下单口令。
 - **零外部依赖可视化画廊 (`index.html`)**：支持分类筛选与关键词搜索；每张卡片内建实时 CSS / SVG 微型动态预览舞台；点击卡片打开详情抽屉即可复制色板、Music Prompt 与 Agent 口令。
 - **实拍成片样片 (`demos/`)**：内置 `v2.0.0` 旗舰代表作 **《云织 · 60 秒电影院级品牌大片》**（融合历史实拍胶片、AI 透明分层、原生 60fps 排版与 Google Flow Music + 物理建模音效），以及 `apple-keynote`、`duolingo-launch`、`ghibli-pastoral` 共四支 1080p 60fps HyperFrames 实机渲染成片，可直接在画廊播放验看。
-- **电影级四层混合编排协议 (`v2.0.0`)**：从 `SKILL.md` 到工具链完整沉淀电影级多媒材混合制作方法论——真实视频片段层（跨时代胶片/4K 滤镜递进）+ AI 透明分层层（`scripts/chroma-unmix.py`）+ 原生 HTML/CSS/SVG 60fps 排版动效层 + Google Flow Music (`Lyria 3.5`) 与物理建模音效母带层，由共享毫秒级 `cue-sheet` 精准驱动。
-- **开箱即用的标准 Agent Skill (`SKILL.md`)**：可直接接入 Claude Code、Codex、Antigravity、Cindy 等支持 `SKILL.md` 规范的 AI Agent，内置统一的 60fps 节拍锁帧工作流、四层多媒材混合编排规范与工程红线。
+- **电影级四层混合编排协议 (`v2.0.0 → v2.1.0`)**：从 `SKILL.md` 到工具链完整沉淀电影级多媒材混合制作方法论——真实视频片段层（跨时代胶片/4K 滤镜递进）+ AI 透明分层层（`scripts/chroma-unmix.py`）+ 原生 HTML/CSS/SVG 60fps 排版动效层 + Google Flow Music (`Lyria 3.5`) 与物理建模音效母带层，由共享毫秒级 `cue-sheet` 精准驱动。
+- **开箱即用的标准 Agent Skill (`SKILL.md`)**：可直接接入 Claude Code、Codex、Antigravity、Cindy 等支持 `SKILL.md` 规范的 AI Agent，内置自主导演前置决策、60fps 节拍锁帧工作流、四层多媒材混合编排规范与工程红线。
 
 ---
 
@@ -144,6 +145,19 @@ ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,pix_f
 ```
 
 确认视频为 1920×1080、60 fps、H.264，并有音轨。最后抽看五幕，试听转场与收尾。
+
+---
+
+## v2.1.0 自主导演决策体系 / Autonomous Creative Director
+
+`v2.1.0` 在 `v2.0.0` 四层混合编排底座之上，为 `SKILL.md` 植入了**开拍前导演顶层设计与自主决策大脑**——让拿到 Skill 的任何 AI Agent 不再机械套用单一模板，而是先完成完整剧情、转场与媒材规划：
+
+1. **Step 1 — Mandatory Director's Blueprint（开拍前必先做导演顶层设计）**：
+   - **禁止跨片套壳复用同一转场噱头**：根据题材本质定制专属转场（软件/AI 工具适合机械键盘逐字删字，歌手/人物纪录片适合原声 J-Cut + `4:3 → 16:9` 画幅扩张，舞者/运动适合动作 Match Cut + 节拍起拍）；
+   - **开拍前先输出「逐幕媒材与音频决策表」**：写代码或下载素材前，先定清每一幕的 `时间`、`情绪目标`、`画面来源`、`画面预处理`、`音频处理方式`、`专属转场机制`。
+2. **Step 2 — 自主媒材与音频决策矩阵（When to Use What）**：
+   - **画面选型决策**：在**找真实视频**（`yt-dlp`/本地实拍，裁水印台标、统一 60fps 无声源、按需跨时代调色或保留 `4:3` 真实画幅）、**AI 生图 + `scripts/chroma-unmix.py` 透明分层**（水彩绘本、微距奢品织物、无实拍替代的高定前景）、**原生 HTML/CSS/SVG 60fps 动效**（App UI、3D 翻卡、Bento Grid、数据图表、动态画幅幕布与零幻觉中英字幕）之间按场景选型并自由叠层混搭。
+   - **音频 4 档自主处理**：① **全静音**（纯视觉/机械蒙太奇交由统一配乐 + Foley）；② **只留纯净人声干声**（`demucs htdemucs_ft` 剥离原片冲突 BGM，叠统一配乐 + `0.85–1.3s` 余弦 S 曲线 Ducking）；③ **保留原声 + 现场氛围**（演唱会呐喊/关键喜剧包袱声穿透，配乐压低 `-14~-15 dB`）；④ **统一原声与母带**（Google Flow Music 纯器乐原声 + `-15 LUFS` 双通线性 `loudnorm`）。
 
 ---
 

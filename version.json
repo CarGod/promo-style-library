@@ -1,10 +1,10 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "style_count": 26,
   "updated_at": "2026-12-15",
   "changelog": [
-    "Upgrade SKILL.md and README.md to v2.0.0 Cinematic 4-Layer Hybrid Production Architecture: Archival/Live <video> montage with cross-era grading (16mm yellowed silent film -> silver-halide monochrome -> 4K modern), AI transparent PNG layering via scripts/chroma-unmix.py, 60fps GPU-safe HTML/CSS/SVG typography with offline CJK/English fonts, and Google Flow Music (Lyria 3.5) + physical Foley SFX synced to a shared millisecond cue-sheet.",
-    "Add 60-second flagship brand cinema film showcase (demos/yunzhi-60s-cinema-film.mp4, web-optimized 1080p 60fps with -movflags +faststart, and poster frame demos/yunzhi-60s-cinema-poster.jpg) linked to hollywood-imax and bottega-craft.",
-    "Add a full-width Featured v2.0.0 Cinema Showcase card at the top of the gallery's Live Showcase section above a clean 3-column showcase grid (apple-keynote, duolingo-launch, ghibli-pastoral), remove non-public demo assets, and sync styles/styles.json and styles/styles-data.js to v2.0.0."
+    "Upgrade SKILL.md to v2.1.0 Autonomous Creative Director: add Step 1 Mandatory Director's Blueprint (banning cross-film transition gimmick recycling and requiring a pre-production Act-by-Act Media & Audio Decision Table) and Step 2 Autonomous Media & Audio Decision Matrix (When to Use What across real <video>, AI green-screen chroma-unmix, and native HTML/CSS/SVG + 4-tier audio strategy: Strip All / demucs htdemucs_ft pure vocals + 0.85-1.3s cosine ducking / raw voice + crowd ambience at -14~-15 dB / Google Flow Music instrumental + -15 LUFS two-pass linear loudnorm).",
+    "Sync README.md, styles/styles.json, styles/styles-data.js, and index.html to v2.1.0.",
+    "Previous v2.0.0: Cinematic 4-Layer Hybrid Production Architecture, zero-blank-frame video overlap rules, 60-second flagship cinema showcase, and 3-column showcase grid."
   ]
 }
