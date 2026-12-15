@@ -1,0 +1,109 @@
+{
+  "id": "hoyoverse-anime",
+  "name_zh": "米哈游 · 二次元旗舰手游大片",
+  "name_en": "HoYoverse Anime",
+  "category": "gaming",
+  "category_zh": "游戏行业",
+  "tagline": "流金星芒点亮深蓝星图，菱形徽章在角色与世界观卡片之间流转",
+  "tone": "开场遥远空灵，中段弦乐抬升，角色登场后留一拍静默",
+  "mode": "dark",
+  "palette": [
+    {
+      "role": "星穹深蓝",
+      "name": "Astral Navy",
+      "hex": "#0B1434"
+    },
+    {
+      "role": "流金星芒",
+      "name": "Starlight Gold",
+      "hex": "#E8C574"
+    },
+    {
+      "role": "极光蓝",
+      "name": "Aurora Blue",
+      "hex": "#73C9FA"
+    },
+    {
+      "role": "星云紫",
+      "name": "Nebula Violet",
+      "hex": "#6958A2"
+    },
+    {
+      "role": "月光白",
+      "name": "Moon White",
+      "hex": "#FFF7DE"
+    },
+    {
+      "role": "暮蓝山脊",
+      "name": "Dusk Blue",
+      "hex": "#20386B"
+    }
+  ],
+  "typography": {
+    "display": "Georgia / Songti SC Semibold，标题字距 0.12em",
+    "body": "PingFang SC / Noto Sans CJK Regular",
+    "mono": "Menlo 标注星区编号",
+    "hierarchy": "角色卡居右，左侧只排姓名与一行身份，世界观卡用同一菱形固定视线"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.65s – 0.85s",
+    "stagger": "90ms – 120ms",
+    "signature_moves": [
+      "星图缓推，远近星层错速位移",
+      "菱形徽章旋转四分之一圈引出角色",
+      "人物与场景卡交叉淡入，保留同一条地平线"
+    ],
+    "anti_jank_rules": [
+      "将星空预绘成两张矢量底图，避免逐颗粒子运算",
+      "角色与徽章独立合成，光晕使用静态径向渐变",
+      "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "观星",
+      "time": "0.00s – 4.00s",
+      "goal": "孤星照亮山脊，镜头从夜空降到陌生大陆的轮廓"
+    },
+    {
+      "act": "Act 2",
+      "title": "引路人",
+      "time": "4.00s – 8.00s",
+      "goal": "星点落成菱形徽章，原创角色卡从右侧升起，露出姓名与来意"
+    },
+    {
+      "act": "Act 3",
+      "title": "越界",
+      "time": "8.00s – 12.00s",
+      "goal": "沿披风方向切入世界观卡，从云海穿到城门"
+    },
+    {
+      "act": "Act 4",
+      "title": "同行",
+      "time": "12.00s – 16.00s",
+      "goal": "用两段实机片段串起探索和队友协作，弦乐在第二段达到峰值"
+    },
+    {
+      "act": "Act 5",
+      "title": "启程",
+      "time": "16.00s – 20.00s",
+      "goal": "徽章回到中央，落版游戏名、已确认的平台与预约入口"
+    }
+  ],
+  "music": {
+    "genre": "Symphonic Electronica / Celesta & Strings",
+    "bpm": 120,
+    "energy": "星空独奏渐入全乐团，尾音回到钟琴",
+    "prompt": "20-second instrumental in 4/4 at 120 BPM, 10 bars. Begin with celesta over a distant synth pad. Introduce a solo violin motif in bar 3. Add arpeggiated synths in bar 5 and lift into full strings and cinematic drums in bars 7–8. Resolve on the opening motif in the last two bars. No vocals."
+  },
+  "use_cases": [
+    "二次元 RPG 手游首曝",
+    "原创角色展示与新区域预告",
+    "幻想世界观与版本更新"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `hoyoverse-anime` 风格，为【游戏名称】制作 20 秒 1080p 60fps 宣传片。突出【核心玩法】、【视觉亮点】、【平台与发行信息】，落版【一句话 Slogan】。按 `styles/hoyoverse-anime.json` 的五幕分镜表现流金星芒点亮深蓝星图，菱形徽章在角色与世界观卡片之间流转。用 Google Flow Music 生成 120 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+}

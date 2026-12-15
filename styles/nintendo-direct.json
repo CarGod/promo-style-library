@@ -1,0 +1,109 @@
+{
+  "id": "nintendo-direct",
+  "name_zh": "任天堂 · 主机游戏直面会",
+  "name_en": "Nintendo Direct",
+  "category": "gaming",
+  "category_zh": "游戏行业",
+  "tagline": "白底红色横拉转场，玩法标签跟随实机镜头依次就位",
+  "tone": "明朗、轻松，像朋友轮流演示一项新玩法",
+  "mode": "light",
+  "palette": [
+    {
+      "role": "直面会红",
+      "name": "Direct Red",
+      "hex": "#E60012"
+    },
+    {
+      "role": "纸白",
+      "name": "Clean White",
+      "hex": "#FFFFFF"
+    },
+    {
+      "role": "标题墨黑",
+      "name": "Graphite",
+      "hex": "#20252B"
+    },
+    {
+      "role": "天空蓝",
+      "name": "Sky Blue",
+      "hex": "#99DEFF"
+    },
+    {
+      "role": "草地绿",
+      "name": "Meadow Green",
+      "hex": "#58BC74"
+    },
+    {
+      "role": "阳光黄",
+      "name": "Sun Yellow",
+      "hex": "#FFD653"
+    }
+  ],
+  "typography": {
+    "display": "Helvetica Neue / PingFang SC Bold",
+    "body": "Arial / PingFang SC Regular",
+    "mono": "Menlo Medium 标注玩家人数",
+    "hierarchy": "画面保留大块白边，红色标签邻接玩法演示，人数与平台分行显示"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.40s – 0.60s",
+    "stagger": "80ms – 100ms",
+    "signature_moves": [
+      "红色箭头横拉带出下一张玩法卡",
+      "短标签随镜头从画面左侧滑入",
+      "两个原创玩家标记沿平台交替跳跃"
+    ],
+    "anti_jank_rules": [
+      "在固定裁切框中平移整张玩法卡",
+      "文字与箭头分层，翻页时保持标签可读且不缩放字体",
+      "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "招呼",
+      "time": "0.00s – 4.44s",
+      "goal": "红色横条拉开白底标题，第一张实机卡进入画面"
+    },
+    {
+      "act": "Act 2",
+      "title": "单人试玩",
+      "time": "4.44s – 8.89s",
+      "goal": "跟随角色跨过平台，标签用一个动词解释操作"
+    },
+    {
+      "act": "Act 3",
+      "title": "双人加入",
+      "time": "8.89s – 13.33s",
+      "goal": "第二位玩家入场，两人共同点亮终点旗帜"
+    },
+    {
+      "act": "Act 4",
+      "title": "更多关卡",
+      "time": "13.33s – 17.78s",
+      "goal": "横向切到不同场景，保持玩法标签和人数标记的位置"
+    },
+    {
+      "act": "Act 5",
+      "title": "约定",
+      "time": "17.78s – 20.00s",
+      "goal": "缩回白底，列出经确认的发售日期、支持平台和试玩入口"
+    }
+  ],
+  "music": {
+    "genre": "Playful Pop / Mallets & Funk Guitar",
+    "bpm": 108,
+    "energy": "木琴和切分吉他轮流领奏，结尾清爽明快",
+    "prompt": "20-second instrumental in 4/4 at 108 BPM, 9 bars. Open with a marimba pickup and a clean guitar groove. Add a warm bass line in bar 3. Answer the melody with a second mallet voice in bars 5–6. Switch to light hand percussion in bars 7–8 and finish with a compact major chord in bar 9. No vocals."
+  },
+  "use_cases": [
+    "主机游戏直面会与试玩预告",
+    "家庭同乐和本地双人合作",
+    "平台跳跃与独立游戏合集"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `nintendo-direct` 风格，为【游戏名称】制作 20 秒 1080p 60fps 宣传片。突出【核心玩法】、【视觉亮点】、【平台与发行信息】，落版【一句话 Slogan】。按 `styles/nintendo-direct.json` 的五幕分镜表现白底红色横拉转场，玩法标签跟随实机镜头依次就位。用 Google Flow Music 生成 108 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+}

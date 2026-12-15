@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>宣传片风格灵感库 · Promo Style Library</title>
-  <meta name="description" content="18 套跨行业大品牌产品发布会与宣传片动效风格配方，内置实时微预览画廊、实拍 60fps 样片、配乐 Prompt 与 Agent Skill。" />
+  <meta name="description" content="22 套跨行业大品牌产品发布会与宣传片动效风格配方，内置实时微预览画廊、实拍 60fps 样片、配乐 Prompt 与 Agent Skill。" />
   <style>
     :root {
       --bg: #f6f6f3;
@@ -499,7 +499,7 @@
     }
 
     /* ======================================================
-       18 BESPOKE LIVE ANIMATED MINI STAGES (GPU transform/opacity only)
+       22 BESPOKE LIVE ANIMATED MINI STAGES (GPU transform/opacity only)
        ====================================================== */
     .stage {
       width: 100%;
@@ -1402,8 +1402,8 @@
       color: #8a8a8a;
     }
 
-    /* Luxury & Fashion · each composition shares a 400 × 250 artboard. */
-    .fashion-art {
+    /* Luxury & Fashion and Gaming · each composition shares a 400 × 250 artboard. */
+    .stage-art {
       display: block;
       width: 100%;
       height: 100%;
@@ -1470,6 +1470,72 @@
       65%, 82%, 92% { transform: translateY(0); }
       74% { transform: translateY(-13px); }
       87% { transform: translateY(-3px); }
+    }
+
+    /* Gaming · four previews in a balanced two-by-two selection. */
+    @media (min-width: 1081px) {
+      .gallery-grid[data-category="gaming"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .style-card:has(.stage-art) .card-title-group {
+      row-gap: 2px;
+    }
+
+    .star-emblem, .arcade-cup, .arcade-score, .sector-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .star-emblem { animation: starTurn 8s ease-in-out infinite; }
+    .star-portrait { animation: starReveal 8s ease-in-out infinite; }
+    @keyframes starTurn {
+      0%, 42% { transform: rotate(0); }
+      50%, 92% { transform: rotate(90deg); }
+      100% { transform: rotate(180deg); }
+    }
+    @keyframes starReveal {
+      0%, 40%, 100% { opacity: 1; transform: translateY(0); }
+      50%, 90% { opacity: 0; transform: translateY(9px); }
+    }
+
+    .arcade-cup { animation: cupBounce 1.667s ease-out infinite; }
+    .arcade-score { animation: scorePop 1.667s .12s ease-out infinite; }
+    @keyframes cupBounce {
+      0%, 45%, 100% { transform: translateY(0); }
+      18% { transform: translateY(-10px) rotate(-5deg); }
+      31% { transform: translateY(2px) rotate(3deg); }
+    }
+    @keyframes scorePop {
+      0%, 32%, 100% { transform: scale(1); }
+      10% { transform: scale(.94); }
+      19% { transform: scale(1.07); }
+    }
+
+    .sector-ring { animation: ringStep 7.27s steps(16) infinite; }
+    .sector-data { animation: dataTick 1.82s steps(4) infinite; }
+    .sector-type { animation: typeSlice 5.45s steps(1) infinite; }
+    @keyframes ringStep { to { transform: rotate(90deg); } }
+    @keyframes dataTick { to { transform: translateY(-32px); } }
+    @keyframes typeSlice {
+      0%, 71% { transform: translateX(0); }
+      70.4% { transform: translateX(5px); }
+    }
+
+    .play-wipe {
+      transform: translateX(-470px);
+      animation: playSlide 4.44s cubic-bezier(.22, 1, .36, 1) infinite;
+    }
+    .play-jump { animation: platformHop 2.22s ease-in-out infinite; }
+    .play-jump.second { animation-delay: .34s; }
+    @keyframes playSlide {
+      0%, 62% { transform: translateX(-470px); }
+      84%, 100% { transform: translateX(410px); }
+    }
+    @keyframes platformHop {
+      0%, 50%, 100% { transform: translateY(0); }
+      24% { transform: translateY(-22px); }
     }
 
     /* ======================================================
@@ -2156,11 +2222,11 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <h1>大品牌发布会与宣传片风格库</h1>
-          <p>精选 18 套跨行业标杆动效配方，覆盖精准色板、5 幕分镜、配乐 Prompt 与 HyperFrames 60fps 零卡顿规范。点击任意风格即可预览细则并一键复制制作口令。</p>
+          <p>精选 22 套跨行业标杆动效配方，覆盖精准色板、5 幕分镜、配乐 Prompt 与 HyperFrames 60fps 零卡顿规范。点击任意风格即可预览细则并一键复制制作口令。</p>
         </div>
         <div class="hero-meta" aria-label="风格库统计">
           <div class="meta-stat">
-            <strong>18</strong>
+            <strong>22</strong>
             <span>标杆风格配方</span>
           </div>
           <div class="meta-stat">
@@ -2233,7 +2299,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./styles/styles-data.js?v=1.2.0"></script>
+  <script src="./styles/styles-data.js?v=1.3.0"></script>
   <script>
     (function () {
       const state = {
@@ -2298,8 +2364,8 @@
           .replace(/"/g, "&quot;");
       }
 
-      function fashionArt(content) {
-        return `<svg class="fashion-art" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${content}</svg>`;
+      function stageArt(content) {
+        return `<svg class="stage-art" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${content}</svg>`;
       }
 
       // Drawer and card can coexist. Keep SVG paint servers local to each instance.
@@ -2496,7 +2562,7 @@
               </div>`;
 
           case "hermes-atelier":
-            return fashionArt(`
+            return stageArt(`
               <defs>
                 <linearGradient id="silk-${scope}" x2="0" y2="1">
                   <stop stop-color="#A43D10"/><stop offset=".28" stop-color="#F37021"/>
@@ -2517,7 +2583,7 @@
               </g>`);
 
           case "chanel-monochrome":
-            return fashionArt(`
+            return stageArt(`
               <defs>
                 <linearGradient id="satin-${scope}" x2="1" y2=".4">
                   <stop stop-color="#0B0B0B"/><stop offset=".5" stop-color="#242424"/><stop offset="1" stop-color="#0B0B0B"/>
@@ -2539,7 +2605,7 @@
               </g>`);
 
           case "bottega-craft":
-            return fashionArt(`
+            return stageArt(`
               <defs>
                 <linearGradient id="leather-${scope}">
                   <stop stop-color="#00331F"/><stop offset=".12" stop-color="#004F30"/>
@@ -2564,7 +2630,7 @@
               <text x="166" y="197" font-size="10" fill="#112D23">01</text>`);
 
           case "lululemon-motion":
-            return fashionArt(`
+            return stageArt(`
               <defs>
                 <linearGradient id="stretch-${scope}" x2=".2" y2="1">
                   <stop stop-color="#FFFCF8"/><stop offset=".54" stop-color="#EEC8BD"/><stop offset="1" stop-color="#B77770"/>
@@ -2580,7 +2646,7 @@
               <text x="33" y="100" font-size="60" letter-spacing="-3" font-weight="500" fill="#312D2C">breathe<tspan fill="#D31334">.</tspan></text>`);
 
           case "uniqlo-lifewear":
-            return fashionArt(`
+            return stageArt(`
               <rect width="400" height="250" fill="#FFFFFF"/>
               <path d="M260 0V250M0 180H400" stroke="#DADAD8"/>
               <g fill="#161616" font-weight="bold" font-size="67" letter-spacing="-4">
@@ -2597,7 +2663,7 @@
               </g>`);
 
           case "jacquemus-sunlit":
-            return fashionArt(`
+            return stageArt(`
               <rect width="400" height="250" fill="#9AC9D9"/>
               <circle class="riviera-sun" cx="104" cy="102" r="65" fill="#FFE994"/>
               <path d="M0 125H400V250H0Z" fill="#EED1A2"/>
@@ -2612,6 +2678,118 @@
                 <path d="M271 166H307L303 181H275Z" fill="#873F2A"/>
               </g>
               <text x="26" y="168" font-size="20" letter-spacing="4" font-weight="bold" fill="#873F2A">SOLEIL</text>`);
+
+          case "hoyoverse-anime":
+            return stageArt(`
+              <defs>
+                <radialGradient id="nebula-${scope}" cx=".72" cy=".48" r=".72">
+                  <stop stop-color="#73C9FA"/><stop offset=".48" stop-color="#20386B"/><stop offset="1" stop-color="#0B1434"/>
+                </radialGradient>
+                <pattern id="stars-${scope}" width="89" height="67" patternUnits="userSpaceOnUse">
+                  <path fill="#FFF7DE" d="M23 11l1 4 3 1-3 1-1 4-1-4-3-1 3-1Z"/>
+                  <circle cx="65" cy="49" r=".9" fill="#E8C574"/>
+                  <circle cx="14" cy="40" r=".6" fill="#73C9FA"/>
+                </pattern>
+              </defs>
+              <rect width="400" height="250" fill="url(#nebula-${scope})"/>
+              <path fill="url(#stars-${scope})" d="M0 0H400V250H0Z M40 47V163H173V47Z" fill-rule="evenodd"/>
+              <path d="M0 196L76 159 138 202 232 140 285 165 362 120 400 141V250H0" fill="#20386B"/>
+              <path d="M0 178L98 211 149 191 240 215 400 155V250H0" fill="#0B1434"/>
+              <g stroke="#E8C574" fill="none">
+                <circle cx="287" cy="122" r="91" stroke-dasharray="1 6"/>
+                <path class="star-emblem" d="M287 23L386 122 287 221 188 122Z M287 32L377 122 287 212 197 122Z"/>
+              </g>
+              <path fill="#FFF7DE" d="M287 60Q292 115 327 122Q292 129 287 184Q282 129 247 122Q282 115 287 60"/>
+              <g class="star-portrait">
+                <path d="M287 43L366 122 287 201 208 122Z" fill="#0B1434"/>
+                <circle cx="287" cy="117" r="48" fill="#E8C574"/>
+                <path fill="#6958A2" d="M264 125Q243 99 268 84Q299 64 312 103Q313 132 344 138L316 141 325 151 288 190 245 151Z"/>
+                <path fill="#FFF7DE" d="M266 103L281 94 299 111 285 134 296 151 264 149 276 134 266 130 266 122 260 120Z"/>
+                <path fill="#0B1434" d="M260 109Q267 72 295 87Q320 92 308 129L286 106 289 119 274 101Z M240 154L275 134 287 149 295 135 332 155 287 201Z"/>
+                <path fill="#E8C574" d="M305 91l3 8 8 3-8 2-3 9-3-9-8-2 8-3Z M287 150l5 9-5 9-5-9Z"/>
+              </g>
+              <g fill="#E8C574" text-anchor="middle">
+                <path d="M101 59l3 12 10 3-10 3-3 12-3-12-10-3 10-3Z"/>
+                <text x="103" y="128" fill="#FFF7DE" font-family="Georgia, serif" font-size="32" letter-spacing="3">ASTRA</text>
+                <text x="103" y="151" font-size="9" letter-spacing="3">CHAPTER 01</text>
+              </g>`);
+
+          case "supercell-arcade":
+            return stageArt(`
+              <rect width="400" height="250" fill="#1161ED"/>
+              <path fill="#44D9FF" d="M0 37L200 129 0 86ZM0 157L200 129 0 206ZM122 0L200 129 73 0ZM286 0L200 129 358 0Z"/>
+              <path fill="#FFDF30" d="M400 0L308 0 189 250H400Z"/>
+              <path fill="#FF922E" d="M400 59L215 135 400 103ZM400 168L215 135 400 219Z"/>
+              <path fill="#FFFFFF" d="M70 45l5 17 16 4-16 5-5 17-5-17-15-5 15-4ZM316 66l4 13 12 3-12 4-4 13-4-13-12-4 12-3Z"/>
+              <g class="arcade-cup" stroke="#102249" stroke-width="6" stroke-linejoin="round">
+                <path fill="none" d="M165 62H133Q133 102 172 101M235 62H267Q267 102 228 101"/>
+                <path fill="#FF922E" d="M193 110H207V129H225V143H175V129H193Z"/>
+                <path fill="#FFDF30" d="M154 45H246L239 86Q231 118 200 118T161 86Z"/>
+                <path fill="#FF922E" stroke="none" d="M200 58L206 73 222 74 210 85 213 101 200 92 187 101 190 85 178 74 194 73Z"/>
+                <path stroke="#FFFFFF" stroke-width="4" d="M166 53H190"/>
+              </g>
+              <g transform="rotate(-5 200 169)" text-anchor="middle" font-size="55" font-weight="1000" font-family="Impact, Arial Black, sans-serif">
+                <g class="arcade-score" stroke="#102249" stroke-width="10" paint-order="stroke" stroke-linejoin="round">
+                  <text x="200" y="196" fill="#102249">COMBO ×3</text>
+                  <text x="200" y="190" fill="#FFFFFF">COMBO ×3</text>
+                </g>
+              </g>`);
+
+          case "cyberpunk-aaa":
+            return stageArt(`
+              <defs>
+                <pattern id="mesh-${scope}" width="25" height="25" patternUnits="userSpaceOnUse">
+                  <path d="M0 25V0H25" fill="none" stroke="#192733" stroke-width="1.5"/>
+                </pattern>
+                <pattern id="ticker-${scope}" width="23" height="32" patternUnits="userSpaceOnUse">
+                  <path d="M0 2H20M0 10H13M0 18H17M0 26H6" stroke="#54E5F8" stroke-width="2"/>
+                </pattern>
+              </defs>
+              <rect width="400" height="250" fill="#090D12"/>
+              <rect width="400" height="250" fill="url(#mesh-${scope})"/>
+              <path fill="#FCEE0A" d="M0 0H183L152 45H0Z"/>
+              <text x="23" y="35" font-family="monospace" font-weight="bold" font-size="11">SYS // ONLINE</text>
+              <rect class="sector-data" x="368" y="-8" width="21" height="314" fill="url(#ticker-${scope})" opacity=".65"/>
+              <path fill="#FCEE0A" d="M256 217H400V250H234Z"/>
+              <g fill="#192733" stroke="#526571">
+                <path d="M225 165V134H243V112H262V84H274V63H282V95H295V130H305V104H319V140H332V165Z"/>
+                <path stroke="#54E5F8" d="M270 104V138M277 88V116M310 115V129M248 124V132"/>
+              </g>
+              <g fill="none" stroke="#FCEE0A">
+                <circle cx="277" cy="125" r="65" stroke-dasharray="4 6.21"/>
+                <circle class="sector-ring" cx="277" cy="125" r="71" stroke-width="4" stroke-dasharray="26 85.53"/>
+                <path d="M277 45V74M277 176V205M197 125H226M328 125H357M267 125H287M277 115V135"/>
+              </g>
+              <g class="sector-type" font-family="Impact, Arial Black, sans-serif" font-weight="900" fill="#FCEE0A" font-size="40">
+                <text x="22" y="118">SECTOR</text><text x="22" y="165" font-size="51">07</text>
+              </g>
+              <text x="25" y="198" font-family="monospace" letter-spacing="2" font-size="10" fill="#DDE9E9">NIGHT DISTRICT</text>`);
+
+          case "nintendo-direct":
+            return stageArt(`
+              <rect width="400" height="250" fill="#FFFFFF"/>
+              <path d="M0 31H118L136 49 118 67H0Z" fill="#E60012"/>
+              <text x="25" y="54" fill="#FFFFFF" font-weight="bold" font-size="15">2 PLAYERS</text>
+              <rect x="28" y="79" width="344" height="134" rx="15" fill="#99DEFF"/>
+              <circle cx="331" cy="111" r="18" fill="#FFD653"/>
+              <path fill="#FFFFFF" d="M38 128Q39 112 54 114Q70 82 91 115Q107 112 109 128ZM239 111Q240 102 250 103Q263 80 274 103Q287 101 289 111Z"/>
+              <path fill="#58BC74" d="M29 186H154V213H43Q28 213 28 198ZM186 166H281V213H186ZM312 151H372V198Q372 213 357 213H312Z"/>
+              <path stroke="#FFFFFF" stroke-width="4" d="M28 186H154M186 166H281M312 151H372"/>
+              <path stroke="#20252B" stroke-width="3" d="M328 149V103"/>
+              <path fill="#E60012" d="M330 103L354 111 330 119Z"/>
+              <g class="play-jump">
+                <rect x="97" y="152" width="34" height="32" rx="11" fill="#E60012"/>
+                <path stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" d="M113 163V169M122 163V169"/>
+              </g>
+              <g class="play-jump second">
+                <rect x="214" y="132" width="34" height="32" rx="11" fill="#FFD653"/>
+                <path stroke="#20252B" stroke-width="4" stroke-linecap="round" d="M230 143V149M239 143V149"/>
+              </g>
+              <text x="365" y="59" text-anchor="end" font-size="29" font-weight="900" letter-spacing="-1" fill="#20252B">CO-OP HOP</text>
+              <g class="play-wipe" fill="#E60012">
+                <path d="M0 0H355L449 125 355 250H0L94 125Z"/>
+                <path fill="#FFFFFF" d="M178 88H203L240 125 203 162H178L215 125Z"/>
+              </g>`);
 
           default:
             return `<div class="stage" style="background:#161615;color:#fff;">${escapeHtml(id)}</div>`;
@@ -2645,6 +2823,7 @@
             s.id,
             s.name_zh,
             s.name_en,
+            s.category,
             s.category_zh,
             s.tagline,
             s.tone,
@@ -2660,6 +2839,7 @@
 
       function renderGallery() {
         const list = getFilteredStyles();
+        els.galleryGrid.dataset.category = state.category;
         if (!list.length) {
           els.galleryGrid.innerHTML = `
             <div class="empty-state">

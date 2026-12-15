@@ -1,0 +1,109 @@
+{
+  "id": "supercell-arcade",
+  "name_zh": "Supercell · 休闲竞技手游爆发风",
+  "name_en": "Supercell Arcade",
+  "category": "gaming",
+  "category_zh": "游戏行业",
+  "tagline": "电光蓝与明黄斜切碰撞，粗描边连击数字弹起，奖杯随铜管重拍落下",
+  "tone": "短促、明快，得分反馈清晰，最后一拍有喜剧停顿",
+  "mode": "light",
+  "palette": [
+    {
+      "role": "电光蓝",
+      "name": "Electric Blue",
+      "hex": "#1161ED"
+    },
+    {
+      "role": "明黄",
+      "name": "Arcade Yellow",
+      "hex": "#FFDF30"
+    },
+    {
+      "role": "墨蓝描边",
+      "name": "Ink Navy",
+      "hex": "#102249"
+    },
+    {
+      "role": "亮青",
+      "name": "Power Cyan",
+      "hex": "#44D9FF"
+    },
+    {
+      "role": "高光白",
+      "name": "Flash White",
+      "hex": "#FFFFFF"
+    },
+    {
+      "role": "奖杯橙",
+      "name": "Cup Orange",
+      "hex": "#FF922E"
+    }
+  ],
+  "typography": {
+    "display": "Arial Black / Impact / PingFang SC Heavy，短词粗描边",
+    "body": "Arial Bold / PingFang SC Medium",
+    "mono": "Menlo Bold 排列连击倍数",
+    "hierarchy": "奖杯居中偏上，连击大字占下半幅，比分只留一个焦点"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.24, 1.45, 0.35, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.24s – 0.42s",
+    "stagger": "50ms – 70ms",
+    "signature_moves": [
+      "蓝黄斜面错开露出赛场",
+      "每次得分让数字从 86% 弹到 108% 再回落",
+      "奖杯带着两束三角形彩纸跳起"
+    ],
+    "anti_jank_rules": [
+      "描边与厚底阴影预绘为静态字形",
+      "彩纸按左右两组合成，避免每片独立模拟",
+      "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "开局",
+      "time": "0.00s – 3.33s",
+      "goal": "蓝黄斜面打开，俯视赛场并点亮目标区域"
+    },
+    {
+      "act": "Act 2",
+      "title": "上手",
+      "time": "3.33s – 6.67s",
+      "goal": "一次滑动带动角色穿过加分门，数字跳出"
+    },
+    {
+      "act": "Act 3",
+      "title": "连击",
+      "time": "6.67s – 11.67s",
+      "goal": "连续三次命中得分区，每个小节把倍数推高一级"
+    },
+    {
+      "act": "Act 4",
+      "title": "反超",
+      "time": "11.67s – 16.67s",
+      "goal": "比分持平后留半拍，最后一次传球触发奖杯与彩纸"
+    },
+    {
+      "act": "Act 5",
+      "title": "再来一局",
+      "time": "16.67s – 20.00s",
+      "goal": "奖杯弹到标题旁，保留组队邀请与下载入口"
+    }
+  ],
+  "music": {
+    "genre": "Arcade Brass / Electro Breaks",
+    "bpm": 144,
+    "energy": "铜管问答与快速电子鼓轮换，最后干脆收拍",
+    "prompt": "20-second instrumental in 4/4 at 144 BPM, 12 bars. Open with two bright brass stabs. Set up a springy electronic kick and clap in bars 3–4. Stack three rising horn answers across bars 5–7, pause briefly, then land a trophy fanfare in bars 8–10. Finish with two bars of playful synth plucks. No vocals."
+  },
+  "use_cases": [
+    "休闲竞技手游与派对游戏",
+    "联机对战赛季活动",
+    "连击挑战与排行榜短广告"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `supercell-arcade` 风格，为【游戏名称】制作 20 秒 1080p 60fps 宣传片。突出【核心玩法】、【视觉亮点】、【平台与发行信息】，落版【一句话 Slogan】。按 `styles/supercell-arcade.json` 的五幕分镜表现电光蓝与明黄斜切碰撞，粗描边连击数字弹起，奖杯随铜管重拍落下。用 Google Flow Music 生成 144 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+}

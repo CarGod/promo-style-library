@@ -1,0 +1,109 @@
+{
+  "id": "cyberpunk-aaa",
+  "name_zh": "PC 3A 科幻 · 战术射击发布会",
+  "name_en": "Cyberpunk AAA",
+  "category": "gaming",
+  "category_zh": "游戏行业",
+  "tagline": "高能战术黄切入暗色 HUD，准星框定虚构城市场景，数据流短暂错位",
+  "tone": "低频压迫、冷静精确，靠停顿和画面反差营造悬念",
+  "mode": "dark",
+  "palette": [
+    {
+      "role": "战术黄",
+      "name": "Signal Yellow",
+      "hex": "#FCEE0A"
+    },
+    {
+      "role": "夜幕黑",
+      "name": "Night Carbon",
+      "hex": "#090D12"
+    },
+    {
+      "role": "面板蓝灰",
+      "name": "Panel Slate",
+      "hex": "#192733"
+    },
+    {
+      "role": "冰青数据",
+      "name": "Data Cyan",
+      "hex": "#54E5F8"
+    },
+    {
+      "role": "金属白",
+      "name": "Steel White",
+      "hex": "#DDE9E9"
+    },
+    {
+      "role": "辅助刻度",
+      "name": "Grid Steel",
+      "hex": "#526571"
+    }
+  ],
+  "typography": {
+    "display": "Impact / Arial Black 紧排大写",
+    "body": "Helvetica Neue / PingFang SC Medium",
+    "mono": "Consolas / Menlo 用于虚构场景索引",
+    "hierarchy": "左侧两行标题，右侧准星框住城市地标，数据沿边缘单列排布"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.12, 0.85, 0.22, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.18s – 0.32s",
+    "stagger": "50ms – 65ms",
+    "signature_moves": [
+      "黄条水平硬切后露出夜景",
+      "分段圆环收拢到城市坐标图形",
+      "标题副本仅错位两帧，随后稳定停留"
+    ],
+    "anti_jank_rules": [
+      "用静态线网与少量分组刻度代替逐帧生成字符",
+      "故障只移动局部切片，避免整屏闪烁与实时滤镜",
+      "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "开机",
+      "time": "0.00s – 3.64s",
+      "goal": "黑底黄条跳出虚构城区编号，低频脉冲唤醒界面"
+    },
+    {
+      "act": "Act 2",
+      "title": "夜城",
+      "time": "3.64s – 7.27s",
+      "goal": "准星移向天际线，标出本章的城市地标"
+    },
+    {
+      "act": "Act 3",
+      "title": "深入",
+      "time": "7.27s – 12.73s",
+      "goal": "三段实机镜头依次呈现雨夜街区、垂直空间与多人协作"
+    },
+    {
+      "act": "Act 4",
+      "title": "断帧",
+      "time": "12.73s – 16.36s",
+      "goal": "音乐抽空，标题边缘短暂错位后切到无遮挡的城市全景"
+    },
+    {
+      "act": "Act 5",
+      "title": "发布",
+      "time": "16.36s – 20.00s",
+      "goal": "高能黄底压入游戏名、PC 平台与已公布的发行信息"
+    }
+  ],
+  "music": {
+    "genre": "Industrial Bass / Dark Techno",
+    "bpm": 132,
+    "energy": "机械低音逐层压紧，结尾以单次冲击收束",
+    "prompt": "20-second instrumental in 4/4 at 132 BPM, 11 bars. Start with a filtered sub pulse and metallic ticks. Add a clipped industrial kick in bar 3. Build a distorted bass ostinato through bars 5–7. Cut to a brief pocket of silence before a wide synth swell in bars 8–9. End with one low impact and a short tail. No vocals."
+  },
+  "use_cases": [
+    "PC 3A 科幻与战术射击游戏预告",
+    "赛博城市探索与多人模式揭晓",
+    "游戏展发布会与资料片首曝"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `cyberpunk-aaa` 风格，为【游戏名称】制作 20 秒 1080p 60fps 宣传片。突出【核心玩法】、【视觉亮点】、【平台与发行信息】，落版【一句话 Slogan】。按 `styles/cyberpunk-aaa.json` 的五幕分镜表现高能战术黄切入暗色 HUD，准星框定虚构城市场景，数据流短暂错位。用 Google Flow Music 生成 132 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+}

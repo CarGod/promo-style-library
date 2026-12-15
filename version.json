@@ -1,9 +1,8 @@
 {
-  "version": "1.2.0",
-  "style_count": 18,
+  "version": "1.3.0",
+  "style_count": 22,
   "updated_at": "2026-12-15",
   "changelog": [
-    "Check for new releases and styles before each use, with fast-forward updates for clean main clones.",
-    "Add HyperFrames Core Skills, CLI setup and a local MP4 workflow."
+    "Add Gaming for mobile, PC and console trailers with four animated previews and five-act recipes."
   ]
 }

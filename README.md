@@ -9,14 +9,14 @@
 
 ## 核心特性 / Highlights
 
-- **18 套跨行业大品牌风格配方 (`styles/`)**：覆盖科技硬件、SaaS / AI / 开发者工具、消费教育游戏化、时尚生活方式、强节奏潮流广告、奢品与服装高定六大类。每套配方均包含精准 Hex 色板、字体体系、GPU 无卡顿缓动参数、5 幕分镜结构、英文配乐 Prompt、推荐 BPM 与一键下单口令。
+- **22 套跨行业大品牌风格配方 (`styles/`)**：覆盖科技硬件、SaaS / AI / 开发者工具、消费教育游戏化、时尚生活方式、强节奏潮流广告、奢品与服装高定、游戏行业七大类。每套配方均包含精准 Hex 色板、字体体系、GPU 无卡顿缓动参数、5 幕分镜结构、英文配乐 Prompt、推荐 BPM 与一键下单口令。
 - **零外部依赖可视化画廊 (`index.html`)**：支持分类筛选与关键词搜索；每张卡片内建实时 CSS / SVG 微型动态预览舞台；点击卡片打开详情抽屉即可复制色板、Music Prompt 与 Agent 口令。
 - **实拍成片样片 (`demos/`)**：内置 `apple-keynote` 与 `duolingo-launch` 两条 1080p 60fps HyperFrames 实机渲染成片，可直接在画廊播放验看动效与节奏质感。
 - **开箱即用的标准 Agent Skill (`SKILL.md`)**：可直接接入 Claude Code、Codex、Antigravity、Cindy 等支持 `SKILL.md` 规范的 AI Agent，内置配乐锁拍工作流与 60fps 工程红线。
 
 ---
 
-## 收录风格一览 / 18 Benchmark Styles
+## 收录风格一览 / 22 Benchmark Styles
 
 | 行业分类 / Category | `style_id` | 风格名称 / Style | BPM | 样片 / Demo |
 | --- | --- | --- | --- | --- |
@@ -38,6 +38,14 @@
 | 奢品与服装高定 | `lululemon-motion` | 轻盈律动运动美学 · Lululemon Motion | 108 | — |
 | 奢品与服装高定 | `uniqlo-lifewear` | 极简功能服适人生 · UNIQLO LifeWear | 120 | — |
 | 奢品与服装高定 | `jacquemus-sunlit` | 南法阳光先锋时装 · Jacquemus Sunlit | 120 | — |
+| 游戏行业 | `hoyoverse-anime` | 米哈游 · 二次元旗舰手游大片 · HoYoverse Anime | 120 | — |
+| 游戏行业 | `supercell-arcade` | Supercell · 休闲竞技手游爆发风 · Supercell Arcade | 144 | — |
+| 游戏行业 | `cyberpunk-aaa` | PC 3A 科幻 · 战术射击发布会 · Cyberpunk AAA | 132 | — |
+| 游戏行业 | `nintendo-direct` | 任天堂 · 主机游戏直面会 · Nintendo Direct | 108 | — |
+
+### 游戏行业 / Gaming · 手游 / PC / 主机
+
+角色与世界观首曝用 `hoyoverse-anime`，手游连击与赛季奖励用 `supercell-arcade`。PC 科幻预告可选 `cyberpunk-aaa`，主机玩法串讲可选 `nintendo-direct`。画廊使用原创示意动效，制作成片时请替换为获授权的角色和实机素材，并核对平台、玩家人数与发行日期。
 
 ### 奢品与服装高定 / Luxury & Fashion
 
@@ -153,7 +161,7 @@ promo-style-library/
 ├── index.html          # Zero-dependency interactive visual style gallery
 ├── SKILL.md            # Standard Agent Skill definition & 60fps workflow
 ├── styles/
-│   ├── styles.json     # Master catalog of all 18 style recipes
+│   ├── styles.json     # Master catalog of all 22 style recipes
 │   ├── styles-data.js  # Browser bundle mirror for offline / GitHub Pages
 │   └── <style_id>.json # Individual structured style recipe files
 ├── demos/              # 1080p 60fps live showcase MP4s & poster frames

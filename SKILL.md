@@ -1,6 +1,6 @@
 ---
 name: promo-style-library
-description: Use when creating, storyboarding, or rendering flagship product launch videos, promo reels, or keynote trailers with HyperFrames. Provides 18 benchmark cross-industry brand style recipes (palettes, typography, 5-act storyboards, BPM/music prompts, GPU-safe motion curves) and strict 60fps rendering redlines.
+description: Use when creating, storyboarding, or rendering flagship product launch videos, promo reels, or keynote trailers with HyperFrames. Provides 22 benchmark cross-industry brand style recipes (palettes, typography, 5-act storyboards, BPM/music prompts, GPU-safe motion curves) and strict 60fps rendering redlines.
 ---
 
 # Promo Style Library — Agent Skill
@@ -40,7 +40,7 @@ npm install -g hyperframes
 
 Alternatively use `npx hyperframes` in place of `hyperframes` throughout. Recheck the installation, read the installed `hyperframes` Skill before authoring, and resolve required FFmpeg, FFprobe or browser issues reported by the checks before rendering. Recipe browsing alone does not require a renderer.
 
-Produce studio-grade, 60fps product launch videos and promo reels modeled after 18 cross-industry benchmark brand styles. Every recipe lives as structured JSON in `styles/<style_id>.json` alongside a master index at `styles/styles.json`.
+Produce studio-grade, 60fps product launch videos and promo reels modeled after 22 cross-industry benchmark brand styles. Every recipe lives as structured JSON in `styles/<style_id>.json` alongside a master index at `styles/styles.json`.
 
 ## Available Style IDs
 
@@ -64,6 +64,12 @@ Produce studio-grade, 60fps product launch videos and promo reels modeled after 
 | `lululemon-motion` | 轻盈律动运动美学 / Lululemon Motion | Luxury & Fashion | Light | 108 | Yoga, running, stretch fabrics |
 | `uniqlo-lifewear` | 极简功能服适人生 / UNIQLO LifeWear | Luxury & Fashion | Light | 120 | Everyday apparel, functional layers, colorways |
 | `jacquemus-sunlit` | 南法阳光先锋时装 / Jacquemus Sunlit | Luxury & Fashion | Light | 120 | Resort wear, accessories, playful campaigns |
+| `hoyoverse-anime` | 米哈游 · 二次元旗舰手游大片 / HoYoverse Anime | Gaming | Dark | 120 | Anime RPGs, character reveals, world exploration |
+| `supercell-arcade` | Supercell · 休闲竞技手游爆发风 / Supercell Arcade | Gaming | Light | 144 | Mobile competitions, party games, score challenges |
+| `cyberpunk-aaa` | PC 3A 科幻 · 战术射击发布会 / Cyberpunk AAA | Gaming | Dark | 132 | PC sci-fi reveals, tactical game showcases, expansions |
+| `nintendo-direct` | 任天堂 · 主机游戏直面会 / Nintendo Direct | Gaming | Light | 108 | Console showcases, co-op games, gameplay roundups |
+
+For Gaming (mobile, PC and console), use `hoyoverse-anime` for character and world reveals, `supercell-arcade` for scoring, `cyberpunk-aaa` for sci-fi and `nintendo-direct` for gameplay roundups. Use original or licensed assets. Label concept footage clearly and confirm platform, player count and release details before publishing.
 
 For Luxury & Fashion, choose the material or action first. Use `bottega-craft` for woven structure, `hermes-atelier` for hand finishing, and `lululemon-motion` for fabric in motion. Use the supplied product identity for the end card.
 

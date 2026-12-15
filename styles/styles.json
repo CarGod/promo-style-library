@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "updated_at": "2026-12-15",
   "categories": [
     {
@@ -36,6 +36,11 @@
       "id": "luxury-fashion",
       "name_zh": "奢品与服装高定",
       "name_en": "Luxury & Fashion"
+    },
+    {
+      "id": "gaming",
+      "name_zh": "游戏行业",
+      "name_en": "Gaming"
     }
   ],
   "styles": [
@@ -2012,6 +2017,442 @@
       ],
       "demo": null,
       "order_prompt": "请使用 promo-style-library 的 `jacquemus-sunlit` 风格，为【产品名称】制作 20 秒 1080p 60fps 宣传片。突出【卖点1】、【卖点2】、【卖点3】，落版【一句话 Slogan】。按 `styles/jacquemus-sunlit.json` 的五幕分镜表现奶油黄日轮越过陶土拱门，迷你包与巨幅建筑玩转尺度。用 Google Flow Music 生成 120 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+    },
+    {
+      "id": "hoyoverse-anime",
+      "name_zh": "米哈游 · 二次元旗舰手游大片",
+      "name_en": "HoYoverse Anime",
+      "category": "gaming",
+      "category_zh": "游戏行业",
+      "tagline": "流金星芒点亮深蓝星图，菱形徽章在角色与世界观卡片之间流转",
+      "tone": "开场遥远空灵，中段弦乐抬升，角色登场后留一拍静默",
+      "mode": "dark",
+      "palette": [
+        {
+          "role": "星穹深蓝",
+          "name": "Astral Navy",
+          "hex": "#0B1434"
+        },
+        {
+          "role": "流金星芒",
+          "name": "Starlight Gold",
+          "hex": "#E8C574"
+        },
+        {
+          "role": "极光蓝",
+          "name": "Aurora Blue",
+          "hex": "#73C9FA"
+        },
+        {
+          "role": "星云紫",
+          "name": "Nebula Violet",
+          "hex": "#6958A2"
+        },
+        {
+          "role": "月光白",
+          "name": "Moon White",
+          "hex": "#FFF7DE"
+        },
+        {
+          "role": "暮蓝山脊",
+          "name": "Dusk Blue",
+          "hex": "#20386B"
+        }
+      ],
+      "typography": {
+        "display": "Georgia / Songti SC Semibold，标题字距 0.12em",
+        "body": "PingFang SC / Noto Sans CJK Regular",
+        "mono": "Menlo 标注星区编号",
+        "hierarchy": "角色卡居右，左侧只排姓名与一行身份，世界观卡用同一菱形固定视线"
+      },
+      "motion": {
+        "easing_primary": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "duration_range": "0.65s – 0.85s",
+        "stagger": "90ms – 120ms",
+        "signature_moves": [
+          "星图缓推，远近星层错速位移",
+          "菱形徽章旋转四分之一圈引出角色",
+          "人物与场景卡交叉淡入，保留同一条地平线"
+        ],
+        "anti_jank_rules": [
+          "将星空预绘成两张矢量底图，避免逐颗粒子运算",
+          "角色与徽章独立合成，光晕使用静态径向渐变",
+          "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+        ]
+      },
+      "storyboard": [
+        {
+          "act": "Act 1",
+          "title": "观星",
+          "time": "0.00s – 4.00s",
+          "goal": "孤星照亮山脊，镜头从夜空降到陌生大陆的轮廓"
+        },
+        {
+          "act": "Act 2",
+          "title": "引路人",
+          "time": "4.00s – 8.00s",
+          "goal": "星点落成菱形徽章，原创角色卡从右侧升起，露出姓名与来意"
+        },
+        {
+          "act": "Act 3",
+          "title": "越界",
+          "time": "8.00s – 12.00s",
+          "goal": "沿披风方向切入世界观卡，从云海穿到城门"
+        },
+        {
+          "act": "Act 4",
+          "title": "同行",
+          "time": "12.00s – 16.00s",
+          "goal": "用两段实机片段串起探索和队友协作，弦乐在第二段达到峰值"
+        },
+        {
+          "act": "Act 5",
+          "title": "启程",
+          "time": "16.00s – 20.00s",
+          "goal": "徽章回到中央，落版游戏名、已确认的平台与预约入口"
+        }
+      ],
+      "music": {
+        "genre": "Symphonic Electronica / Celesta & Strings",
+        "bpm": 120,
+        "energy": "星空独奏渐入全乐团，尾音回到钟琴",
+        "prompt": "20-second instrumental in 4/4 at 120 BPM, 10 bars. Begin with celesta over a distant synth pad. Introduce a solo violin motif in bar 3. Add arpeggiated synths in bar 5 and lift into full strings and cinematic drums in bars 7–8. Resolve on the opening motif in the last two bars. No vocals."
+      },
+      "use_cases": [
+        "二次元 RPG 手游首曝",
+        "原创角色展示与新区域预告",
+        "幻想世界观与版本更新"
+      ],
+      "demo": null,
+      "order_prompt": "请使用 promo-style-library 的 `hoyoverse-anime` 风格，为【游戏名称】制作 20 秒 1080p 60fps 宣传片。突出【核心玩法】、【视觉亮点】、【平台与发行信息】，落版【一句话 Slogan】。按 `styles/hoyoverse-anime.json` 的五幕分镜表现流金星芒点亮深蓝星图，菱形徽章在角色与世界观卡片之间流转。用 Google Flow Music 生成 120 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+    },
+    {
+      "id": "supercell-arcade",
+      "name_zh": "Supercell · 休闲竞技手游爆发风",
+      "name_en": "Supercell Arcade",
+      "category": "gaming",
+      "category_zh": "游戏行业",
+      "tagline": "电光蓝与明黄斜切碰撞，粗描边连击数字弹起，奖杯随铜管重拍落下",
+      "tone": "短促、明快，得分反馈清晰，最后一拍有喜剧停顿",
+      "mode": "light",
+      "palette": [
+        {
+          "role": "电光蓝",
+          "name": "Electric Blue",
+          "hex": "#1161ED"
+        },
+        {
+          "role": "明黄",
+          "name": "Arcade Yellow",
+          "hex": "#FFDF30"
+        },
+        {
+          "role": "墨蓝描边",
+          "name": "Ink Navy",
+          "hex": "#102249"
+        },
+        {
+          "role": "亮青",
+          "name": "Power Cyan",
+          "hex": "#44D9FF"
+        },
+        {
+          "role": "高光白",
+          "name": "Flash White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "role": "奖杯橙",
+          "name": "Cup Orange",
+          "hex": "#FF922E"
+        }
+      ],
+      "typography": {
+        "display": "Arial Black / Impact / PingFang SC Heavy，短词粗描边",
+        "body": "Arial Bold / PingFang SC Medium",
+        "mono": "Menlo Bold 排列连击倍数",
+        "hierarchy": "奖杯居中偏上，连击大字占下半幅，比分只留一个焦点"
+      },
+      "motion": {
+        "easing_primary": "cubic-bezier(0.24, 1.45, 0.35, 1)",
+        "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "duration_range": "0.24s – 0.42s",
+        "stagger": "50ms – 70ms",
+        "signature_moves": [
+          "蓝黄斜面错开露出赛场",
+          "每次得分让数字从 86% 弹到 108% 再回落",
+          "奖杯带着两束三角形彩纸跳起"
+        ],
+        "anti_jank_rules": [
+          "描边与厚底阴影预绘为静态字形",
+          "彩纸按左右两组合成，避免每片独立模拟",
+          "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+        ]
+      },
+      "storyboard": [
+        {
+          "act": "Act 1",
+          "title": "开局",
+          "time": "0.00s – 3.33s",
+          "goal": "蓝黄斜面打开，俯视赛场并点亮目标区域"
+        },
+        {
+          "act": "Act 2",
+          "title": "上手",
+          "time": "3.33s – 6.67s",
+          "goal": "一次滑动带动角色穿过加分门，数字跳出"
+        },
+        {
+          "act": "Act 3",
+          "title": "连击",
+          "time": "6.67s – 11.67s",
+          "goal": "连续三次命中得分区，每个小节把倍数推高一级"
+        },
+        {
+          "act": "Act 4",
+          "title": "反超",
+          "time": "11.67s – 16.67s",
+          "goal": "比分持平后留半拍，最后一次传球触发奖杯与彩纸"
+        },
+        {
+          "act": "Act 5",
+          "title": "再来一局",
+          "time": "16.67s – 20.00s",
+          "goal": "奖杯弹到标题旁，保留组队邀请与下载入口"
+        }
+      ],
+      "music": {
+        "genre": "Arcade Brass / Electro Breaks",
+        "bpm": 144,
+        "energy": "铜管问答与快速电子鼓轮换，最后干脆收拍",
+        "prompt": "20-second instrumental in 4/4 at 144 BPM, 12 bars. Open with two bright brass stabs. Set up a springy electronic kick and clap in bars 3–4. Stack three rising horn answers across bars 5–7, pause briefly, then land a trophy fanfare in bars 8–10. Finish with two bars of playful synth plucks. No vocals."
+      },
+      "use_cases": [
+        "休闲竞技手游与派对游戏",
+        "联机对战赛季活动",
+        "连击挑战与排行榜短广告"
+      ],
+      "demo": null,
+      "order_prompt": "请使用 promo-style-library 的 `supercell-arcade` 风格，为【游戏名称】制作 20 秒 1080p 60fps 宣传片。突出【核心玩法】、【视觉亮点】、【平台与发行信息】，落版【一句话 Slogan】。按 `styles/supercell-arcade.json` 的五幕分镜表现电光蓝与明黄斜切碰撞，粗描边连击数字弹起，奖杯随铜管重拍落下。用 Google Flow Music 生成 144 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+    },
+    {
+      "id": "cyberpunk-aaa",
+      "name_zh": "PC 3A 科幻 · 战术射击发布会",
+      "name_en": "Cyberpunk AAA",
+      "category": "gaming",
+      "category_zh": "游戏行业",
+      "tagline": "高能战术黄切入暗色 HUD，准星框定虚构城市场景，数据流短暂错位",
+      "tone": "低频压迫、冷静精确，靠停顿和画面反差营造悬念",
+      "mode": "dark",
+      "palette": [
+        {
+          "role": "战术黄",
+          "name": "Signal Yellow",
+          "hex": "#FCEE0A"
+        },
+        {
+          "role": "夜幕黑",
+          "name": "Night Carbon",
+          "hex": "#090D12"
+        },
+        {
+          "role": "面板蓝灰",
+          "name": "Panel Slate",
+          "hex": "#192733"
+        },
+        {
+          "role": "冰青数据",
+          "name": "Data Cyan",
+          "hex": "#54E5F8"
+        },
+        {
+          "role": "金属白",
+          "name": "Steel White",
+          "hex": "#DDE9E9"
+        },
+        {
+          "role": "辅助刻度",
+          "name": "Grid Steel",
+          "hex": "#526571"
+        }
+      ],
+      "typography": {
+        "display": "Impact / Arial Black 紧排大写",
+        "body": "Helvetica Neue / PingFang SC Medium",
+        "mono": "Consolas / Menlo 用于虚构场景索引",
+        "hierarchy": "左侧两行标题，右侧准星框住城市地标，数据沿边缘单列排布"
+      },
+      "motion": {
+        "easing_primary": "cubic-bezier(0.12, 0.85, 0.22, 1)",
+        "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "duration_range": "0.18s – 0.32s",
+        "stagger": "50ms – 65ms",
+        "signature_moves": [
+          "黄条水平硬切后露出夜景",
+          "分段圆环收拢到城市坐标图形",
+          "标题副本仅错位两帧，随后稳定停留"
+        ],
+        "anti_jank_rules": [
+          "用静态线网与少量分组刻度代替逐帧生成字符",
+          "故障只移动局部切片，避免整屏闪烁与实时滤镜",
+          "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+        ]
+      },
+      "storyboard": [
+        {
+          "act": "Act 1",
+          "title": "开机",
+          "time": "0.00s – 3.64s",
+          "goal": "黑底黄条跳出虚构城区编号，低频脉冲唤醒界面"
+        },
+        {
+          "act": "Act 2",
+          "title": "夜城",
+          "time": "3.64s – 7.27s",
+          "goal": "准星移向天际线，标出本章的城市地标"
+        },
+        {
+          "act": "Act 3",
+          "title": "深入",
+          "time": "7.27s – 12.73s",
+          "goal": "三段实机镜头依次呈现雨夜街区、垂直空间与多人协作"
+        },
+        {
+          "act": "Act 4",
+          "title": "断帧",
+          "time": "12.73s – 16.36s",
+          "goal": "音乐抽空，标题边缘短暂错位后切到无遮挡的城市全景"
+        },
+        {
+          "act": "Act 5",
+          "title": "发布",
+          "time": "16.36s – 20.00s",
+          "goal": "高能黄底压入游戏名、PC 平台与已公布的发行信息"
+        }
+      ],
+      "music": {
+        "genre": "Industrial Bass / Dark Techno",
+        "bpm": 132,
+        "energy": "机械低音逐层压紧，结尾以单次冲击收束",
+        "prompt": "20-second instrumental in 4/4 at 132 BPM, 11 bars. Start with a filtered sub pulse and metallic ticks. Add a clipped industrial kick in bar 3. Build a distorted bass ostinato through bars 5–7. Cut to a brief pocket of silence before a wide synth swell in bars 8–9. End with one low impact and a short tail. No vocals."
+      },
+      "use_cases": [
+        "PC 3A 科幻与战术射击游戏预告",
+        "赛博城市探索与多人模式揭晓",
+        "游戏展发布会与资料片首曝"
+      ],
+      "demo": null,
+      "order_prompt": "请使用 promo-style-library 的 `cyberpunk-aaa` 风格，为【游戏名称】制作 20 秒 1080p 60fps 宣传片。突出【核心玩法】、【视觉亮点】、【平台与发行信息】，落版【一句话 Slogan】。按 `styles/cyberpunk-aaa.json` 的五幕分镜表现高能战术黄切入暗色 HUD，准星框定虚构城市场景，数据流短暂错位。用 Google Flow Music 生成 132 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+    },
+    {
+      "id": "nintendo-direct",
+      "name_zh": "任天堂 · 主机游戏直面会",
+      "name_en": "Nintendo Direct",
+      "category": "gaming",
+      "category_zh": "游戏行业",
+      "tagline": "白底红色横拉转场，玩法标签跟随实机镜头依次就位",
+      "tone": "明朗、轻松，像朋友轮流演示一项新玩法",
+      "mode": "light",
+      "palette": [
+        {
+          "role": "直面会红",
+          "name": "Direct Red",
+          "hex": "#E60012"
+        },
+        {
+          "role": "纸白",
+          "name": "Clean White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "role": "标题墨黑",
+          "name": "Graphite",
+          "hex": "#20252B"
+        },
+        {
+          "role": "天空蓝",
+          "name": "Sky Blue",
+          "hex": "#99DEFF"
+        },
+        {
+          "role": "草地绿",
+          "name": "Meadow Green",
+          "hex": "#58BC74"
+        },
+        {
+          "role": "阳光黄",
+          "name": "Sun Yellow",
+          "hex": "#FFD653"
+        }
+      ],
+      "typography": {
+        "display": "Helvetica Neue / PingFang SC Bold",
+        "body": "Arial / PingFang SC Regular",
+        "mono": "Menlo Medium 标注玩家人数",
+        "hierarchy": "画面保留大块白边，红色标签邻接玩法演示，人数与平台分行显示"
+      },
+      "motion": {
+        "easing_primary": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "duration_range": "0.40s – 0.60s",
+        "stagger": "80ms – 100ms",
+        "signature_moves": [
+          "红色箭头横拉带出下一张玩法卡",
+          "短标签随镜头从画面左侧滑入",
+          "两个原创玩家标记沿平台交替跳跃"
+        ],
+        "anti_jank_rules": [
+          "在固定裁切框中平移整张玩法卡",
+          "文字与箭头分层，翻页时保持标签可读且不缩放字体",
+          "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+        ]
+      },
+      "storyboard": [
+        {
+          "act": "Act 1",
+          "title": "招呼",
+          "time": "0.00s – 4.44s",
+          "goal": "红色横条拉开白底标题，第一张实机卡进入画面"
+        },
+        {
+          "act": "Act 2",
+          "title": "单人试玩",
+          "time": "4.44s – 8.89s",
+          "goal": "跟随角色跨过平台，标签用一个动词解释操作"
+        },
+        {
+          "act": "Act 3",
+          "title": "双人加入",
+          "time": "8.89s – 13.33s",
+          "goal": "第二位玩家入场，两人共同点亮终点旗帜"
+        },
+        {
+          "act": "Act 4",
+          "title": "更多关卡",
+          "time": "13.33s – 17.78s",
+          "goal": "横向切到不同场景，保持玩法标签和人数标记的位置"
+        },
+        {
+          "act": "Act 5",
+          "title": "约定",
+          "time": "17.78s – 20.00s",
+          "goal": "缩回白底，列出经确认的发售日期、支持平台和试玩入口"
+        }
+      ],
+      "music": {
+        "genre": "Playful Pop / Mallets & Funk Guitar",
+        "bpm": 108,
+        "energy": "木琴和切分吉他轮流领奏，结尾清爽明快",
+        "prompt": "20-second instrumental in 4/4 at 108 BPM, 9 bars. Open with a marimba pickup and a clean guitar groove. Add a warm bass line in bar 3. Answer the melody with a second mallet voice in bars 5–6. Switch to light hand percussion in bars 7–8 and finish with a compact major chord in bar 9. No vocals."
+      },
+      "use_cases": [
+        "主机游戏直面会与试玩预告",
+        "家庭同乐和本地双人合作",
+        "平台跳跃与独立游戏合集"
+      ],
+      "demo": null,
+      "order_prompt": "请使用 promo-style-library 的 `nintendo-direct` 风格，为【游戏名称】制作 20 秒 1080p 60fps 宣传片。突出【核心玩法】、【视觉亮点】、【平台与发行信息】，落版【一句话 Slogan】。按 `styles/nintendo-direct.json` 的五幕分镜表现白底红色横拉转场，玩法标签跟随实机镜头依次就位。用 Google Flow Music 生成 108 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
     }
   ]
 }
