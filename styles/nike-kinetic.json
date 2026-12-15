@@ -1,0 +1,109 @@
+{
+  "id": "nike-kinetic",
+  "name_zh": "高反差大字强鼓点",
+  "name_en": "Nike Kinetic Impact",
+  "category": "kinetic",
+  "category_zh": "潮流 / 强节奏广告",
+  "tagline": "满屏挤压粗体大字、黑白荧光绿极强反差、逐拍卡点硬切与肾上腺素冲击",
+  "tone": "凌厉、热血、毫不妥协、1 秒抓住注意力的超级碗级视觉冲击力",
+  "mode": "dark",
+  "palette": [
+    {
+      "role": "极黑重锤底",
+      "name": "Stadium Black",
+      "hex": "#0A0A0A"
+    },
+    {
+      "role": "刺眼纯白",
+      "name": "Flash White",
+      "hex": "#FFFFFF"
+    },
+    {
+      "role": "荧光脉冲黄绿",
+      "name": "Volt Neon",
+      "hex": "#CEFF00"
+    },
+    {
+      "role": "警示炽橙",
+      "name": "Hyper Crimson",
+      "hex": "#FF3B00"
+    },
+    {
+      "role": "水泥深灰",
+      "name": "Concrete Gray",
+      "hex": "#1F1F1F"
+    },
+    {
+      "role": "钢灰副字",
+      "name": "Steel Ash",
+      "hex": "#7A7A7A"
+    }
+  ],
+  "typography": {
+    "display": "Impact / Anton / Condensed Heavy / PingFang SC Heavy (极粗紧缩大字，撑满 85% 画面宽度)",
+    "body": "Inter Bold / PingFang SC Semibold (全大写短词，单屏不超过 6 个字)",
+    "mono": "极粗斜体倒计时数字与配速/性能爆发数值",
+    "hierarchy": "文字本身就是画面主角：超大实心字与空心描边字叠层对冲，配合强烈斜切速度线"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.12, 0.98, 0.24, 1)",
+    "easing_exit": "cubic-bezier(0.85, 0, 1, 1)",
+    "duration_range": "0.18s – 0.36s",
+    "stagger": "严格锁定鼓点半拍/整拍切镜（0.22s / 0.44s）",
+    "signature_moves": [
+      "全屏大字随强鼓点硬切反转（黑底白字 ↔ 荧光绿底黑字）",
+      "多行斜体文字高速反向跑马灯错位滑过，制造极强速度张力",
+      "核心数字从 scale(1.35) 狠狠砸入 scale(1.00) 并瞬间定格"
+    ],
+    "anti_jank_rules": [
+      "强节奏卡点切屏全部采用硬切或极短 transform 冲击，严禁加 CSS blur 拖影",
+      "跑马灯滚动严格用 GPU translate3d，宽度预计算避免 reflow",
+      "每一拍只放 1 个视觉爆点，避免多元素同时乱飞导致眼花与掉帧"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "重鼓点单词连击",
+      "time": "0.0s – 3.5s",
+      "goal": "连续 4 个强动词随底鼓全屏闪切，黑白与荧光绿反差瞬间点燃情绪"
+    },
+    {
+      "act": "Act 2",
+      "title": "速度跑马灯爆发",
+      "time": "3.5s – 7.5s",
+      "goal": "斜切粗体标语反向飞掠，中间砸出产品核心性能突破大数字"
+    },
+    {
+      "act": "Act 3",
+      "title": "三大卖点卡点三连",
+      "time": "7.5s – 12.0s",
+      "goal": "每 1.5 秒一个硬切特写屏，大字 + 高反差图形直击三个最强差异点"
+    },
+    {
+      "act": "Act 4",
+      "title": "高潮连切收拢",
+      "time": "12.0s – 16.0s",
+      "goal": "0.4 秒高频节拍切换关键画面与标语，将紧张感和爽感推到顶点"
+    },
+    {
+      "act": "Act 5",
+      "title": "一声重锤落版",
+      "time": "16.0s – 19.0s",
+      "goal": "骤然归于纯黑，荧光绿品牌标志与极短口号在最后一记重鼓中狠狠定格"
+    }
+  ],
+  "music": {
+    "genre": "High-Energy Percussive Hip-Hop / Trap Stomp Sport Commercial",
+    "bpm": 136,
+    "energy": "重底鼓、军鼓连打、干净利落的强律动节拍与高潮停顿，天生适合卡点大字",
+    "prompt": "High impact athletic brand commercial beat, heavy punchy stomping kicks, crisp snare rolls, sharp energetic bass drops, relentless kinetic forward drive, dramatic stop-and-hit finale, 136 BPM, instrumental only, no vocals"
+  },
+  "use_cases": [
+    "运动潮流、潮玩服饰、电竞外设与能量消费品",
+    "强情绪发布预告、短视频前 3 秒强钩子投放与活动预热",
+    "追求极强记忆点与卡点爽感的年轻化品牌宣传片"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `nike-kinetic` 风格，为我的产品【产品名称】制作一条 20 秒 1080p 60fps 宣传片。核心卖点是：【卖点1】、【卖点2】、【卖点3】，落版标语为【一句话 Slogan】。请按 `styles/nike-kinetic.json` 的极黑荧光绿高反差、满屏粗体动效大字与 136 BPM 强鼓点卡点节奏制作，严格遵守 HyperFrames 60fps 零卡顿红线。"
+}

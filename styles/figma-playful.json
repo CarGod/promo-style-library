@@ -1,0 +1,109 @@
+{
+  "id": "figma-playful",
+  "name_zh": "协作画布矢量游乐场",
+  "name_en": "Figma Playful Canvas",
+  "category": "consumer",
+  "category_zh": "消费 / 教育 / 游戏化",
+  "tagline": "点阵画板背景、多色多人协作光标、矢量选中锚点框与明快色块碰撞",
+  "tone": "创意迸发、先锋有趣、充满实时共创的鲜活设计能量",
+  "mode": "light",
+  "palette": [
+    {
+      "role": "画布浅底",
+      "name": "Canvas Grid",
+      "hex": "#F5F5F5"
+    },
+    {
+      "role": "矢量蓝选中框",
+      "name": "Selection Blue",
+      "hex": "#0D99FF"
+    },
+    {
+      "role": "电光紫",
+      "name": "Vector Violet",
+      "hex": "#9747FF"
+    },
+    {
+      "role": "鲜橙活力",
+      "name": "Studio Orange",
+      "hex": "#FF7262"
+    },
+    {
+      "role": "荧光草绿",
+      "name": "Mint Lime",
+      "hex": "#0ACF83"
+    },
+    {
+      "role": "深黑油墨",
+      "name": "Canvas Ink",
+      "hex": "#1E1E1E"
+    }
+  ],
+  "typography": {
+    "display": "Plus Jakarta Sans / Inter / PingFang SC Heavy (几何现代、强张力)",
+    "body": "Inter / PingFang SC Medium (紧凑利落)",
+    "mono": "SF Mono (画布尺寸标签 `1920 × 1080` 与间距标注 `24px`)",
+    "hierarchy": "大标题直接放在蓝色矢量选中框与 4 个白色锚点之中，天然带有设计师暗号"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.22, 1.25, 0.36, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.45s – 0.65s",
+    "stagger": "50ms – 80ms 多光标并发协作",
+    "signature_moves": [
+      "3 个不同颜色的实名协作光标沿平滑贝塞尔路径游走并框选元素",
+      "蓝色选中框带 4 个角锚点瞬时吸附包裹标题与组件卡片",
+      "红紫绿蓝高饱和贴纸与矢量形状弹性缩放落入画布"
+    ],
+    "anti_jank_rules": [
+      "点阵画布背景用单层静态 CSS radial-gradient 平铺，绝不生成海量点状 DOM",
+      "多人光标仅做 translate3d 轨迹位移，保持 60fps 丝滑无锯齿",
+      "框选缩放动画使用 transform scale，禁止动画 width/height 导致抖动"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "画布框选入场",
+      "time": "0.0s – 3.5s",
+      "goal": "协作光标拖出蓝色选中框，产品主标题在锚点吸附声中跳出"
+    },
+    {
+      "act": "Act 2",
+      "title": "多光标实时共创",
+      "time": "3.5s – 7.5s",
+      "goal": "三色光标同时调整组件配色、字号与布局，展示实时协同爽感"
+    },
+    {
+      "act": "Act 3",
+      "title": "组件变体切换",
+      "time": "7.5s – 11.5s",
+      "goal": "一个核心组件连续切换多套主题与状态，展现极强延展性"
+    },
+    {
+      "act": "Act 4",
+      "title": "创意贴纸大集结",
+      "time": "11.5s – 16.0s",
+      "goal": "多色功能模块卡片在无限画布上错落拼合，高能量收束卖点"
+    },
+    {
+      "act": "Act 5",
+      "title": "锚点定格收尾",
+      "time": "16.0s – 19.0s",
+      "goal": "光标齐聚点击“发布”按钮，品牌 Logo 与链接欢快定格"
+    }
+  ],
+  "music": {
+    "genre": "Funky Nu-Disco Synth / Playful Creative Electronic",
+    "bpm": 120,
+    "energy": "律动时髦、跳脱灵动、充满年轻设计工作室的创意火花",
+    "prompt": "Playful funky modern design studio commercial track, bouncy nu-disco bassline, crisp synth chords, snappy handclaps, vibrant creative collaboration energy, stylish and upbeat, 120 BPM, instrumental only, no vocals"
+  },
+  "use_cases": [
+    "设计工具、白板协同、创意生成与 AI 多模态工作台",
+    "社区共创产品、年轻化 SaaS 与创意活动宣传",
+    "强调“多人实时协作”与“灵感自由组装”的产品"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `figma-playful` 风格，为我的产品【产品名称】制作一条 20 秒 1080p 60fps 宣传片。核心卖点是：【卖点1】、【卖点2】、【卖点3】，落版标语为【一句话 Slogan】。请按 `styles/figma-playful.json` 的点阵画布、多人协作光标、蓝色锚点选中框与 120 BPM 创意律动制作，严格遵守 HyperFrames 60fps 零卡顿红线。"
+}

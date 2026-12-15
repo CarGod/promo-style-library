@@ -1,0 +1,109 @@
+{
+  "id": "nothing-tech",
+  "name_zh": "点阵透明工业极客",
+  "name_en": "Nothing Industrial",
+  "category": "hardware",
+  "category_zh": "科技硬件 / 旗舰发布",
+  "tagline": "点阵像素字体、机械编号线条、高对比红点警示与透明硬件拆解感",
+  "tone": "先锋、反常规、精密电子仪器、瑞士工业制图与赛博克制并存",
+  "mode": "dark",
+  "palette": [
+    {
+      "role": "深碳画布",
+      "name": "Carbon Matte",
+      "hex": "#0B0C0E"
+    },
+    {
+      "role": "纸感浅灰面",
+      "name": "Drafting Paper",
+      "hex": "#ECECE8"
+    },
+    {
+      "role": "信号红点",
+      "name": "Glyph Red",
+      "hex": "#D71921"
+    },
+    {
+      "role": "冷白主字",
+      "name": "Matrix White",
+      "hex": "#F4F4F0"
+    },
+    {
+      "role": "结构标尺灰",
+      "name": "Schematic Gray",
+      "hex": "#5E6268"
+    },
+    {
+      "role": "透明层描边",
+      "name": "Acrylic Wire",
+      "hex": "#2A2C30"
+    }
+  ],
+  "typography": {
+    "display": "点阵像素 / 机械等宽体（如 DotGothic / monospace 配合 SVG 点阵大字）",
+    "body": "Helvetica Neue / PingFang SC Regular (克制平实，避免圆润可爱字体)",
+    "mono": "JetBrains Mono / SF Mono (强制全大写技术参数与坐标刻度)",
+    "hierarchy": "点阵标题配极细 1px 辅助标尺线，右下角常驻红色录制指示灯圆点"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "easing_exit": "cubic-bezier(0.7, 0, 0.84, 0)",
+    "duration_range": "0.35s – 0.58s",
+    "stagger": "45ms – 80ms 机械节拍切入",
+    "signature_moves": [
+      "点阵脉冲灯效按节拍闪烁，模拟 Glyph LED 阵列信号",
+      "SVG 工程结构线通过 stroke-dashoffset 精准描边展开",
+      "黑白强反色切屏（仅瞬间切换容器背景与 opacity），干脆利落"
+    ],
+    "anti_jank_rules": [
+      "透明机械感通过清晰线条、网格纹理与固定半透明背景实现，禁用实时模糊",
+      "SVG 路径节点控制在轻量级，避免复杂滤镜 feGaussianBlur",
+      "数字跳变采用离散步进切换，不触发任何布局回流"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "脉冲信号唤醒",
+      "time": "0.0s – 3.0s",
+      "goal": "红点闪烁与点阵灯带逐行点亮，抛出极简设备代号与发布宣言"
+    },
+    {
+      "act": "Act 2",
+      "title": "透明结构透视",
+      "time": "3.0s – 7.0s",
+      "goal": "工业制图线框展开核心模块，用高精度参数标尺强化硬核质感"
+    },
+    {
+      "act": "Act 3",
+      "title": "黑白反色快切",
+      "time": "7.0s – 11.5s",
+      "goal": "3 个核心功能在黑底/纸白之间随鼓点干脆切换，视觉记忆极强"
+    },
+    {
+      "act": "Act 4",
+      "title": "性能规格矩阵",
+      "time": "11.5s – 16.0s",
+      "goal": "等宽表格与点阵波形图同步推进，突出延迟、续航或算力数据"
+    },
+    {
+      "act": "Act 5",
+      "title": "仪表面板定格",
+      "time": "16.0s – 19.0s",
+      "goal": "点阵 Logo + 信号红点收尾，画面像一台精密仪器进入待机态"
+    }
+  ],
+  "music": {
+    "genre": "Minimal Glitch Techno / Crisp Modular Synth",
+    "bpm": 128,
+    "energy": "干脆的模拟合成器嘀嗒节奏、紧实低频 kick、干净无拖泥带水的电子律动",
+    "prompt": "Minimalist industrial tech commercial beat, crisp modular synth clicks, tight punchy sub kick, subtle glitch micro-percussion, clean London electronic design aesthetic, futuristic yet restrained, 128 BPM, instrumental only, no vocals"
+  },
+  "use_cases": [
+    "消费电子、音频硬件、智能穿戴与极客外设",
+    "极客向极简 App、本地效率工具与硬件生态产品",
+    "强调透明原理、开源架构与工程透明度的技术发布"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `nothing-tech` 风格，为我的产品【产品名称】制作一条 20 秒 1080p 60fps 宣传片。核心卖点是：【卖点1】、【卖点2】、【卖点3】，落版标语为【一句话 Slogan】。请遵循 `styles/nothing-tech.json` 的点阵像素、信号红点、黑白反色快切与 128 BPM 机械脉冲节奏，严格遵守 HyperFrames 60fps 零卡顿红线。"
+}

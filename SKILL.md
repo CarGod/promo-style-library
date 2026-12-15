@@ -1,0 +1,96 @@
+---
+name: promo-style-library
+description: Use when creating, storyboarding, or rendering flagship product launch videos, promo reels, or keynote trailers with HyperFrames. Provides 12 benchmark cross-industry brand style recipes (palettes, typography, 5-act storyboards, BPM/music prompts, GPU-safe motion curves) and strict 60fps rendering redlines.
+---
+
+# Promo Style Library — Agent Skill
+
+Produce studio-grade, 60fps product launch videos and promo reels modeled after 12 cross-industry benchmark brand styles. Every recipe lives as structured JSON in `styles/<style_id>.json` alongside a master index at `styles/styles.json`.
+
+## Available Style IDs
+
+| `style_id` | Style Name | Category | Mode | BPM | Best For |
+| --- | --- | --- | --- | --- | --- |
+| `apple-keynote` | 曜石钛金发布会 / Apple Keynote | Hardware & Flagship | Dark | 116 | Flagship launches, Bento Grid overviews, pro tools |
+| `nothing-tech` | 点阵透明工业极客 / Nothing Industrial | Hardware & Flagship | Dark | 128 | Consumer hardware, geek utilities, schematic aesthetics |
+| `linear-dark` | 暗黑光束微交互 / Linear Dark Beam | SaaS, AI & DevTools | Dark | 120 | SaaS, AI dashboards, developer workflows (`⌘K`) |
+| `stripe-fluid` | 流体渐变精密数据 / Stripe Fluid Precision | SaaS, AI & DevTools | Light | 122 | Fintech, APIs, B2B data & analytics platforms |
+| `vercel-mono` | 黑白极简光速发布 / Vercel Mono Velocity | SaaS, AI & DevTools | Dark | 130 | Frameworks, CLIs, open-source releases, benchmarks |
+| `duolingo-launch` | 多邻国 3D 触感连击 / Duolingo Tactile Launch | Consumer & Gamified | Light | 124 | EdTech, habit apps, tactile 3D buttons, social ads |
+| `notion-editorial` | 温润纸感杂志插画 / Notion Editorial | Consumer & Gamified | Light | 106 | Notes, knowledge workspaces, creator tools |
+| `figma-playful` | 协作画布矢量游乐场 / Figma Playful Canvas | Consumer & Gamified | Light | 120 | Design tools, multiplayer canvas, creative platforms |
+| `muji-tactile` | 留白织物呼吸美学 / MUJI Tactile Quiet | Fashion & Lifestyle | Light | 88 | Home, apparel, mindfulness, tactile calm brands |
+| `aesop-minimal` | 克制出版物植物志 / Aesop Literary Minimal | Fashion & Lifestyle | Light | 84 | Skincare, luxury editorial, architecture, craft |
+| `airbnb-warm` | 温暖卡片生活故事 / Airbnb Warm Stories | Fashion & Lifestyle | Light | 112 | Travel, community, warm human storytelling apps |
+| `nike-kinetic` | 高反差大字强鼓点 / Nike Kinetic Impact | Streetwear & Kinetic | Dark | 136 | Streetwear, sports, teasers, high-impact short hooks |
+
+## End-to-End Production Workflow
+
+### Step 1 — Load the Style Recipe & Brief
+1. If the user named a `style_id`, read `styles/<style_id>.json` relative to this skill's directory.
+2. If the user has not chosen a style yet, recommend 2–3 matching styles from `styles/styles.json` based on product category and mood (or point them to the live gallery at `https://cargod.github.io/promo-style-library/`).
+3. Lock the product brief before coding:
+   - Product name & 1-line positioning
+   - 3–4 crisp core selling points (short punchy copy — never paragraphs)
+   - Key visual highlights (UI cards, numbers, comparisons, or assets)
+   - Final CTA / URL / slogan
+   - Target format (default `1920x1080`, `60fps`, `18–22s`; adapt cleanly to `1080x1920` for vertical feeds if requested)
+
+### Step 2 — Soundtrack & Beat-Locking
+Music drives pacing. Never leave a promo video silent or cut scenes on arbitrary round numbers when an audio track is present:
+
+1. **Generate or source the track**:
+   - Read `music.prompt`, `music.genre`, and `music.bpm` from `styles/<style_id>.json`.
+   - Generate a custom instrumental track in **Google Flow Music** (`https://flow.google.com` → **Music**) by pasting `music.prompt` (adjust duration to ~20–30s), **or** import any user-provided / royalty-free instrumental track matching the target BPM and energy.
+   - Trim cleanly with a short fade-out at the end frame (e.g., 0.8s fade-out matching Act 5).
+2. **Extract beats & lock cuts**:
+   - Run `hyperframes beats <audio-file>` to detect beat markers and downbeats.
+   - Align every Act transition (Acts 1–5) and hero kinetic punch to detected downbeats/bars rather than guessing timestamps.
+   - Keep Act proportions aligned with the recipe's `storyboard` (typically 5 acts across ~19–20s).
+
+### Step 3 — HyperFrames 60fps Silky-Smooth Engineering Redlines
+
+Strictly enforce these rendering rules on every frame so HyperFrames outputs crisp, butter-smooth `60fps` video without stutter or compositor stalls:
+
+1. **ZERO `backdrop-filter: blur()` on animated layers**:
+   - Real-time backdrop blur during headless capture causes severe frame-time spikes and visual shimmer.
+   - Instead, simulate glass/depth with layered solid or alpha-blended surfaces + static `1px` gradient hairline borders.
+2. **ZERO layout or shadow animations**:
+   - Never animate `width`, `height`, `top`, `left`, `margin`, `padding`, `border-width`, `box-shadow`, or CSS `filter: blur()`.
+   - Keep any elevation shadow static and lightweight, or bake visual depth into solid borders/surface contrast.
+3. **Pure GPU compositing only (`transform` + `opacity`)**:
+   - Drive all motion via `transform` (`translate3d`, `scale`, `rotate`) and `opacity` (plus lightweight SVG `stroke-dashoffset` for line draws).
+   - For text reveals or progress bars, use `overflow: hidden` wrappers + `translateY` / `scaleX` (`transform-origin: left`).
+   - For tiled grids/dot patterns, use a single static CSS `background-image` — never spawn hundreds of DOM dots.
+4. **Disciplined physical timing & easing**:
+   - Use the recipe's `motion.easing_primary` and `motion.duration_range` (default `0.55s – 0.75s` for flagship/editorial physics springs; `0.18s – 0.36s` only for high-tempo kinetic hard-cut styles like `nike-kinetic` / `nothing-tech`).
+   - Stagger sibling cards cleanly (`50ms – 110ms`). Never use linear easing for UI entrances.
+5. **Visual restraint & safe margins**:
+   - Strictly obey the recipe's `palette` Hex tokens and `typography` hierarchy.
+   - Maintain generous breathing room (at least `8%` outer safe margin on 16:9).
+   - One clear visual focus per act — never cram paragraphs, tiny micro-badges, or noisy decorative labels onto the stage.
+
+### Step 4 — Render & Mandatory Multi-Frame Visual Self-Inspection
+
+Never deliver a video blindly after rendering. Always inspect rendered frames with your own eyes:
+
+1. Render to `1920x1080`, `60fps`, `H.264` (`yuv420p` pixel format for universal browser/mobile playback) with muxed audio.
+2. Extract 5–6 representative frames covering every act (for a ~20s video, e.g., `1.5s`, `5.0s`, `9.0s`, `14.0s`, `17.5s`, `19.0s`) via `ffmpeg`:
+   ```bash
+   ffmpeg -y -ss 1.5 -i output.mp4 -vframes 1 /tmp/check-act1.jpg
+   ffmpeg -y -ss 5.0 -i output.mp4 -vframes 1 /tmp/check-act2.jpg
+   ffmpeg -y -ss 9.0 -i output.mp4 -vframes 1 /tmp/check-act3.jpg
+   ffmpeg -y -ss 14.0 -i output.mp4 -vframes 1 /tmp/check-act4.jpg
+   ffmpeg -y -ss 17.5 -i output.mp4 -vframes 1 /tmp/check-act5.jpg
+   ```
+3. Visually open and inspect every extracted frame, checking:
+   - Zero text clipping, zero overlapping elements, zero broken fonts/fallback boxes
+   - Faithful color contrast and clean safe margins
+   - Bento grids / cards / buttons visually balanced and aligned
+   - Final Act 5 end-card cleanly centered and legible
+4. Fix any visual defect, re-render, and re-inspect before delivery.
+
+### Step 5 — Delivery Checklist
+- Confirm `ffprobe` reports `1920x1080`, `60fps`, `h264 (yuv420p)`, and valid audio stream matching video duration.
+- Clean up any temporary frame captures or stray local preview servers using exact PIDs.
+- Summarize the chosen `style_id`, BPM/beat-lock alignment, 5-act structure, and delivered MP4 path concisely for the user.

@@ -1,0 +1,109 @@
+{
+  "id": "aesop-minimal",
+  "name_zh": "克制出版物植物志",
+  "name_en": "Aesop Literary Minimal",
+  "category": "lifestyle",
+  "category_zh": "时尚 / 美学 / 生活方式",
+  "tagline": "暖砂羊皮纸色调、古典衬线典籍排版、琥珀棕墨感与美术馆策展叙事",
+  "tone": "沉静、智性、雕塑般的建筑比例、散发高级沙龙与独立出版物气质",
+  "mode": "light",
+  "palette": [
+    {
+      "role": "暖砂底纸",
+      "name": "Alabaster Sand",
+      "hex": "#FFFEF2"
+    },
+    {
+      "role": "石膏次级面",
+      "name": "Warm Limestone",
+      "hex": "#EFECE1"
+    },
+    {
+      "role": "深焙炭黑",
+      "name": "Espresso Ink",
+      "hex": "#252525"
+    },
+    {
+      "role": "琥珀药瓶棕",
+      "name": "Amber Apothecary",
+      "hex": "#7D5A3C"
+    },
+    {
+      "role": "鼠尾草橄榄",
+      "name": "Botanical Olive",
+      "hex": "#5C6350"
+    },
+    {
+      "role": "古典书线",
+      "name": "Folio Rule",
+      "hex": "#C8C1B2"
+    }
+  ],
+  "typography": {
+    "display": "Baskerville / Georgia / Songti SC Regular (古典衬线，优雅克制，绝不加粗过度)",
+    "body": "Helvetica Neue / PingFang SC Regular (与衬线标题形成经典欧陆出版物混排)",
+    "mono": "极小字号罗马体索引编号（如 Vol. IV · No. 02，仅作书页眉脚点缀）",
+    "hierarchy": "严格遵守黄金分割与非对称建筑分栏，左栏大留白书名，右栏精炼注脚"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.68s – 0.90s",
+    "stagger": "110ms – 150ms 策展展板式入场",
+    "signature_moves": [
+      "遮罩揭示（clip-path 或外层 overflow:hidden 内移）让衬线大字如铅字印出",
+      "建筑比例竖线与横线精准交错展开，界定杂志版心",
+      "琥珀色与石膏色大色块缓慢切换，营造美术馆移步换景的沉浸感"
+    ],
+    "anti_jank_rules": [
+      "文字揭示采用 overflow:hidden 容器内的 translateY(100% → 0)，零重排且 60fps 丝滑",
+      "严禁使用霓虹发光、弹窗跳动或廉价粒子，保持出版物纯净质感",
+      "配色严格克制在 4 色以内，依靠排版比例与明暗层次制胜"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "扉页序言",
+      "time": "0.0s – 4.0s",
+      "goal": "暖砂纸面上浮现古典衬线标题与克制副标，宛如一本精装画册开启"
+    },
+    {
+      "act": "Act 2",
+      "title": "配方与成分哲学",
+      "time": "4.0s – 8.5s",
+      "goal": "非对称左右建筑分栏，呈现核心工艺、原料或底层理念"
+    },
+    {
+      "act": "Act 3",
+      "title": "琥珀暗场转折",
+      "time": "8.5s – 13.0s",
+      "goal": "切入深焙炭黑与琥珀暖棕画面，强化产品标志性视觉符号与厚重感"
+    },
+    {
+      "act": "Act 4",
+      "title": "三联策展陈列",
+      "time": "13.0s – 17.0s",
+      "goal": "三格纤细线框如画廊展签般呈现关键特性与体验细节"
+    },
+    {
+      "act": "Act 5",
+      "title": "典雅书签落版",
+      "time": "17.0s – 20.0s",
+      "goal": "回到暖砂底纸，品牌名与城市/年份/网址以极佳字距从容落幕"
+    }
+  ],
+  "music": {
+    "genre": "Modern Chamber Minimalism / Cello & Warm Ambient Piano",
+    "bpm": 84,
+    "energy": "深沉、温润、知性优雅，带有一丝欧陆艺术电影配乐气质",
+    "prompt": "Refined luxury literary brand film music, warm resonant cello notes, minimalist grand piano harmonies, subtle vinyl room warmth, architectural calm and intellectual elegance, slow 84 BPM, instrumental only, no vocals"
+  },
+  "use_cases": [
+    "香氛护肤、高定时尚、精品咖啡茶饮与精品酒店",
+    "独立出版物、建筑室内设计、策展与高客单美学品牌",
+    "追求知性高级感与独特品牌调性的形象片"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `aesop-minimal` 风格，为我的产品【产品名称】制作一条 20 秒 1080p 60fps 宣传片。核心卖点是：【卖点1】、【卖点2】、【卖点3】，落版标语为【一句话 Slogan】。请按 `styles/aesop-minimal.json` 的暖砂纸底、古典衬线、琥珀炭黑转场与 84 BPM 室内乐节奏制作，严格遵守 HyperFrames 60fps 零卡顿红线。"
+}

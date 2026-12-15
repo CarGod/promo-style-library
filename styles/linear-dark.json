@@ -1,0 +1,109 @@
+{
+  "id": "linear-dark",
+  "name_zh": "暗黑光束微交互",
+  "name_en": "Linear Dark Beam",
+  "category": "saas",
+  "category_zh": "SaaS / AI / 开发者工具",
+  "tagline": "深邃石墨暗底、微弱紫蓝顶部光束、1px 精细界面卡片与极速键盘流",
+  "tone": "克制、精密、工匠软件质感、面向高端研发与产品团队的冷峻优雅",
+  "mode": "dark",
+  "palette": [
+    {
+      "role": "主暗背景",
+      "name": "Void Charcoal",
+      "hex": "#08090A"
+    },
+    {
+      "role": "面板底色",
+      "name": "Elevated Slate",
+      "hex": "#12141A"
+    },
+    {
+      "role": "极光紫主色",
+      "name": "Linear Indigo",
+      "hex": "#5E6AD2"
+    },
+    {
+      "role": "光束高光",
+      "name": "Ice Lavender",
+      "hex": "#A5B4FC"
+    },
+    {
+      "role": "主文字",
+      "name": "Crisp Silver",
+      "hex": "#F7F8F8"
+    },
+    {
+      "role": "次级线条",
+      "name": "Subtle Hairline",
+      "hex": "#23262F"
+    }
+  ],
+  "typography": {
+    "display": "Inter / PingFang SC Medium (-0.025em 紧凑字距，冷静理性)",
+    "body": "Inter / PingFang SC Regular (#8A8F98 冷静中性灰)",
+    "mono": "JetBrains Mono / SF Mono (快捷键 `⌘K`、Issue ID 与状态标签)",
+    "hierarchy": "文字尺寸克制不浮夸，依靠明度层级与 1px 高光描边建立精致空间"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.45s – 0.68s",
+    "stagger": "55ms – 85ms 丝滑列表级联",
+    "signature_moves": [
+      "命令面板 `⌘K` 瞬时呼出与快捷键高亮选中动画",
+      "细窄顶部光束沿卡片顶边线性滑过，强化精密软件工艺感",
+      "多张深度透视界面层以轻度 translateY + scale 错层推进"
+    ],
+    "anti_jank_rules": [
+      "顶边高光用静态 1px 渐变 div + transform 位移模拟，禁止动态 box-shadow 扩散",
+      "禁用大面积实时 CSS blur 动画，背景微光用静态径向渐变固定渲染",
+      "界面列表滚动仅移动内层 wrapper 的 translateY"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "静谧光束切入",
+      "time": "0.0s – 3.5s",
+      "goal": "一道细腻靛蓝光束在暗黑舞台亮起，推出产品名称与核心定位"
+    },
+    {
+      "act": "Act 2",
+      "title": "键盘流命令演示",
+      "time": "3.5s – 7.5s",
+      "goal": "聚焦 `⌘K` 命令面板与毫秒级状态流转，直观体现速度与顺手"
+    },
+    {
+      "act": "Act 3",
+      "title": "工作流无缝串联",
+      "time": "7.5s – 12.0s",
+      "goal": "从需求、看板到自动触发的连贯界面切片，展示端到端闭环"
+    },
+    {
+      "act": "Act 4",
+      "title": "高密度能力卡片",
+      "time": "12.0s – 16.5s",
+      "goal": "3 张精细暗黑面板横向错峰呈现，强调性能、协同与 AI 加持"
+    },
+    {
+      "act": "Act 5",
+      "title": "冷峻标志落版",
+      "time": "16.5s – 19.5s",
+      "goal": "微光徽标与简洁行动号召居中定格，干净留白"
+    }
+  ],
+  "music": {
+    "genre": "Atmospheric Future Garage / Clean Ambient Tech",
+    "bpm": 120,
+    "energy": "沉静克制的深海低频铺底、清脆高频节拍点缀、充满现代软件秩序感",
+    "prompt": "Sleek dark SaaS launch music, atmospheric deep synth pads, crisp minimal percussive plucks, clean steady 120 BPM groove, sophisticated modern software craft aesthetic, subtle uplifting chord progression, instrumental only, no vocals"
+  },
+  "use_cases": [
+    "SaaS 协作工具、研发效能平台与项目管理软件",
+    "AI Agent 控制台、开发者 IDE 插件与自动化工作流",
+    "面向工程师与设计师的高审美工具发布"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `linear-dark` 风格，为我的产品【产品名称】制作一条 20 秒 1080p 60fps 宣传片。核心卖点是：【卖点1】、【卖点2】、【卖点3】，落版标语为【一句话 Slogan】。请按 `styles/linear-dark.json` 的暗黑靛蓝光束、1px 精细界面卡片、`⌘K` 微交互与 120 BPM 节奏制作，严格遵守 HyperFrames 60fps 零卡顿红线。"
+}

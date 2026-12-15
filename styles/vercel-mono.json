@@ -1,0 +1,109 @@
+{
+  "id": "vercel-mono",
+  "name_zh": "黑白极简光速发布",
+  "name_en": "Vercel Mono Velocity",
+  "category": "saas",
+  "category_zh": "SaaS / AI / 开发者工具",
+  "tagline": "纯黑白极致反差、精密 1px 虚线坐标网格、棱镜微光与瞬时部署速度感",
+  "tone": "极速、纯粹、硬核工程美学、零废话直击性能核心",
+  "mode": "dark",
+  "palette": [
+    {
+      "role": "纯黑画布",
+      "name": "Pitch Black",
+      "hex": "#000000"
+    },
+    {
+      "role": "极白高反差",
+      "name": "Pure White",
+      "hex": "#FFFFFF"
+    },
+    {
+      "role": "网格骨架线",
+      "name": "Grid Wire",
+      "hex": "#1F1F1F"
+    },
+    {
+      "role": "辅助灰字",
+      "name": "Muted Gray",
+      "hex": "#888888"
+    },
+    {
+      "role": "终端绿状态",
+      "name": "Deploy Green",
+      "hex": "#50E3C2"
+    },
+    {
+      "role": "棱镜点缀蓝",
+      "name": "Edge Blue",
+      "hex": "#0070F3"
+    }
+  ],
+  "typography": {
+    "display": "Geist / Inter / PingFang SC Bold (-0.04em 极紧凑粗黑大字)",
+    "body": "Geist / Inter Regular (#A1A1A1)",
+    "mono": "Geist Mono / JetBrains Mono (CLI 命令、部署耗时 `28ms` 与全球节点代号)",
+    "hierarchy": "95% 纯黑白灰架构，仅在“成功部署 / 边缘节点点亮”瞬间放出极少量蓝青光点"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "easing_exit": "cubic-bezier(0.7, 0, 0.84, 0)",
+    "duration_range": "0.35s – 0.55s",
+    "stagger": "40ms – 65ms 凌厉切入",
+    "signature_moves": [
+      "正交 1px 网格交点逐个点亮，象征全球边缘节点瞬时同步",
+      "CLI 命令行极速打字 + 绿色 Ready 状态瞬时回弹",
+      "三角几何棱镜随重拍锐利缩放切场"
+    ],
+    "anti_jank_rules": [
+      "网格线使用单层静态 CSS background-image 线性渐变，零多余 DOM 节点",
+      "速度感来自紧凑缓动曲线与精准节拍切镜，严禁使用运动模糊滤镜",
+      "黑白反转切换只变更 class/opacity，保持 60fps 零掉帧"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "棱镜与网格落位",
+      "time": "0.0s – 3.0s",
+      "goal": "纯黑网格之上浮现锐利几何符号与极简动词宣言（Build. Ship. Scale.）"
+    },
+    {
+      "act": "Act 2",
+      "title": "终端毫秒级构建",
+      "time": "3.0s – 7.0s",
+      "goal": "极简黑白终端秒速跑通命令，绿色 `Deployed in 42ms` 强反馈弹出"
+    },
+    {
+      "act": "Act 3",
+      "title": "性能基准碾压",
+      "time": "7.0s – 11.5s",
+      "goal": "极简纯白进度条/数字大对比，用冷酷数据说明快多少倍"
+    },
+    {
+      "act": "Act 4",
+      "title": "架构节点全景",
+      "time": "11.5s – 16.0s",
+      "goal": "网格交点连线点亮，展示多端/多地区一键分发生态"
+    },
+    {
+      "act": "Act 5",
+      "title": "黑白极简收束",
+      "time": "16.0s – 19.0s",
+      "goal": "纯白大字品牌名 + CLI 安装一行命令干脆收尾"
+    }
+  ],
+  "music": {
+    "genre": "Fast Minimal Synthwave / Precision Electronic",
+    "bpm": 130,
+    "energy": "利落、干脆、高速脉冲，强调极客爽感与毫秒级响应",
+    "prompt": "Fast sleek minimalist developer launch track, crisp staccato synth bass, tight punchy 130 BPM electronic drums, clean futuristic hi-hats, sharp energetic momentum, monochrome modern tech aesthetic, instrumental only, no vocals"
+  },
+  "use_cases": [
+    "前端框架、CLI 工具、开源库与 AI 编程助手",
+    "云部署平台、边缘计算与高性能引擎发布",
+    "黑客松展示、GitHub README 宣传视频与技术更新日志"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `vercel-mono` 风格，为我的产品【产品名称】制作一条 20 秒 1080p 60fps 宣传片。核心卖点是：【卖点1】、【卖点2】、【卖点3】，落版标语为【一句话 Slogan】。请按 `styles/vercel-mono.json` 的纯黑白网格、棱镜微光、终端快切与 130 BPM 光速节奏制作，严格遵守 HyperFrames 60fps 零卡顿红线。"
+}

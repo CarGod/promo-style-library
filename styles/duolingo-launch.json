@@ -1,0 +1,115 @@
+{
+  "id": "duolingo-launch",
+  "name_zh": "多邻国 3D 触感连击",
+  "name_en": "Duolingo Tactile Launch",
+  "category": "consumer",
+  "category_zh": "消费 / 教育 / 游戏化",
+  "tagline": "纯白明亮舞台、厚底 3D 按压实体按钮、高饱和多巴胺色卡与弹性连击反馈",
+  "tone": "欢快、有弹跳感、让人忍不住想点击、强正反馈与亲和力爆棚",
+  "mode": "light",
+  "palette": [
+    {
+      "role": "清爽主背景",
+      "name": "Cloud White",
+      "hex": "#FFFFFF"
+    },
+    {
+      "role": "活力主绿",
+      "name": "Feather Green",
+      "hex": "#58CC02"
+    },
+    {
+      "role": "按钮厚底绿",
+      "name": "Press Green",
+      "hex": "#46A302"
+    },
+    {
+      "role": "天空蓝",
+      "name": "Macaw Blue",
+      "hex": "#1CB0F6"
+    },
+    {
+      "role": "成就金黄",
+      "name": "Bee Gold",
+      "hex": "#FFC800"
+    },
+    {
+      "role": "连击珊瑚红",
+      "name": "Cardinal Red",
+      "hex": "#FF4B4B"
+    }
+  ],
+  "typography": {
+    "display": "Nunito / DIN Rounded / PingFang SC Heavy (圆润饱满、友善大字)",
+    "body": "Nunito / PingFang SC Medium (#4B4B4B 柔和炭灰)",
+    "mono": "圆角等宽数字（`+10 XP`、`7 天连胜` 徽章计数）",
+    "hierarchy": "所有卡片和按钮统一大圆角 (16–24px) + 底部 4–6px 实体色块厚度，呈现真实玩具触感"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.42s – 0.65s",
+    "stagger": "55ms – 90ms 弹跳连击",
+    "signature_moves": [
+      "卡片翻转与 3D 实体按钮“按下回弹”微交互（translateY 4px 压缩底边）",
+      "`+10 XP` 金色胶囊与彩色纸屑粒子从卡片边缘弹射绽放",
+      "五张高饱和彩色闪卡如扇形展开，居中主卡高亮放大"
+    ],
+    "anti_jank_rules": [
+      "3D 按钮厚底用静态 border-bottom 或固定偏移阴影实现，按压只变 transform translateY",
+      "彩色纸屑粒子控制在 10–16 个轻量 SVG/div，纯 transform + opacity 抛物线运动",
+      "严禁使用模糊阴影扩散动画，确保大面积亮色画面 60fps 丝滑无抖动"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "弹跳开场亮相",
+      "time": "0.0s – 3.5s",
+      "goal": "明亮纯白舞台中品牌图标与彩色几何粒子弹跳入场，瞬间抓人眼球"
+    },
+    {
+      "act": "Act 2",
+      "title": "核心玩法交互",
+      "time": "3.5s – 7.5s",
+      "goal": "展示真实卡片翻转或答题按压瞬间，按钮下压并触发绿色对勾反馈"
+    },
+    {
+      "act": "Act 3",
+      "title": "成就激励爆发",
+      "time": "7.5s – 11.5s",
+      "goal": "`+10 XP`、进度条瞬间涨满、连胜火焰跳动，传递爽快正反馈"
+    },
+    {
+      "act": "Act 4",
+      "title": "多彩扇形卡阵",
+      "time": "11.5s – 16.5s",
+      "goal": "蓝黄绿红紫五色实体卡片呈扇形齐展，强化丰富内容与趣味体验"
+    },
+    {
+      "act": "Act 5",
+      "title": "轻快行动收口",
+      "time": "16.5s – 19.5s",
+      "goal": "品牌名 + 绿色 3D 立体“立即开始”按钮在欢快尾音中定格"
+    }
+  ],
+  "music": {
+    "genre": "Upbeat Pop Pluck / Playful Gamified Indie Electronic",
+    "bpm": 124,
+    "energy": "轻快跳跃、阳光清脆、自带游戏通关般的愉悦律动与清晰重拍",
+    "prompt": "Joyful upbeat gamified app launch music, bouncy bright marimba and ukulele plucks, crisp clapping pop percussion, playful cheerful synth melody, feel-good sunny energy like a beloved learning app commercial, 124 BPM, instrumental only, no vocals"
+  },
+  "use_cases": [
+    "背单词/语言学习、K12 教育与习惯养成 App",
+    "游戏化消费产品、C 端生活工具与趣味社交应用",
+    "小红书、抖音、App Store 预览视频等高点击率投放场景"
+  ],
+  "demo": {
+    "title": "翻翻背单词 · 多邻国活力风实拍样片",
+    "subtitle": "1080p 60fps · 3D 触感按钮 + 扇形闪卡阵实机渲染",
+    "video": "demos/fanfan-duo-launch-promo.mp4",
+    "poster": "demos/fanfan-duo-launch-poster.jpg",
+    "duration": "19.5s"
+  },
+  "order_prompt": "请使用 promo-style-library 的 `duolingo-launch` 风格，为我的产品【产品名称】制作一条 20 秒 1080p 60fps 宣传片。核心卖点是：【卖点1】、【卖点2】、【卖点3】，落版标语为【一句话 Slogan】。请按 `styles/duolingo-launch.json` 的纯白多巴胺色板、3D 实体触感按钮、弹性回弹曲线与 124 BPM 节奏制作，严格遵守 HyperFrames 60fps 零卡顿红线，并产出配乐与多帧验收。"
+}

@@ -1,0 +1,109 @@
+{
+  "id": "muji-tactile",
+  "name_zh": "留白织物呼吸美学",
+  "name_en": "MUJI Tactile Quiet",
+  "category": "lifestyle",
+  "category_zh": "时尚 / 美学 / 生活方式",
+  "tagline": "亚麻原色大留白、极细克制排版、自然织物肌理感与缓慢深呼吸转场",
+  "tone": "松弛、诚实、去装饰化、回归器物与日常本身的安静力量",
+  "mode": "light",
+  "palette": [
+    {
+      "role": "原色棉麻底",
+      "name": "Raw Linen",
+      "hex": "#F4F1EA"
+    },
+    {
+      "role": "暖白纸卡",
+      "name": "Unbleached Paper",
+      "hex": "#FAF8F4"
+    },
+    {
+      "role": "赭红印记",
+      "name": "MUJI Crimson",
+      "hex": "#7F0019"
+    },
+    {
+      "role": "炭墨正文",
+      "name": "Sumi Charcoal",
+      "hex": "#2B2927"
+    },
+    {
+      "role": "陶土浅棕",
+      "name": "Warm Clay",
+      "hex": "#A69B8D"
+    },
+    {
+      "role": "极细分割线",
+      "name": "Thread Line",
+      "hex": "#DDD7CC"
+    }
+  ],
+  "typography": {
+    "display": "Hiragino Kaku Gothic / PingFang SC Light – Regular (克制舒展，字距 +0.06em)",
+    "body": "PingFang SC Light / Noto Sans SC Light (宽松行高 1.8，大面积留白)",
+    "mono": "极简细体数字（克重、材质比例、温度刻度）",
+    "hierarchy": "留白占比超过 60%，单屏最多 1 句短句 + 1 处材质或产品视觉焦点"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.25, 0.8, 0.25, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 0.6, 1)",
+    "duration_range": "0.70s – 0.95s",
+    "stagger": "120ms – 160ms 从容呼吸节奏",
+    "signature_moves": [
+      "极缓的 1.04 → 1.00 画面微推拉，模拟自然光影下的静物摄影",
+      "文字以柔和透明度 + 极微位移 (8px) 悄然浮现，毫无侵略性",
+      "细如棉线的 1px 分割线缓缓舒展，划出留白画幅"
+    ],
+    "anti_jank_rules": [
+      "纸纹/织物微粒感用极轻量静态 SVG 噪声或固定渐变层，严禁逐帧滤镜计算",
+      "所有缓动采用无过冲的柔和曲线，绝不出现弹性抖动",
+      "大面积纯色切换只使用干净 cross-fade opacity"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "留白初见",
+      "time": "0.0s – 4.0s",
+      "goal": "原色棉麻底上仅一行舒展短句与极小红点印记，迅速让观众安静下来"
+    },
+    {
+      "act": "Act 2",
+      "title": "材质与细节特写",
+      "time": "4.0s – 8.5s",
+      "goal": "聚焦一个日常切面或极简产品细节，配以真实诚恳的三字特征"
+    },
+    {
+      "act": "Act 3",
+      "title": "秩序与克制",
+      "time": "8.5s – 12.5s",
+      "goal": "三列极细线框呈现核心体验，没有多余修饰，只有恰到好处"
+    },
+    {
+      "act": "Act 4",
+      "title": "融入生活场景",
+      "time": "12.5s – 16.5s",
+      "goal": "温和卡片节奏展示晨间、工作、休憩中的自然陪伴感"
+    },
+    {
+      "act": "Act 5",
+      "title": "印记静默收尾",
+      "time": "16.5s – 20.0s",
+      "goal": "赭红极简印记 + 品牌名在大留白中安静停留"
+    }
+  ],
+  "music": {
+    "genre": "Japanese Minimalist Acoustic / Soft Piano & Marimba",
+    "bpm": 88,
+    "energy": "清澈、克制、充满空气感与自然木质温润音色",
+    "prompt": "Minimalist Japanese lifestyle commercial music, gentle acoustic felt piano, delicate wooden marimba notes, warm airy room ambience, peaceful unhurried rhythm, pure natural simplicity, 88 BPM, instrumental only, no vocals"
+  },
+  "use_cases": [
+    "家居生活、极简服饰、织物服装设计与工业美学品牌",
+    "冥想助眠、极简日历、阅读与慢生活数字产品",
+    "追求去油腻、高级松弛感与自然质感的产品发布"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `muji-tactile` 风格，为我的产品【产品名称】制作一条 20 秒 1080p 60fps 宣传片。核心卖点是：【卖点1】、【卖点2】、【卖点3】，落版标语为【一句话 Slogan】。请按 `styles/muji-tactile.json` 的原色棉麻留白、赭红极简印记、舒缓呼吸缓动与 88 BPM 节奏制作，严格遵守 HyperFrames 60fps 零卡顿红线。"
+}

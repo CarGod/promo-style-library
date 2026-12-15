@@ -1,0 +1,115 @@
+{
+  "id": "apple-keynote",
+  "name_zh": "曜石钛金发布会",
+  "name_en": "Apple Keynote",
+  "category": "hardware",
+  "category_zh": "科技硬件 / 旗舰发布",
+  "tagline": "曜石黑深空舞台、钛金属光学扫光与 Bento Grid 旗舰参数总览",
+  "tone": "权威、克制、精密工业光泽、电影级暗调高对比",
+  "mode": "dark",
+  "palette": [
+    {
+      "role": "主舞台背景",
+      "name": "Obsidian Black",
+      "hex": "#000000"
+    },
+    {
+      "role": "次级卡片面",
+      "name": "Graphite Surface",
+      "hex": "#111317"
+    },
+    {
+      "role": "钛金属高光",
+      "name": "Titanium Silver",
+      "hex": "#D2D7DF"
+    },
+    {
+      "role": "主文字",
+      "name": "Pure Porcelain",
+      "hex": "#F5F5F7"
+    },
+    {
+      "role": "点睛强调色",
+      "name": "Keynote Blue",
+      "hex": "#2997FF"
+    },
+    {
+      "role": "细腻描边",
+      "name": "Hairline Rim",
+      "hex": "#2C2F36"
+    }
+  ],
+  "typography": {
+    "display": "SF Pro Display / PingFang SC Semibold (-0.03em 字距，金属微渐变文字)",
+    "body": "SF Pro Text / PingFang SC Regular (高可读次级灰 #86868B)",
+    "mono": "SF Mono / ui-monospace (参数指标与帧率角标)",
+    "hierarchy": "大标题 64–96px 居中压场，副标题 20–24px，卡片标题 24–32px，严禁多余装饰符号"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.55s – 0.78s",
+    "stagger": "70ms – 110ms 阶梯入场",
+    "signature_moves": [
+      "大字从微缩放 (scale 0.94 → 1) + 轻上浮 (translateY 24px → 0) 稳健定格",
+      "单道柔和线性扫光沿 Bento 卡片边缘掠过（仅用 transform translateX 驱动伪元素）",
+      "五格 Bento Grid 参数矩阵按主次权重依次错峰浮现"
+    ],
+    "anti_jank_rules": [
+      "零 backdrop-filter: blur() 运动层：卡片质感用纯色深灰 + 静态 1px 渐变边框模拟",
+      "仅动画 transform 与 opacity，绝不动画 width/height/box-shadow/filter",
+      "环境光晕使用预渲染静态径向渐变图层，仅做低幅 opacity 呼吸"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "悬念破暗",
+      "time": "0.0s – 3.5s",
+      "goal": "纯黑舞台中央浮现品牌微光轮廓与核心主张金句，建立旗舰压场感"
+    },
+    {
+      "act": "Act 2",
+      "title": "核心痛点一击",
+      "time": "3.5s – 7.0s",
+      "goal": "单镜头大数字或对比卡片，直白展示效率跃升或结构革新"
+    },
+    {
+      "act": "Act 3",
+      "title": "特写交互演示",
+      "time": "7.0s – 11.5s",
+      "goal": "左右分栏特写，左侧克制标题 + 右侧高频交互微演示（磁吸对齐/瞬时响应）"
+    },
+    {
+      "act": "Act 4",
+      "title": "Bento Grid 全景",
+      "time": "11.5s – 16.5s",
+      "goal": "5–6 格黄金比例 Bento 矩阵逐格点亮，高密度收束核心卖点"
+    },
+    {
+      "act": "Act 5",
+      "title": "极简落版收口",
+      "time": "16.5s – 19.5s",
+      "goal": "产品主标志 + 一句话标语 + 网址/CTA 在极黑中干净定格，随尾音渐隐"
+    }
+  ],
+  "music": {
+    "genre": "Minimalist Cinematic Tech Electronic / Modern Keynote Underscore",
+    "bpm": 116,
+    "energy": "低频脉冲开场 → 中段清脆合成器琶音推进 → Bento 段落饱满铺底 → 干净尾音收束",
+    "prompt": "Minimalist futuristic tech keynote music, sleek sub-bass pulse, crisp metallic percussion ticks, warm analog synth arpeggio building into an inspiring wide cinematic drop, clean modern Silicon Valley product launch vibe, 116 BPM, instrumental only, no vocals, crisp mix"
+  },
+  "use_cases": [
+    "旗舰软硬件发布与大版本升级视频",
+    "AI 效率工具、设计工具与专业创作套件",
+    "官网 Hero 宣传片与 Product Hunt 首发视频"
+  ],
+  "demo": {
+    "title": "LayQ 视觉排版工具 · 苹果发布会风实拍样片",
+    "subtitle": "1080p 60fps · HyperFrames 实机渲染 + 节拍锁帧",
+    "video": "demos/layq-apple-keynote-promo.mp4",
+    "poster": "demos/layq-apple-keynote-poster.jpg",
+    "duration": "19.5s"
+  },
+  "order_prompt": "请使用 promo-style-library 的 `apple-keynote` 风格，为我的产品【产品名称】制作一条 20 秒 1080p 60fps 宣传片。核心卖点是：【卖点1】、【卖点2】、【卖点3】，落版标语为【一句话 Slogan】。请按 `styles/apple-keynote.json` 的曜石钛金色板、5 幕 Bento Grid 分镜与 116 BPM 节奏制作，全程严格遵守 HyperFrames 60fps 零卡顿红线，并产出配乐与多帧肉眼验收。"
+}

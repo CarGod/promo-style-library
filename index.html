@@ -1,0 +1,2722 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宣传片风格灵感库 · Promo Style Library</title>
+  <meta name="description" content="12 套跨行业大品牌产品发布会与宣传片动效风格配方，内置实时微预览画廊、实拍 60fps 样片、配乐 Prompt 与 Agent Skill。" />
+  <style>
+    :root {
+      --bg: #f6f6f3;
+      --surface: #ffffff;
+      --surface-subtle: #f1f0ec;
+      --ink: #161615;
+      --ink-secondary: #5c5c58;
+      --ink-muted: #8b8b85;
+      --border: #e6e5e0;
+      --border-strong: #d3d2cb;
+      --accent: #161615;
+      --accent-ink: #ffffff;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 1px 2px rgba(20, 20, 18, 0.04), 0 8px 24px rgba(20, 20, 18, 0.04);
+      --shadow-card-hover: 0 4px 12px rgba(20, 20, 18, 0.07), 0 18px 40px rgba(20, 20, 18, 0.08);
+      --shadow-drawer: -12px 0 48px rgba(10, 10, 10, 0.16);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+      --font-serif: Georgia, "Songti SC", "Noto Serif SC", "Times New Roman", serif;
+      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: clip;
+    }
+
+    body.drawer-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Top Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 246, 243, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      transition: border-color 0.18s ease, transform 0.18s var(--ease-out), background 0.18s ease;
+    }
+
+    .btn-pill:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .btn-pill.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn-pill.primary:hover {
+      background: #2b2b29;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 28px;
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .hero-copy {
+      max-width: 680px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4.2vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding-bottom: 4px;
+    }
+
+    .meta-stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-stat strong {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .meta-stat span {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      padding: 16px 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .filter-tab.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .search-box {
+      position: relative;
+      width: 268px;
+      max-width: 100%;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 34px 0 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--ink);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    /* Style Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      padding-bottom: 64px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--ink-secondary);
+    }
+
+    .style-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), border-color 0.2s ease;
+    }
+
+    .style-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .style-card:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Preview Stage Container */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      user-select: none;
+    }
+
+    .demo-pill {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(16, 16, 16, 0.82);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .demo-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .card-body {
+      padding: 18px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .card-en {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 450;
+    }
+
+    .card-cat {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card-tagline {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--surface-subtle);
+      gap: 10px;
+    }
+
+    .swatches-mini {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    .card-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .bpm-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .inspect-hint {
+      font-weight: 500;
+      color: var(--ink);
+      opacity: 0.72;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .style-card:hover .inspect-hint {
+      opacity: 1;
+      transform: translateX(2px);
+    }
+
+    /* ======================================================
+       12 BESPOKE LIVE ANIMATED MINI STAGES (GPU transform/opacity only)
+       ====================================================== */
+    .stage {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 1. apple-keynote */
+    .stage-apple-keynote {
+      background: radial-gradient(circle at 50% 25%, #192231 0%, #050608 55%, #000000 100%);
+      color: #f5f5f7;
+      padding: 18px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ak-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(180deg, #ffffff 0%, #9ca3af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .ak-bento {
+      width: 88%;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 7px;
+      height: 64%;
+    }
+
+    .ak-tile {
+      background: #111317;
+      border: 1px solid #262a33;
+      border-radius: 10px;
+      padding: 9px 11px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ak-tile.span-2 {
+      grid-row: span 2;
+      background: linear-gradient(150deg, #161b24 0%, #0d1015 100%);
+    }
+
+    .ak-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.14) 50%, transparent 65%);
+      transform: translateX(-120%);
+      animation: akSweep 4.2s var(--ease-out) infinite;
+    }
+
+    @keyframes akSweep {
+      0%, 25% { transform: translateX(-120%); }
+      65%, 100% { transform: translateX(120%); }
+    }
+
+    .ak-chip {
+      align-self: flex-start;
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(41, 151, 255, 0.2);
+      color: #60b5ff;
+    }
+
+    .ak-big {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #f5f5f7;
+    }
+
+    .ak-sub {
+      font-size: 10px;
+      color: #86868b;
+    }
+
+    /* 2. nothing-tech */
+    .stage-nothing-tech {
+      background-color: #0b0c0e;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: #f4f4f0;
+      padding: 18px;
+    }
+
+    .nt-frame {
+      width: 88%;
+      height: 82%;
+      border: 1px solid #2e3138;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: rgba(11, 12, 14, 0.72);
+    }
+
+    .nt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #8c9098;
+      letter-spacing: 0.08em;
+    }
+
+    .nt-red-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d71921;
+      animation: ntPulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes ntPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.8); }
+    }
+
+    .nt-center {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nt-word {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #f4f4f0;
+    }
+
+    .nt-glyph {
+      width: 56px;
+      height: 56px;
+      animation: ntSpin 8s linear infinite;
+    }
+
+    @keyframes ntSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .nt-bars {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .nt-bar {
+      height: 4px;
+      border-radius: 2px;
+      background: #f4f4f0;
+      flex: 1;
+      transform-origin: left;
+      animation: ntBar 2.2s ease-in-out infinite;
+    }
+
+    .nt-bar:nth-child(2) { animation-delay: 0.25s; opacity: 0.65; }
+    .nt-bar:nth-child(3) { animation-delay: 0.5s; background: #d71921; }
+
+    @keyframes ntBar {
+      0%, 100% { transform: scaleX(0.35); }
+      50% { transform: scaleX(1); }
+    }
+
+    /* 3. linear-dark */
+    .stage-linear-dark {
+      background: radial-gradient(ellipse at 50% 0%, rgba(94, 106, 210, 0.28) 0%, #08090a 62%);
+      color: #f7f8f8;
+      padding: 18px;
+    }
+
+    .ln-panel {
+      width: 88%;
+      background: #12141a;
+      border: 1px solid #262934;
+      border-radius: 11px;
+      padding: 12px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ln-beam {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 55%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #a5b4fc, #5e6ad2, transparent);
+      animation: lnBeam 3.4s ease-in-out infinite;
+    }
+
+    @keyframes lnBeam {
+      0% { transform: translateX(-80%); opacity: 0; }
+      35%, 65% { opacity: 1; }
+      100% { transform: translateX(220%); opacity: 0; }
+    }
+
+    .ln-cmd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 9px;
+      border-radius: 7px;
+      background: #191c25;
+      border: 1px solid #2b2f3c;
+      font-size: 11px;
+      color: #c8ccd4;
+    }
+
+    .ln-kbd {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #262a36;
+      color: #a5b4fc;
+    }
+
+    .ln-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #8a8f98;
+    }
+
+    .ln-row.active {
+      background: rgba(94, 106, 210, 0.16);
+      color: #f7f8f8;
+      animation: lnFloat 3.4s ease-in-out infinite;
+    }
+
+    @keyframes lnFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(2px); }
+    }
+
+    .ln-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #5e6ad2;
+    }
+
+    /* 4. stripe-fluid */
+    .stage-stripe-fluid {
+      background: #ffffff;
+      color: #0a2540;
+      padding: 16px;
+    }
+
+    .sf-ribbon {
+      position: absolute;
+      top: -42%;
+      left: -15%;
+      width: 135%;
+      height: 74%;
+      background: linear-gradient(125deg, #635bff 0%, #00d4ff 48%, #ff6b6b 100%);
+      transform: rotate(-8deg);
+      animation: sfDrift 6s ease-in-out infinite;
+    }
+
+    @keyframes sfDrift {
+      0%, 100% { transform: rotate(-8deg) translate3d(0, 0, 0); }
+      50% { transform: rotate(-6deg) translate3d(12px, 6px, 0); }
+    }
+
+    .sf-card {
+      position: relative;
+      z-index: 2;
+      width: 84%;
+      background: #ffffff;
+      border: 1px solid #e3e8ee;
+      border-radius: 12px;
+      padding: 13px 15px;
+      box-shadow: 0 10px 26px rgba(10, 37, 64, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .sf-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .sf-num {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      color: #0a2540;
+      letter-spacing: -0.02em;
+    }
+
+    .sf-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      color: #0e8a5f;
+      background: #e3f9ef;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .sf-line {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      animation: sfDraw 3.6s var(--ease-out) infinite;
+    }
+
+    @keyframes sfDraw {
+      0% { stroke-dashoffset: 220; }
+      55%, 85% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 220; }
+    }
+
+    /* 5. vercel-mono */
+    .stage-vercel-mono {
+      background-color: #000000;
+      background-image:
+        linear-gradient(to right, #1b1b1b 1px, transparent 1px),
+        linear-gradient(to bottom, #1b1b1b 1px, transparent 1px);
+      background-size: 26px 26px;
+      color: #ffffff;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px;
+    }
+
+    .vm-prism {
+      width: 34px;
+      height: 30px;
+      animation: vmScale 3.2s var(--ease-out) infinite;
+    }
+
+    @keyframes vmScale {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .vm-headline {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .vm-term {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #2b2b2b;
+      background: #0a0a0a;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #d4d4d4;
+    }
+
+    .vm-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #50e3c2;
+      animation: ntPulse 1.6s ease-in-out infinite;
+    }
+
+    /* 6. duolingo-launch */
+    .stage-duolingo-launch {
+      background: #ffffff;
+      padding: 16px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dl-fan {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .dl-card {
+      width: 58px;
+      height: 74px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #ffffff;
+      font-size: 12px;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.16);
+    }
+
+    .dl-card.c1 {
+      background: #1cb0f6;
+      transform: rotate(-8deg) translateY(4px);
+    }
+
+    .dl-card.c2 {
+      background: #58cc02;
+      width: 68px;
+      height: 82px;
+      z-index: 2;
+      box-shadow: 0 5px 0 #46a302;
+      animation: dlBounce 2.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+    }
+
+    .dl-card.c3 {
+      background: #ffc800;
+      color: #5b3c00;
+      transform: rotate(8deg) translateY(4px);
+    }
+
+    @keyframes dlBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-6px) scale(1.04); }
+    }
+
+    .dl-btn {
+      padding: 6px 20px;
+      border-radius: 11px;
+      background: #58cc02;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-bottom: 4px solid #46a302;
+      animation: dlPress 2.6s ease-in-out infinite;
+    }
+
+    @keyframes dlPress {
+      0%, 70%, 100% { transform: translateY(0); }
+      82% { transform: translateY(3px); }
+    }
+
+    .dl-xp {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: #fff4c2;
+      border: 1.5px solid #ffc800;
+      color: #9e6b00;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      animation: dlXp 2.6s ease-in-out infinite;
+    }
+
+    @keyframes dlXp {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* 7. notion-editorial */
+    .stage-notion-editorial {
+      background: #fffefc;
+      color: #191919;
+      padding: 18px 22px;
+    }
+
+    .ne-page {
+      width: 90%;
+      background: #f7f6f3;
+      border: 1px solid #e3e2de;
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ne-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: #191919;
+      position: relative;
+      display: inline-block;
+      align-self: flex-start;
+    }
+
+    .ne-hl {
+      position: relative;
+      z-index: 1;
+      padding: 0 3px;
+    }
+
+    .ne-hl::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 9px;
+      background: #fdecc8;
+      z-index: -1;
+      transform-origin: left;
+      animation: neMark 3.6s var(--ease-out) infinite;
+    }
+
+    @keyframes neMark {
+      0%, 15% { transform: scaleX(0); }
+      45%, 85% { transform: scaleX(1); }
+      100% { transform: scaleX(0); }
+    }
+
+    .ne-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ne-line {
+      height: 6px;
+      border-radius: 3px;
+      background: #dedcd5;
+    }
+
+    .ne-tag {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #e16259;
+      background: #fbe8e6;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    /* 8. figma-playful */
+    .stage-figma-playful {
+      background-color: #f5f5f5;
+      background-image: radial-gradient(#d4d4d4 1px, transparent 1px);
+      background-size: 14px 14px;
+      color: #1e1e1e;
+    }
+
+    .fp-box {
+      position: relative;
+      padding: 14px 22px;
+      background: #ffffff;
+      border: 1.5px solid #0d99ff;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: #1e1e1e;
+    }
+
+    .fp-handle {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: #ffffff;
+      border: 1.5px solid #0d99ff;
+    }
+    .fp-handle.tl { top: -4px; left: -4px; }
+    .fp-handle.tr { top: -4px; right: -4px; }
+    .fp-handle.bl { bottom: -4px; left: -4px; }
+    .fp-handle.br { bottom: -4px; right: -4px; }
+
+    .fp-dim {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0d99ff;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .fp-cursor {
+      position: absolute;
+      display: flex;
+      align-items: flex-start;
+      gap: 2px;
+      pointer-events: none;
+    }
+
+    .fp-cursor.c1 {
+      top: 22%;
+      left: 16%;
+      animation: fpMove1 4.2s ease-in-out infinite;
+    }
+
+    .fp-cursor.c2 {
+      bottom: 18%;
+      right: 16%;
+      animation: fpMove2 4.2s ease-in-out infinite;
+    }
+
+    @keyframes fpMove1 {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(26px, 12px, 0); }
+    }
+
+    @keyframes fpMove2 {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(-24px, -14px, 0); }
+    }
+
+    .fp-name {
+      margin-top: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* 9. muji-tactile */
+    .stage-muji-tactile {
+      background: #f4f1ea;
+      color: #2b2927;
+      flex-direction: column;
+      gap: 14px;
+      padding: 24px;
+    }
+
+    .mj-seal {
+      width: 24px;
+      height: 24px;
+      background: #7f0019;
+      border-radius: 2px;
+      animation: mjBreathe 4.5s ease-in-out infinite;
+    }
+
+    @keyframes mjBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .mj-text {
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      color: #2b2927;
+    }
+
+    .mj-thread {
+      width: 56%;
+      height: 1px;
+      background: #b9b0a1;
+      transform-origin: center;
+      animation: mjLine 4.5s ease-in-out infinite;
+    }
+
+    @keyframes mjLine {
+      0%, 100% { transform: scaleX(0.55); opacity: 0.6; }
+      50% { transform: scaleX(1); opacity: 1; }
+    }
+
+    .mj-sub {
+      font-size: 10px;
+      color: #8f8576;
+      letter-spacing: 0.14em;
+    }
+
+    /* 10. aesop-minimal */
+    .stage-aesop-minimal {
+      background: #fffef2;
+      color: #252525;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      align-items: stretch;
+      justify-items: stretch;
+    }
+
+    .ae-left {
+      padding: 20px 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid #d5cfc2;
+      height: 100%;
+    }
+
+    .ae-folio {
+      font-family: var(--font-serif);
+      font-size: 10px;
+      color: #7d5a3c;
+      letter-spacing: 0.12em;
+    }
+
+    .ae-mask {
+      overflow: hidden;
+    }
+
+    .ae-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: #252525;
+      animation: aeReveal 5s var(--ease-out) infinite;
+    }
+
+    @keyframes aeReveal {
+      0%, 62% { transform: translateY(0); opacity: 1; }
+      74% { transform: translateY(-16%); opacity: 0; }
+      82% { transform: translateY(85%); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .ae-right {
+      background: linear-gradient(180deg, #252525 0%, #4b3828 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      height: 100%;
+    }
+
+    .ae-bottle {
+      width: 38px;
+      height: 62px;
+      border-radius: 6px 6px 3px 3px;
+      background: linear-gradient(135deg, #8b6342 0%, #4a311e 100%);
+      border: 1px solid rgba(255, 254, 242, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ae-label {
+      width: 28px;
+      height: 28px;
+      background: #fffef2;
+      border-radius: 1px;
+    }
+
+    /* 11. airbnb-warm */
+    .stage-airbnb-warm {
+      background: linear-gradient(160deg, #ffffff 0%, #fff4f6 100%);
+      color: #222222;
+      padding: 16px;
+    }
+
+    .ab-stack {
+      position: relative;
+      width: 78%;
+      height: 76%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ab-back {
+      position: absolute;
+      width: 82%;
+      height: 82%;
+      border-radius: 14px;
+      background: #ffe3e8;
+      transform: rotate(-5deg) translate(-8px, 4px);
+    }
+
+    .ab-card {
+      position: relative;
+      width: 86%;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid #ececec;
+      box-shadow: 0 10px 24px rgba(34, 34, 34, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: abFloat 3.8s ease-in-out infinite;
+    }
+
+    @keyframes abFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .ab-img {
+      height: 52px;
+      border-radius: 9px;
+      background: linear-gradient(125deg, #ffd1dc 0%, #ff9eb1 55%, #ff385c 100%);
+      position: relative;
+    }
+
+    .ab-heart {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #ff385c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      animation: dlBounce 2.8s ease-in-out infinite;
+    }
+
+    .ab-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .ab-rate {
+      font-size: 10.5px;
+      color: #222222;
+    }
+
+    /* 12. nike-kinetic */
+    .stage-nike-kinetic {
+      background: #0a0a0a;
+      color: #ffffff;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .nk-strip {
+      width: 140%;
+      background: #ceff00;
+      color: #0a0a0a;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 0.14em;
+      text-align: center;
+      padding: 3px 0;
+      transform: rotate(-5deg);
+      animation: nkSlide 3s linear infinite;
+    }
+
+    @keyframes nkSlide {
+      0%, 100% { transform: rotate(-5deg) translateX(-16px); }
+      50% { transform: rotate(-5deg) translateX(16px); }
+    }
+
+    .nk-punch {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      animation: nkHit 1.8s cubic-bezier(0.12, 0.98, 0.24, 1) infinite;
+    }
+
+    @keyframes nkHit {
+      0%, 15% { transform: scale(1.16); color: #ceff00; }
+      35%, 80% { transform: scale(1); color: #ffffff; }
+      100% { transform: scale(1.16); color: #ceff00; }
+    }
+
+    .nk-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: #8a8a8a;
+    }
+
+    /* ======================================================
+       LIVE SHOWCASE SECTION
+       ====================================================== */
+    .showcase-section {
+      padding: 56px 0 72px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .showcase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-frame {
+      background: #09090b;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .showcase-info {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .showcase-info h3 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 650;
+      margin-bottom: 3px;
+    }
+
+    .showcase-info p {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    /* ======================================================
+       DETAIL SLIDE-OVER DRAWER
+       ====================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 15, 14, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      width: min(640px, 100vw);
+      background: var(--surface);
+      box-shadow: var(--shadow-drawer);
+      transform: translateX(100%);
+      transition: transform 0.34s var(--ease-out);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-top {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .drawer-id {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .drawer-close:hover {
+      background: var(--border);
+      color: var(--ink);
+    }
+
+    .drawer-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .drawer-stage {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 9;
+    }
+
+    .drawer-video-box {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #09090b;
+      aspect-ratio: 16 / 9;
+    }
+
+    .drawer-video-box video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .drawer-title-block h2 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .drawer-subtitle {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    .drawer-tone {
+      font-size: 13.5px;
+      color: var(--ink);
+      background: var(--surface-subtle);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .drawer-section h3 {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 650;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .drawer-hint {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    /* Palette Grid */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .swatch-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      background: var(--surface);
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .swatch-card:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .swatch-chip {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    .swatch-info {
+      min-width: 0;
+    }
+
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      display: block;
+    }
+
+    .swatch-role {
+      font-size: 11px;
+      color: var(--ink-muted);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Storyboard List */
+    .storyboard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .act-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      background: #fafaf8;
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .act-time {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      padding-top: 2px;
+    }
+
+    .act-body strong {
+      font-size: 13.5px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .act-body p {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Spec Box */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .spec-box {
+      background: #fafaf8;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .spec-label {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .spec-value {
+      font-size: 12.5px;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      word-break: break-word;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bullet-list li {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--ink-muted);
+    }
+
+    /* Music Prompt Box */
+    .prompt-box {
+      background: #161615;
+      color: #f3f3ef;
+      border-radius: 11px;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.65;
+      position: relative;
+    }
+
+    .prompt-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .music-pill {
+      font-size: 12px;
+      background: var(--surface-subtle);
+      color: var(--ink);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .copy-mini-btn {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .copy-mini-btn:hover {
+      border-color: var(--ink);
+    }
+
+    /* Order Template Box */
+    .order-box {
+      background: #fafaf8;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    /* Drawer Footer */
+    .drawer-footer {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-order {
+      flex: 1;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s ease, transform 0.16s ease;
+    }
+
+    .btn-order:hover {
+      background: #2b2b29;
+    }
+
+    .btn-secondary {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      z-index: 120;
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      background: #161615;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+      transition: transform 0.24s var(--ease-out), opacity 0.24s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .header-inner {
+        height: 58px;
+        gap: 10px;
+      }
+
+      .brand {
+        font-size: 14px;
+        gap: 8px;
+        white-space: nowrap;
+      }
+
+      .header-actions {
+        gap: 6px;
+      }
+
+      .nav-link {
+        font-size: 12.5px;
+        padding: 6px 8px;
+      }
+
+      .btn-pill {
+        font-size: 12px;
+        padding: 6px 11px;
+        white-space: nowrap;
+      }
+
+      .filter-tab {
+        font-size: 12.5px;
+        padding: 6px 11px;
+      }
+
+      .nav-link.hide-mobile {
+        display: none;
+      }
+
+      .hero {
+        padding: 32px 0 18px;
+      }
+
+      .hero-meta {
+        gap: 18px;
+      }
+
+      .controls-bar {
+        padding: 12px 0 22px;
+      }
+
+      .search-box {
+        width: 100%;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding-bottom: 44px;
+      }
+
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .drawer-content {
+        padding: 18px 16px;
+      }
+
+      .drawer-top,
+      .drawer-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .palette-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .act-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .drawer-footer {
+        flex-direction: column;
+      }
+
+      .btn-order,
+      .btn-secondary {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M3 2.8L13.5 8L3 13.2V2.8Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span>宣传片风格灵感库</span>
+      </a>
+
+      <nav class="header-actions" aria-label="主导航">
+        <a class="nav-link hide-mobile" href="#showcase">实拍样片</a>
+        <a class="nav-link" href="https://github.com/CarGod/promo-style-library" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button class="btn-pill primary" id="copySkillBtn" type="button">安装 Agent Skill</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>大品牌发布会与宣传片风格库</h1>
+          <p>精选 12 套跨行业标杆动效配方，覆盖精准色板、5 幕分镜、配乐 Prompt 与 HyperFrames 60fps 零卡顿规范。点击任意风格即可预览细则并一键复制制作口令。</p>
+        </div>
+        <div class="hero-meta" aria-label="风格库统计">
+          <div class="meta-stat">
+            <strong>12</strong>
+            <span>标杆风格配方</span>
+          </div>
+          <div class="meta-stat">
+            <strong>60fps</strong>
+            <span>GPU 丝滑红线</span>
+          </div>
+          <div class="meta-stat">
+            <strong>2</strong>
+            <span>实拍高清样片</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-bar" aria-label="筛选与搜索">
+      <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="按行业分类筛选"></div>
+      <div class="search-box">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input class="search-input" id="searchInput" type="search" placeholder="搜索风格、行业、调性或 BPM..." aria-label="搜索风格" />
+        <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索">×</button>
+      </div>
+    </section>
+
+    <section class="gallery-grid" id="galleryGrid" aria-label="风格卡片画廊"></section>
+
+    <section class="showcase-section" id="showcase" aria-label="实拍成片样片">
+      <div class="section-header">
+        <div>
+          <h2>实拍成片样片</h2>
+          <p>以下两支 1080p 60fps 宣传片均直接基于本库配方与 HyperFrames 节拍锁帧渲染产出，支持在线播放体验真实动效节奏。</p>
+        </div>
+      </div>
+      <div class="showcase-grid" id="showcaseGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Promo Style Library · MIT Open Source</span>
+      <span>搭配 HyperFrames 与 Google Flow Music 即可快速生成 60fps 节拍锁帧成片</span>
+    </div>
+  </footer>
+
+  <!-- Detail Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="detailDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-top">
+      <span class="drawer-id" id="drawerStyleId">style-id</span>
+      <button class="drawer-close" id="drawerCloseBtn" type="button" aria-label="关闭详情">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-content" id="drawerContent"></div>
+    <div class="drawer-footer">
+      <button class="btn-order" id="copyOrderBtn" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span>使用此风格制作宣传片 · 复制口令</span>
+      </button>
+      <button class="btn-secondary" id="copyIdBtn" type="button">复制 ID</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./styles/styles-data.js"></script>
+  <script>
+    (function () {
+      const state = {
+        data: null,
+        category: "all",
+        query: "",
+        activeStyle: null,
+      };
+
+      const els = {
+        filterTabs: document.getElementById("filterTabs"),
+        searchInput: document.getElementById("searchInput"),
+        searchClear: document.getElementById("searchClear"),
+        galleryGrid: document.getElementById("galleryGrid"),
+        showcaseGrid: document.getElementById("showcaseGrid"),
+        drawerBackdrop: document.getElementById("drawerBackdrop"),
+        detailDrawer: document.getElementById("detailDrawer"),
+        drawerStyleId: document.getElementById("drawerStyleId"),
+        drawerContent: document.getElementById("drawerContent"),
+        drawerCloseBtn: document.getElementById("drawerCloseBtn"),
+        copyOrderBtn: document.getElementById("copyOrderBtn"),
+        copyIdBtn: document.getElementById("copyIdBtn"),
+        copySkillBtn: document.getElementById("copySkillBtn"),
+        toast: document.getElementById("toast"),
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.remove("show");
+        }, 2200);
+      }
+
+      async function copyText(text, successMsg) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showToast(successMsg);
+        } catch (_) {
+          showToast("复制失败，请手动选中复制");
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderMiniStage(id) {
+        switch (id) {
+          case "apple-keynote":
+            return `
+              <div class="stage stage-apple-keynote">
+                <div class="ak-title">为极致表达而生</div>
+                <div class="ak-bento">
+                  <div class="ak-tile span-2">
+                    <div class="ak-sheen"></div>
+                    <span class="ak-chip">Bento Grid</span>
+                    <div>
+                      <div class="ak-big">60fps</div>
+                      <div class="ak-sub">曜石钛金光学质感</div>
+                    </div>
+                  </div>
+                  <div class="ak-tile">
+                    <div class="ak-big" style="font-size:15px;">Aa</div>
+                    <div class="ak-sub">零噪点排版</div>
+                  </div>
+                  <div class="ak-tile">
+                    <div class="ak-big" style="font-size:14px;color:#2997ff;">PNG 2×</div>
+                    <div class="ak-sub">一键高清直出</div>
+                  </div>
+                </div>
+              </div>`;
+
+          case "nothing-tech":
+            return `
+              <div class="stage stage-nothing-tech">
+                <div class="nt-frame">
+                  <div class="nt-top">
+                    <span>SYS // 01</span>
+                    <span class="nt-red-dot"></span>
+                  </div>
+                  <div class="nt-center">
+                    <div class="nt-word">GLYPH</div>
+                    <svg class="nt-glyph" viewBox="0 0 60 60" fill="none">
+                      <circle cx="30" cy="30" r="22" stroke="#f4f4f0" stroke-width="2.5" stroke-dasharray="6 6"/>
+                      <circle cx="30" cy="30" r="11" stroke="#d71921" stroke-width="2.5" stroke-dasharray="12 8"/>
+                    </svg>
+                  </div>
+                  <div class="nt-bars">
+                    <div class="nt-bar"></div>
+                    <div class="nt-bar"></div>
+                    <div class="nt-bar"></div>
+                  </div>
+                </div>
+              </div>`;
+
+          case "linear-dark":
+            return `
+              <div class="stage stage-linear-dark">
+                <div class="ln-panel">
+                  <div class="ln-beam"></div>
+                  <div class="ln-cmd">
+                    <span>创建发布计划...</span>
+                    <span class="ln-kbd">⌘K</span>
+                  </div>
+                  <div class="ln-row active">
+                    <span class="ln-dot"></span>
+                    <span>自动同步里程碑与变更日志</span>
+                  </div>
+                  <div class="ln-row">
+                    <span class="ln-dot" style="background:#3e4352;"></span>
+                    <span>毫秒级键盘流工作区</span>
+                  </div>
+                </div>
+              </div>`;
+
+          case "stripe-fluid":
+            return `
+              <div class="stage stage-stripe-fluid">
+                <div class="sf-ribbon"></div>
+                <div class="sf-card">
+                  <div class="sf-head">
+                    <span class="sf-num">$128,490</span>
+                    <span class="sf-badge">+34.8%</span>
+                  </div>
+                  <svg width="100%" height="44" viewBox="0 0 220 44" fill="none">
+                    <path class="sf-line" d="M4 38 C 42 36, 56 24, 96 22 C 138 20, 158 10, 216 4" stroke="#635bff" stroke-width="2.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>`;
+
+          case "vercel-mono":
+            return `
+              <div class="stage stage-vercel-mono">
+                <svg class="vm-prism" viewBox="0 0 36 32" fill="none">
+                  <path d="M18 2L34 30H2L18 2Z" fill="#ffffff"/>
+                </svg>
+                <div class="vm-headline">Develop. Preview. Ship.</div>
+                <div class="vm-term">
+                  <span class="vm-dot"></span>
+                  <span>Ready · Deployed in 28ms</span>
+                </div>
+              </div>`;
+
+          case "duolingo-launch":
+            return `
+              <div class="stage stage-duolingo-launch">
+                <div class="dl-xp">★ +10 XP</div>
+                <div class="dl-fan">
+                  <div class="dl-card c1"><span>闪耀</span></div>
+                  <div class="dl-card c2"><span>认识!</span></div>
+                  <div class="dl-card c3"><span>雀跃</span></div>
+                </div>
+                <div class="dl-btn">继续连击</div>
+              </div>`;
+
+          case "notion-editorial":
+            return `
+              <div class="stage stage-notion-editorial">
+                <div class="ne-page">
+                  <span class="ne-tag">/workspace</span>
+                  <div class="ne-title">让想法<span class="ne-hl">清晰落笔</span></div>
+                  <div class="ne-lines">
+                    <div class="ne-line" style="width:92%;"></div>
+                    <div class="ne-line" style="width:70%;"></div>
+                  </div>
+                </div>
+              </div>`;
+
+          case "figma-playful":
+            return `
+              <div class="stage stage-figma-playful">
+                <div class="fp-box">
+                  <span class="fp-handle tl"></span>
+                  <span class="fp-handle tr"></span>
+                  <span class="fp-handle bl"></span>
+                  <span class="fp-handle br"></span>
+                  实时共创画布
+                  <span class="fp-dim">1920 × 1080</span>
+                </div>
+                <div class="fp-cursor c1">
+                  <svg width="12" height="14" viewBox="0 0 12 14" fill="none"><path d="M1 1L11 6L6 7.5L4.5 13L1 1Z" fill="#9747FF"/></svg>
+                  <span class="fp-name" style="background:#9747FF;">Alex</span>
+                </div>
+                <div class="fp-cursor c2">
+                  <svg width="12" height="14" viewBox="0 0 12 14" fill="none"><path d="M1 1L11 6L6 7.5L4.5 13L1 1Z" fill="#FF7262"/></svg>
+                  <span class="fp-name" style="background:#FF7262;">Mia</span>
+                </div>
+              </div>`;
+
+          case "muji-tactile":
+            return `
+              <div class="stage stage-muji-tactile">
+                <div class="mj-seal"></div>
+                <div class="mj-text">恰到好处的日常</div>
+                <div class="mj-thread"></div>
+                <div class="mj-sub">RAW LINEN · QUIET CRAFT</div>
+              </div>`;
+
+          case "aesop-minimal":
+            return `
+              <div class="stage stage-aesop-minimal">
+                <div class="ae-left">
+                  <div class="ae-folio">FOLIO IV</div>
+                  <div class="ae-mask">
+                    <div class="ae-title">克制而沉静的<br/>器物叙事</div>
+                  </div>
+                  <div class="ae-folio" style="color:#8b8577;">Botanical &amp; Form</div>
+                </div>
+                <div class="ae-right">
+                  <div class="ae-bottle"><div class="ae-label"></div></div>
+                </div>
+              </div>`;
+
+          case "airbnb-warm":
+            return `
+              <div class="stage stage-airbnb-warm">
+                <div class="ab-stack">
+                  <div class="ab-back"></div>
+                  <div class="ab-card">
+                    <div class="ab-img">
+                      <span class="ab-heart">♥</span>
+                    </div>
+                    <div class="ab-row">
+                      <span>海边木屋晨光</span>
+                      <span class="ab-rate">★ 4.98</span>
+                    </div>
+                  </div>
+                </div>
+              </div>`;
+
+          case "nike-kinetic":
+            return `
+              <div class="stage stage-nike-kinetic">
+                <div class="nk-strip">BREAK LIMITS · MOVE FAST · ZERO HESITATION</div>
+                <div class="nk-punch">JUST SHIP.</div>
+                <div class="nk-sub">136 BPM · HIGH IMPACT</div>
+              </div>`;
+
+          default:
+            return `<div class="stage" style="background:#161615;color:#fff;">${escapeHtml(id)}</div>`;
+        }
+      }
+
+      function renderFilters() {
+        els.filterTabs.innerHTML = state.data.categories
+          .map((cat) => {
+            const active = state.category === cat.id ? " active" : "";
+            return `<button class="filter-tab${active}" type="button" role="tab" aria-selected="${state.category === cat.id}" data-cat="${escapeHtml(cat.id)}">${escapeHtml(cat.name_zh)}</button>`;
+          })
+          .join("");
+
+        els.filterTabs.querySelectorAll(".filter-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.category = btn.dataset.cat;
+            renderFilters();
+            renderGallery();
+          });
+        });
+      }
+
+      function getFilteredStyles() {
+        const q = state.query.trim().toLowerCase();
+        return state.data.styles.filter((s) => {
+          const matchCat = state.category === "all" || s.category === state.category;
+          if (!matchCat) return false;
+          if (!q) return true;
+          const haystack = [
+            s.id,
+            s.name_zh,
+            s.name_en,
+            s.category_zh,
+            s.tagline,
+            s.tone,
+            String(s.music.bpm),
+            s.music.genre,
+            ...(s.use_cases || []),
+          ]
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(q);
+        });
+      }
+
+      function renderGallery() {
+        const list = getFilteredStyles();
+        if (!list.length) {
+          els.galleryGrid.innerHTML = `
+            <div class="empty-state">
+              <p>没有找到匹配的风格配方，试试清空搜索词或切换全部分类。</p>
+            </div>`;
+          return;
+        }
+
+        els.galleryGrid.innerHTML = list
+          .map((s) => {
+            const swatches = s.palette
+              .slice(0, 5)
+              .map((p) => `<span class="swatch-dot" style="background:${escapeHtml(p.hex)}" title="${escapeHtml(p.role)} ${escapeHtml(p.hex)}"></span>`)
+              .join("");
+
+            const demoBadge = s.demo
+              ? `<span class="demo-pill"><span class="demo-pill-dot"></span>实拍样片</span>`
+              : "";
+
+            return `
+              <article class="style-card" tabindex="0" role="button" aria-label="查看 ${escapeHtml(s.name_zh)} 风格详情" data-id="${escapeHtml(s.id)}">
+                <div class="stage-wrap">
+                  ${renderMiniStage(s.id)}
+                  ${demoBadge}
+                </div>
+                <div class="card-body">
+                  <div class="card-head">
+                    <div class="card-title-group">
+                      <h3 class="card-title">${escapeHtml(s.name_zh)}</h3>
+                      <span class="card-en">${escapeHtml(s.name_en)}</span>
+                    </div>
+                  </div>
+                  <p class="card-tagline">${escapeHtml(s.tagline)}</p>
+                  <div class="card-footer">
+                    <div class="swatches-mini" aria-label="色板预览">${swatches}</div>
+                    <div class="card-meta-right">
+                      <span class="bpm-tag">${escapeHtml(s.music.bpm)} BPM</span>
+                      <span class="inspect-hint">查看配方 →</span>
+                    </div>
+                  </div>
+                </div>
+              </article>`;
+          })
+          .join("");
+
+        els.galleryGrid.querySelectorAll(".style-card").forEach((card) => {
+          const open = () => openDrawer(card.dataset.id);
+          card.addEventListener("click", open);
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              open();
+            }
+          });
+        });
+      }
+
+      function renderShowcase() {
+        const demoStyles = state.data.styles.filter((s) => s.demo);
+        els.showcaseGrid.innerHTML = demoStyles
+          .map((s) => `
+            <div class="showcase-card">
+              <div class="video-frame">
+                <video controls playsinline preload="metadata" poster="${escapeHtml(s.demo.poster)}">
+                  <source src="${escapeHtml(s.demo.video)}" type="video/mp4" />
+                  你的浏览器暂不支持 HTML5 视频播放。
+                </video>
+              </div>
+              <div class="showcase-info">
+                <div>
+                  <h3>${escapeHtml(s.demo.title)}</h3>
+                  <p>${escapeHtml(s.demo.subtitle)} · ${escapeHtml(s.demo.duration)}</p>
+                </div>
+                <button class="btn-pill" type="button" data-open-style="${escapeHtml(s.id)}">查看 ${escapeHtml(s.name_zh)} 配方</button>
+              </div>
+            </div>`)
+          .join("");
+
+        els.showcaseGrid.querySelectorAll("[data-open-style]").forEach((btn) => {
+          btn.addEventListener("click", () => openDrawer(btn.dataset.openStyle));
+        });
+      }
+
+      function openDrawer(styleId) {
+        const s = state.data.styles.find((item) => item.id === styleId);
+        if (!s) return;
+        state.activeStyle = s;
+        els.drawerStyleId.textContent = `styles/${s.id}.json`;
+
+        const mediaBlock = s.demo
+          ? `
+            <div class="drawer-section">
+              <h3>实拍成片样片 <span class="drawer-hint">${escapeHtml(s.demo.duration)} · 1080p 60fps</span></h3>
+              <div class="drawer-video-box">
+                <video controls playsinline preload="metadata" poster="${escapeHtml(s.demo.poster)}">
+                  <source src="${escapeHtml(s.demo.video)}" type="video/mp4" />
+                </video>
+              </div>
+            </div>`
+          : `
+            <div class="drawer-stage">
+              ${renderMiniStage(s.id)}
+            </div>`;
+
+        const paletteHtml = s.palette
+          .map(
+            (p) => `
+            <button class="swatch-card" type="button" data-copy-hex="${escapeHtml(p.hex)}">
+              <span class="swatch-chip" style="background:${escapeHtml(p.hex)}"></span>
+              <span class="swatch-info">
+                <span class="swatch-hex">${escapeHtml(p.hex)}</span>
+                <span class="swatch-role">${escapeHtml(p.role)}</span>
+              </span>
+            </button>`
+          )
+          .join("");
+
+        const storyboardHtml = s.storyboard
+          .map(
+            (act) => `
+            <div class="act-item">
+              <div class="act-time">${escapeHtml(act.act)}<br/>${escapeHtml(act.time)}</div>
+              <div class="act-body">
+                <strong>${escapeHtml(act.title)}</strong>
+                <p>${escapeHtml(act.goal)}</p>
+              </div>
+            </div>`
+          )
+          .join("");
+
+        const useCasesHtml = s.use_cases.map((u) => `<li>${escapeHtml(u)}</li>`).join("");
+        const movesHtml = s.motion.signature_moves.map((m) => `<li>${escapeHtml(m)}</li>`).join("");
+        const redlinesHtml = s.motion.anti_jank_rules.map((r) => `<li>${escapeHtml(r)}</li>`).join("");
+
+        els.drawerContent.innerHTML = `
+          ${mediaBlock}
+
+          <div class="drawer-title-block">
+            <h2 id="drawerTitle">${escapeHtml(s.name_zh)} · ${escapeHtml(s.name_en)}</h2>
+            <p class="drawer-subtitle">${escapeHtml(s.category_zh)} · ${escapeHtml(s.tagline)}</p>
+            <div class="drawer-tone"><strong>核心调性：</strong>${escapeHtml(s.tone)}</div>
+          </div>
+
+          <div class="drawer-section">
+            <h3>精准色板 <span class="drawer-hint">点击任意色块复制 Hex</span></h3>
+            <div class="palette-grid">${paletteHtml}</div>
+          </div>
+
+          <div class="drawer-section">
+            <h3>5 幕分镜结构 <span class="drawer-hint">推荐总时长 19–20s</span></h3>
+            <div class="storyboard-list">${storyboardHtml}</div>
+          </div>
+
+          <div class="drawer-section">
+            <h3>配乐与节拍 Prompt</h3>
+            <div class="prompt-meta">
+              <span class="music-pill">${escapeHtml(s.music.bpm)} BPM · ${escapeHtml(s.music.genre)}</span>
+              <button class="copy-mini-btn" type="button" id="copyMusicBtn">复制 Music Prompt</button>
+            </div>
+            <div class="prompt-box">${escapeHtml(s.music.prompt)}</div>
+          </div>
+
+          <div class="drawer-section">
+            <h3>字体与 60fps 动效参数</h3>
+            <div class="spec-grid">
+              <div class="spec-box">
+                <span class="spec-label">主缓动曲线</span>
+                <span class="spec-value">${escapeHtml(s.motion.easing_primary)}</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-label">标准时长 &amp; 错峰</span>
+                <span class="spec-value">${escapeHtml(s.motion.duration_range)} · ${escapeHtml(s.motion.stagger)}</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-label">标题字体</span>
+                <span class="spec-value" style="font-family:var(--font-sans);">${escapeHtml(s.typography.display)}</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-label">正文字体</span>
+                <span class="spec-value" style="font-family:var(--font-sans);">${escapeHtml(s.typography.body)}</span>
+              </div>
+            </div>
+            <ul class="bullet-list" style="margin-bottom:10px;">${movesHtml}</ul>
+            <ul class="bullet-list">${redlinesHtml}</ul>
+          </div>
+
+          <div class="drawer-section">
+            <h3>适用产品与场景</h3>
+            <ul class="bullet-list">${useCasesHtml}</ul>
+          </div>
+
+          <div class="drawer-section">
+            <h3>Agent 下单口令模板</h3>
+            <div class="order-box">${escapeHtml(s.order_prompt)}</div>
+          </div>
+        `;
+
+        els.drawerContent.scrollTop = 0;
+
+        els.drawerContent.querySelectorAll("[data-copy-hex]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const hex = btn.dataset.copyHex;
+            copyText(hex, `已复制色值 ${hex}`);
+          });
+        });
+
+        const copyMusicBtn = document.getElementById("copyMusicBtn");
+        if (copyMusicBtn) {
+          copyMusicBtn.addEventListener("click", () => {
+            copyText(s.music.prompt, "已复制英文 Music Prompt");
+          });
+        }
+
+        els.drawerBackdrop.classList.add("open");
+        els.detailDrawer.classList.add("open");
+        els.drawerBackdrop.setAttribute("aria-hidden", "false");
+        els.detailDrawer.setAttribute("aria-hidden", "false");
+        document.body.classList.add("drawer-open");
+      }
+
+      function closeDrawer() {
+        els.detailDrawer.querySelectorAll("video").forEach((v) => v.pause());
+        els.drawerBackdrop.classList.remove("open");
+        els.detailDrawer.classList.remove("open");
+        els.drawerBackdrop.setAttribute("aria-hidden", "true");
+        els.detailDrawer.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("drawer-open");
+        state.activeStyle = null;
+      }
+
+      function bindEvents() {
+        els.searchInput.addEventListener("input", (e) => {
+          state.query = e.target.value;
+          els.searchClear.classList.toggle("visible", state.query.length > 0);
+          renderGallery();
+        });
+
+        els.searchClear.addEventListener("click", () => {
+          state.query = "";
+          els.searchInput.value = "";
+          els.searchClear.classList.remove("visible");
+          renderGallery();
+          els.searchInput.focus();
+        });
+
+        els.drawerCloseBtn.addEventListener("click", closeDrawer);
+        els.drawerBackdrop.addEventListener("click", closeDrawer);
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && state.activeStyle) {
+            closeDrawer();
+          }
+        });
+
+        els.copyOrderBtn.addEventListener("click", () => {
+          if (!state.activeStyle) return;
+          copyText(state.activeStyle.order_prompt, `已复制「${state.activeStyle.name_zh}」制作口令`);
+        });
+
+        els.copyIdBtn.addEventListener("click", () => {
+          if (!state.activeStyle) return;
+          copyText(state.activeStyle.id, `已复制 style_id: ${state.activeStyle.id}`);
+        });
+
+        els.copySkillBtn.addEventListener("click", () => {
+          const cmd = "git clone https://github.com/CarGod/promo-style-library.git ~/.agents/skills/promo-style-library";
+          copyText(cmd, "已复制 Agent Skill 安装命令");
+        });
+      }
+
+      async function init() {
+        if (window.PROMO_STYLE_LIBRARY) {
+          state.data = window.PROMO_STYLE_LIBRARY;
+        } else {
+          const res = await fetch("./styles/styles.json");
+          state.data = await res.json();
+        }
+        renderFilters();
+        renderGallery();
+        renderShowcase();
+        bindEvents();
+      }
+
+      init().catch((err) => {
+        els.galleryGrid.innerHTML = `<div class="empty-state"><p>加载风格库失败：${escapeHtml(err.message)}</p></div>`;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+{
+  "id": "stripe-fluid",
+  "name_zh": "流体渐变精密数据",
+  "name_en": "Stripe Fluid Precision",
+  "category": "saas",
+  "category_zh": "SaaS / AI / 开发者工具",
+  "tagline": "洁白工程底板、斜切极光流体带、实时增长曲线与金融级数据信任感",
+  "tone": "现代、可信、全球化基础设施、将复杂金融/数据逻辑化繁为简的优雅",
+  "mode": "light",
+  "palette": [
+    {
+      "role": "洁净底板",
+      "name": "Pure Canvas",
+      "hex": "#FFFFFF"
+    },
+    {
+      "role": "微冷浅灰区",
+      "name": "Frost Surface",
+      "hex": "#F6F9FC"
+    },
+    {
+      "role": "品牌靛紫",
+      "name": "Stripe Blurple",
+      "hex": "#635BFF"
+    },
+    {
+      "role": "青蓝流光",
+      "name": "Cyan Pulse",
+      "hex": "#00D4FF"
+    },
+    {
+      "role": "珊瑚暖光",
+      "name": "Coral Beam",
+      "hex": "#FF6B6B"
+    },
+    {
+      "role": "深蓝墨水字",
+      "name": "Ink Navy",
+      "hex": "#0A2540"
+    }
+  ],
+  "typography": {
+    "display": "Sohne / SF Pro Display / PingFang SC Bold (-0.03em 强对比深海军蓝)",
+    "body": "Inter / PingFang SC Regular (#425466 专业柔和灰蓝)",
+    "mono": "JetBrains Mono / SF Mono (API 代码片段、汇率与毫秒延迟数据)",
+    "hierarchy": "白底深海军蓝大字极具权威感，斜切彩色流体丝带负责视觉破局与导视"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.55s – 0.75s",
+    "stagger": "65ms – 95ms 卡片与曲线联动",
+    "signature_moves": [
+      "斜切多色流体丝带以缓慢平移和旋转呈现轻盈流动（纯 transform 预合成层）",
+      "SVG 收入/吞吐折线图沿时间轴平滑描边攀升，配合实时跳动指标卡",
+      "洁净白卡与深蓝 API 代码终端交替叠加，兼具商业与技术说服力"
+    ],
+    "anti_jank_rules": [
+      "流体背景使用预合成静态多点径向渐变大图做温和 translate3d 漂移，严禁每帧重算 CSS filter blur",
+      "卡片立体感采用固定轻阴影，动画过程仅变 transform 与 opacity",
+      "图表动画一律使用 SVG stroke-dashoffset 或 scaleY（transform-origin: bottom）"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "斜切极光开幕",
+      "time": "0.0s – 3.5s",
+      "goal": "白底上划过斜切紫青珊瑚流体带，深海军蓝大标题宣告核心价值"
+    },
+    {
+      "act": "Act 2",
+      "title": "一行接入演示",
+      "time": "3.5s – 7.5s",
+      "goal": "深蓝精简代码卡与右侧实时状态成功回执联动，体现极低接入成本"
+    },
+    {
+      "act": "Act 3",
+      "title": "数据曲线攀升",
+      "time": "7.5s – 12.0s",
+      "goal": "多币种/高并发实时指标卡与平滑上扬折线图同步铺展"
+    },
+    {
+      "act": "Act 4",
+      "title": "模块生态拼图",
+      "time": "12.0s – 16.5s",
+      "goal": "支付、风控、结算或 AI 管线模块如乐高般清晰互联"
+    },
+    {
+      "act": "Act 5",
+      "title": "明朗落版收尾",
+      "time": "16.5s – 19.5s",
+      "goal": "洁净白底 + 品牌标志 + 开始构建 CTA 清晰定格"
+    }
+  ],
+  "music": {
+    "genre": "Uplifting Modern Tech House / Clean Marimba Synth",
+    "bpm": 122,
+    "energy": "轻快清亮、富有推进感与国际化商业信任氛围，旋律精致不油腻",
+    "prompt": "Bright modern fintech product launch music, crisp warm marimba synth plucks, clean tight electronic drums, uplifting airy chord progression, confident global innovation vibe, 122 BPM, instrumental only, no vocals, polished studio mix"
+  },
+  "use_cases": [
+    "金融科技、支付结算、企业级 SaaS 与数据分析平台",
+    "API 基础设施、云服务与 B2B 增长工具",
+    "需要同时打动决策者与开发者的产品宣传片"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `stripe-fluid` 风格，为我的产品【产品名称】制作一条 20 秒 1080p 60fps 宣传片。核心卖点是：【卖点1】、【卖点2】、【卖点3】，落版标语为【一句话 Slogan】。请按 `styles/stripe-fluid.json` 的白底深蓝字、斜切流体渐变、实时曲线与 API 卡片联动及 122 BPM 节奏制作，严格遵守 HyperFrames 60fps 零卡顿红线。"
+}

@@ -1,0 +1,109 @@
+{
+  "id": "notion-editorial",
+  "name_zh": "温润纸感杂志插画",
+  "name_en": "Notion Editorial",
+  "category": "consumer",
+  "category_zh": "消费 / 教育 / 游戏化",
+  "tagline": "米白纸张底色、细腻黑白手绘线稿、暖色荧光笔高亮与书页排版呼吸感",
+  "tone": "亲切、睿智、人文书卷气、像翻开一本设计考究的独立思想杂志",
+  "mode": "light",
+  "palette": [
+    {
+      "role": "温润纸底",
+      "name": "Warm Ivory",
+      "hex": "#FFFEFC"
+    },
+    {
+      "role": "燕麦浅底",
+      "name": "Oat Paper",
+      "hex": "#F7F6F3"
+    },
+    {
+      "role": "石墨墨水",
+      "name": "Editorial Ink",
+      "hex": "#191919"
+    },
+    {
+      "role": "荧光笔暖黄",
+      "name": "Marker Yellow",
+      "hex": "#FDECC8"
+    },
+    {
+      "role": "书签赤陶红",
+      "name": "Terracotta Mark",
+      "hex": "#E16259"
+    },
+    {
+      "role": "柔和细线",
+      "name": "Paper Rule",
+      "hex": "#E3E2DE"
+    }
+  ],
+  "typography": {
+    "display": "Georgia / Songti SC / Noto Serif SC Bold (经典人文衬线大标题)",
+    "body": "Inter / PingFang SC Regular (1.6 舒适行高，克制阅读节奏)",
+    "mono": "SF Mono / ui-monospace (斜杠命令 `/ai` 与块级标签)",
+    "hierarchy": "衬线大标题搭配极简线条插画与荧光笔底色块，拒绝重阴影与浮夸渐变"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.25, 1, 0.5, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.52s – 0.72s",
+    "stagger": "75ms – 110ms 纸页段落渐次展开",
+    "signature_moves": [
+      "暖黄荧光笔色块沿文字底部以 scaleX(0 → 1) 自然划出高亮",
+      "黑白极简 SVG 线稿插画轻盈描边出现，像落笔成画",
+      "文档块如活页纸卡片顺滑拖拽重组，体现模块化自由感"
+    ],
+    "anti_jank_rules": [
+      "荧光笔划过动画用伪元素 scaleX + transform-origin: left，零重排",
+      "文档阴影保持扁平 1px 暖灰描边，不堆叠多层模糊阴影",
+      "所有文本块切换采用 opacity + 轻微 translateY (12px)"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "空白页落笔",
+      "time": "0.0s – 3.5s",
+      "goal": "温润米白页面闪动光标，衬线标题落定并用暖黄荧光笔划出关键词"
+    },
+    {
+      "act": "Act 2",
+      "title": "斜杠唤起魔法",
+      "time": "3.5s – 7.5s",
+      "goal": "输入 `/` 唤起模块化组件列表，展示文字、表格与知识块的自由组合"
+    },
+    {
+      "act": "Act 3",
+      "title": "协作批注流转",
+      "time": "7.5s – 12.0s",
+      "goal": "多个极简手绘头像与批注卡片轻快对接，让复杂工作井然有序"
+    },
+    {
+      "act": "Act 4",
+      "title": "场景模板画廊",
+      "time": "12.0s – 16.5s",
+      "goal": "笔记、Wiki、日程与项目看板 4 张温润书页卡片错峰并列"
+    },
+    {
+      "act": "Act 5",
+      "title": "人文印章落版",
+      "time": "16.5s – 19.5s",
+      "goal": "黑白线稿徽标 + 温暖标语在米白纸面上干净定格"
+    }
+  ],
+  "music": {
+    "genre": "Warm Indie Acoustic Lo-Fi / Crisp Piano & Brush Drums",
+    "bpm": 106,
+    "energy": "轻松聪慧、带有一点手工艺温度和咖啡馆灵感的轻节奏",
+    "prompt": "Warm editorial indie instrumental, crisp upright felt piano chords, soft acoustic guitar plucks, gentle snappy brush drums, smart cozy creative workspace vibe, bright and inspiring, 106 BPM, no vocals"
+  },
+  "use_cases": [
+    "知识管理、笔记写作、个人效率与 AI 思考工具",
+    "创作者经济、播客/内容平台与独立开发产品",
+    "强调人文温度与清晰秩序感的工作空间软件"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `notion-editorial` 风格，为我的产品【产品名称】制作一条 20 秒 1080p 60fps 宣传片。核心卖点是：【卖点1】、【卖点2】、【卖点3】，落版标语为【一句话 Slogan】。请按 `styles/notion-editorial.json` 的温润米白纸感、衬线排版、荧光笔划亮与 106 BPM 轻快节奏制作，严格遵守 HyperFrames 60fps 零卡顿红线。"
+}

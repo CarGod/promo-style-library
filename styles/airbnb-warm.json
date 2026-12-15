@@ -1,0 +1,109 @@
+{
+  "id": "airbnb-warm",
+  "name_zh": "温暖卡片生活故事",
+  "name_en": "Airbnb Warm Stories",
+  "category": "lifestyle",
+  "category_zh": "时尚 / 美学 / 生活方式",
+  "tagline": "洁净暖白画布、圆润轻浮卡片、活力珊瑚粉红点睛与真挚人情味叙事",
+  "tone": "温暖、开放、包容、富有生活向往感与即刻出发的轻盈愉悦",
+  "mode": "light",
+  "palette": [
+    {
+      "role": "晴朗白底",
+      "name": "Daylight White",
+      "hex": "#FFFFFF"
+    },
+    {
+      "role": "暖雾背景",
+      "name": "Warm Mist",
+      "hex": "#F7F7F7"
+    },
+    {
+      "role": "品牌珊瑚红",
+      "name": "Rausch Coral",
+      "hex": "#FF385C"
+    },
+    {
+      "role": "深炭主字",
+      "name": "Hof Charcoal",
+      "hex": "#222222"
+    },
+    {
+      "role": "柔和灰字",
+      "name": "Foggy Gray",
+      "hex": "#717171"
+    },
+    {
+      "role": "暖阳杏色",
+      "name": "Sunlit Peach",
+      "hex": "#FFF0F2"
+    }
+  ],
+  "typography": {
+    "display": "Circular / Plus Jakarta Sans / PingFang SC Semibold (圆润现代、温和有力)",
+    "body": "Inter / PingFang SC Regular (#717171 柔和易读)",
+    "mono": "简洁清晰评分与标签字体（`★ 4.98`、地点与时间胶囊）",
+    "hierarchy": "圆角大卡片 (20–24px) 搭配真实感评分徽章与温暖标题，强调“人”与“体验”"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.55s – 0.72s",
+    "stagger": "70ms – 100ms 故事卡片依次铺开",
+    "signature_moves": [
+      "多张圆角故事卡片轻度倾角扇入，随后平滑扶正聚焦主卡",
+      "珊瑚红心形收藏按钮或定位图钉轻巧弹跳点亮",
+      "胶囊搜索条平滑展开，串联目的地、时间与体验标签"
+    ],
+    "anti_jank_rules": [
+      "卡片轻投影采用固定静态 box-shadow，禁止悬停/运动过程中重绘模糊半径",
+      "多卡层叠排布仅使用 transform (translate3d + rotate + scale)",
+      "温暖色块装饰用轻量圆角层与低饱和渐层，保持画面清透无卡顿"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "温暖提问开场",
+      "time": "0.0s – 3.5s",
+      "goal": "温暖白底浮现一句走心生活提问，配以珊瑚红点睛胶囊"
+    },
+    {
+      "act": "Act 2",
+      "title": "发现美好瞬间",
+      "time": "3.5s – 7.5s",
+      "goal": "简洁搜索/筛选胶囊展开，瞬时呈现精准匹配的高颜值体验卡"
+    },
+    {
+      "act": "Act 3",
+      "title": "信任与口碑细节",
+      "time": "7.5s – 12.0s",
+      "goal": "放大主卡片展示高分评价、暖心细节标签与一键收藏微动画"
+    },
+    {
+      "act": "Act 4",
+      "title": "生活群像卡墙",
+      "time": "12.0s – 16.5s",
+      "goal": "4–6 张不同生活场景的圆角卡片柔和错峰呈现，传递丰富归属感"
+    },
+    {
+      "act": "Act 5",
+      "title": "即刻出发落版",
+      "time": "16.5s – 19.5s",
+      "goal": "珊瑚红品牌徽标 + 温暖行动号召在阳光氛围中清晰定格"
+    }
+  ],
+  "music": {
+    "genre": "Warm Indie Pop / Acoustic Guitar & Bright Synth",
+    "bpm": 112,
+    "energy": "晴朗轻快、带有人情味与旅途自由感，旋律舒展有记忆点",
+    "prompt": "Warm sunlit indie pop lifestyle commercial music, bright acoustic strumming guitar, soft snappy percussion, joyful uplifting warm synth melody, welcoming human travel storytelling feel, 112 BPM, instrumental only, no vocals"
+  },
+  "use_cases": [
+    "文旅出行、本地生活、社交社区与预约平台",
+    "C 端情感化消费 App、会员服务与城市探索产品",
+    "需要打破冷冰冰科技感、强调人情味与向往感的产品宣传"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `airbnb-warm` 风格，为我的产品【产品名称】制作一条 20 秒 1080p 60fps 宣传片。核心卖点是：【卖点1】、【卖点2】、【卖点3】，落版标语为【一句话 Slogan】。请按 `styles/airbnb-warm.json` 的晴朗白底、珊瑚红点睛、圆润故事卡片与 112 BPM 温暖节奏制作，严格遵守 HyperFrames 60fps 零卡顿红线。"
+}
