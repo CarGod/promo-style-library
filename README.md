@@ -11,9 +11,9 @@
 
 - **26 套跨行业大品牌风格配方 (`styles/`)**：覆盖科技硬件、SaaS / AI / 开发者工具、消费教育游戏化、时尚生活方式、强节奏潮流广告、奢品与服装高定、游戏行业、艺术与电影叙事八大类。每套配方均包含精准 Hex 色板、字体体系、GPU 无卡顿缓动参数、5 幕分镜结构、英文配乐 Prompt、推荐 BPM 与一键下单口令。
 - **零外部依赖可视化画廊 (`index.html`)**：支持分类筛选与关键词搜索；每张卡片内建实时 CSS / SVG 微型动态预览舞台；点击卡片打开详情抽屉即可复制色板、Music Prompt 与 Agent 口令。
-- **实拍成片样片 (`demos/`)**：内置 `apple-keynote`、`duolingo-launch`、`cyberpunk-aaa` 与 `ghibli-pastoral` 四条 1080p 60fps HyperFrames 实机渲染成片，覆盖纯向量 UI、3A 电竞硬核切帧与 AI 透明分层混合流，可直接在画廊播放验看。
-- **AI 生图透明分层 + 60fps 视差混合流 (`scripts/chroma-unmix.py`)**：v1.5.0 起正式内置线性绿幕 Color Unmixing 与 3px 边带暖色 Despill 抠图脚本（零多余依赖），支持将宫崎骏手绘水彩、绘本插画或奢品织物素材无绿边抠成透明 PNG，再与 HyperFrames 60fps 视差合成。
-- **开箱即用的标准 Agent Skill (`SKILL.md`)**：可直接接入 Claude Code、Codex、Antigravity、Cindy 等支持 `SKILL.md` 规范的 AI Agent，内置管线选型决策、配乐锁拍工作流与 60fps 工程红线。
+- **实拍成片样片 (`demos/`)**：内置 `apple-keynote`、`duolingo-launch`、`cyberpunk-aaa` 与 `ghibli-pastoral` 四条 1080p 60fps HyperFrames 实机渲染成片，直观展现同一套 60fps 节拍锁帧引擎在原生向量 UI、3A 电竞 HUD 与 AI 透明分层混合编排上的质感，可直接在画廊播放验看。
+- **按需引入 AI 透明分层素材 (`scripts/chroma-unmix.py`)**：v1.5.0 起正式内置线性绿幕 Color Unmixing 与 3px 边带暖色 Despill 抠图脚本（零多余依赖），在需要真实手绘笔触、微距材质或实物主体时，将绿幕素材无绿边抠成透明 PNG，并与 HTML/CSS/SVG 原生元素及动效自由组合在同一套 HyperFrames 60fps 视差时间轴中。
+- **开箱即用的标准 Agent Skill (`SKILL.md`)**：可直接接入 Claude Code、Codex、Antigravity、Cindy 等支持 `SKILL.md` 规范的 AI Agent，内置统一的 60fps 节拍锁帧工作流、AI 透明分层增补规范与工程红线。
 
 ---
 
@@ -147,22 +147,20 @@ ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,pix_f
 
 ---
 
-## 视觉管线决策：纯向量 HTML/SVG vs. AI 透明分层混合流 (v1.5.0)
+## 统一的 HyperFrames 60fps 编排体系：原生向量 + 按需 AI 透明分层 (v1.5.0)
 
-并不是所有品牌风格都适合硬手写 SVG。v1.5.0 起，本库明确区分两条生产管线：
+本库始终基于**同一套 HyperFrames 60fps + 节拍锁拍制作流**，不把项目割裂成互斥的“两套模式”——你可以自由地将 **AI 生图素材层** 与 **HTML / CSS / SVG 原生元素及动效** 组合编排在同一个镜头里：
 
-- **纯向量 HTML / SVG 管线**：适合 `apple-keynote`、`duolingo-launch`、`linear-dark`、`stripe-fluid`、`vercel-mono`、`cyberpunk-aaa`、`nothing-tech`、`figma-playful`、`nike-kinetic`、`supercell-arcade`、`nintendo-direct` 等**几何 UI、玻璃金属、精密仪表盘与锐利字体排版**风格。
-- **AI 生图透明分层 + HyperFrames 60fps 视差混合流（Hybrid Layering）**：适合 `ghibli-pastoral`、`little-prince-storybook`、`monument-valley-iso` 以及奢品织物与服装高定（`hermes-atelier`、`bottega-craft`、`chanel-monochrome`、`lululemon-motion`）等需要**真实手绘水彩笔触、纸纹肌理或微距织物材质**的风格。
+- **原生 HTML / CSS / SVG 始终是核心骨架**：UI 卡片、Bento Grid、立体按压按钮、光学描边、HUD 准星与所有动态排版（如 `apple-keynote`、`duolingo-launch`、`linear-dark`、`stripe-fluid`、`vercel-mono`、`cyberpunk-aaa`）全部用原生 DOM + SVG 绘制，保证字号与边缘绝对锐利。
+- **按需引入 AI 生图与透明 PNG 分层**：当画面需要**真实画质、手绘水彩笔触、绘本纸纹、微距织物材质或实物主体**时（如 `ghibli-pastoral`、`little-prince-storybook`、`monument-valley-iso`、`hermes-atelier`、`bottega-craft`、`chanel-monochrome`、`lululemon-motion` 等，或任意风格中的产品实物特写），按需补入 AI 透明分层素材，再叠入原生 HTML/CSS/SVG 元素与标题动画：
 
-### 混合流标准 4 步
-
-1. **生成同源 16:9 远景画布**：按对应配方的色板与构图留白生成干净的 16:9 远景底图（避免把前景运动主体画死在底图里）。
-2. **生成纯 `#00FF00` 绿幕前景主体**：保持一致的光照方向与笔触，将云朵、道具、织物飘带或主角单独生成在均匀 `#00FF00` 绿幕上。
+1. **生成同源 16:9 远景画布**：按对应配方的色板与构图留白生成干净的 16:9 远景底图（避免把需要独立运动的前景主体画死在底图里）。
+2. **生成纯 `#00FF00` 绿幕前景主体**：保持一致的光照方向与笔触，将云朵、道具、织物飘带或实物主体单独生成在均匀 `#00FF00` 绿幕上。
 3. **运行 `scripts/chroma-unmix.py` 零绿边抠透明 PNG**：脚本基于 Python 3 + `numpy` + `ffmpeg` 实现线性绿幕 Color Unmixing 与 3px 边带暖色 Despill（无需额外 Python 包），完整保留手绘水彩或织物毛绒抗锯齿边缘，零绿边零白边：
    ```bash
    python3 scripts/chroma-unmix.py input-green.png assets/foreground.png --despill-strength 0.8
    ```
-4. **HyperFrames 60fps 多层视差合成 + Google Flow Music 锁拍**：将远景底图、中景透明 PNG、前景透明 PNG 与锐利 HTML/SVG 标题分置不同 `translate3d` 景深平面，对齐 `hyperframes beats` 实测重拍完成 60fps 渲染。
+4. **组合编排进同一条 HyperFrames 60fps 节拍时间轴**：将远景底图、透明 PNG 分层与锐利 HTML/CSS/SVG 元素分置不同 `translate3d` 景深平面，对齐 `hyperframes beats` 实测重拍完成 60fps 渲染。
 
 ---
 

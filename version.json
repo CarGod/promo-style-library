@@ -3,7 +3,7 @@
   "style_count": 26,
   "updated_at": "2026-12-15",
   "changelog": [
-    "Introduce the AI Transparent Layering + HyperFrames 60fps Parallax Hybrid Pipeline in SKILL.md and README.md, with a decision guide for pure HTML/SVG vs. Hybrid Layering.",
+    "Document how on-demand AI transparent layering integrates seamlessly with native HTML/CSS/SVG elements inside the unified HyperFrames 60fps beat-locked workflow in SKILL.md and README.md.",
     "Add scripts/chroma-unmix.py for zero-extra-dependency linear #00FF00 green-screen color unmixing and 3px edge-band warm despill.",
     "Add two 1080p 60fps live showcase demos (Cyberpunk AAA and Ghibli Pastoral Hybrid Layering) in a 2x2 showcase grid."
   ]

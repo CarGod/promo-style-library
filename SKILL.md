@@ -1,6 +1,6 @@
 ---
 name: promo-style-library
-description: Use when creating, storyboarding, or rendering flagship product launch videos, promo reels, or keynote trailers with HyperFrames. Provides 26 benchmark cross-industry brand style recipes (palettes, typography, 5-act storyboards, BPM/music prompts, GPU-safe motion curves), strict 60fps rendering redlines, and the v1.5.0 AI Transparent Layering + HyperFrames 60fps Parallax Hybrid Pipeline (`scripts/chroma-unmix.py`).
+description: Use when creating, storyboarding, or rendering flagship product launch videos, promo reels, or keynote trailers with HyperFrames. Provides 26 benchmark cross-industry brand style recipes (palettes, typography, 5-act storyboards, BPM/music prompts, GPU-safe motion curves), strict 60fps beat-locked rendering redlines, and on-demand AI transparent layering (`scripts/chroma-unmix.py`) composed seamlessly with native HTML/CSS/SVG.
 ---
 
 # Promo Style Library — Agent Skill
@@ -79,27 +79,25 @@ For Gaming (mobile, PC and console), use `hoyoverse-anime` for character and wor
 
 For Luxury & Fashion, choose the material or action first. Use `bottega-craft` for woven structure, `hermes-atelier` for hand finishing, and `lululemon-motion` for fabric in motion. Use the supplied product identity for the end card.
 
-## Visual Pipeline Decision: Pure HTML/SVG vs. AI Hybrid Layering (v1.5.0)
+## Unified HyperFrames 60fps Production Architecture (v1.5.0)
 
-Choose the rendering pipeline based on visual texture requirements before writing any scene code:
+Every style in this library shares **one unified production backbone**: **HyperFrames 60fps GPU-composited scenes locked to Google Flow Music beats**. Do **not** treat pure vector and AI imagery as two isolated, mutually exclusive modes — freely combine **native HTML/CSS/SVG elements** and **on-demand AI-generated transparent PNG layers** inside the same HyperFrames timeline:
 
-| Pipeline | Best-Fit Styles | Why & When to Use |
-| --- | --- | --- |
-| **Pure Vector HTML / SVG** | `apple-keynote`, `duolingo-launch`, `linear-dark`, `stripe-fluid`, `vercel-mono`, `cyberpunk-aaa`, `nothing-tech`, `figma-playful`, `nike-kinetic`, `supercell-arcade`, `nintendo-direct` | Crisp geometric UI, Bento grids, optical hairline borders, glass/metallic gradients, 3D tactile buttons, and sharp HUD typography look sharpest and render fastest as native DOM + SVG. |
-| **AI Transparent Layering + HyperFrames Parallax (`Hybrid Layering`)** | `ghibli-pastoral`, `little-prince-storybook`, `monument-valley-iso`, `hermes-atelier`, `bottega-craft`, `chanel-monochrome`, `lululemon-motion`, `hoyoverse-anime` | Hand-painted watercolor brushstrokes, storybook textures, woven leather/silk/knitwear macro grain, and painterly lighting cannot be convincingly faked with flat SVG gradients. |
+- **Native HTML / CSS / SVG as the default backbone**: Use native DOM + SVG for crisp UI cards, Bento grids, optical hairline borders, glass/metallic surfaces, 3D tactile buttons, HUD reticles, and all typography (`apple-keynote`, `duolingo-launch`, `linear-dark`, `stripe-fluid`, `vercel-mono`, `cyberpunk-aaa`, `nothing-tech`, `figma-playful`, `nike-kinetic`, `supercell-arcade`, `nintendo-direct`, etc.).
+- **Add AI transparent layering on demand**: Whenever a scene calls for authentic hand-painted watercolor brushstrokes, storybook textures, macro woven fabric/leather grain, or physical/photographic subjects (`ghibli-pastoral`, `little-prince-storybook`, `monument-valley-iso`, `hermes-atelier`, `bottega-craft`, `chanel-monochrome`, `lululemon-motion`, `hoyoverse-anime`, or a hero product shot inside any style), generate layered AI plates + transparent PNG cutouts and compose them side-by-side with native HTML/CSS/SVG motion and typography.
 
-### Hybrid Layering Standard 4-Step Workflow
+### On-Demand AI Transparent Layering (4 Steps Inside the Same Workflow)
 
-When a project calls for **Hybrid Layering**:
+When a shot benefits from AI-generated painterly, macro-texture, or physical layers alongside HTML/CSS/SVG:
 
-1. **Generate a cohesive 16:9 far-background canvas**: Generate a clean `16:9` base scene matching the recipe's palette and horizon rules (keep foreground subjects out of this plate so parallax layers move independently).
-2. **Generate foreground subjects on pure `#00FF00` green screen**: Generate isolated mid/foreground props (clouds, paper airplanes, silk ribbons, fabric swatches, characters) on a solid, unshaded `#00FF00` chroma-key backdrop with matching light direction and brush texture.
+1. **Generate a cohesive 16:9 far-background plate**: Generate a clean `16:9` base canvas matching the recipe's palette and horizon rules (keep foreground moving props out of this plate so parallax layers move independently).
+2. **Generate foreground subjects on pure `#00FF00` green screen**: Generate isolated mid/foreground props (clouds, paper airplanes, silk ribbons, fabric swatches, hero objects) on a uniform `#00FF00` chroma-key backdrop with matching light direction and texture.
 3. **Unmix halo-free transparent PNGs (`scripts/chroma-unmix.py`)**: Run the bundled linear green-screen color unmixing + 3px edge-band warm despill CLI (requires only Python 3, `numpy`, and `ffmpeg`/`ffprobe`):
    ```bash
    python3 scripts/chroma-unmix.py foreground-green.png assets/foreground.png --despill-strength 0.8
    ```
    This recovers true foreground RGB along anti-aliased watercolor/fabric edges with zero green spill and zero white halo, and tight-crops the RGBA PNG cleanly. Composite over a dark navy and sky-blue test card to verify edge cleanliness before animating.
-4. **Compose 60fps multi-layer parallax in HyperFrames + lock to Google Flow Music beats**: Layer the background plate, mid-ground transparent PNGs, foreground transparent PNGs, and crisp HTML/SVG typography on separate `transform: translate3d(...)` depth planes driven by `hyperframes beats <audio-file>` downbeats (still strictly obeying every Step 3 60fps redline).
+4. **Compose freely with HTML/CSS/SVG in HyperFrames + lock to Google Flow Music beats**: Place the background plate, transparent PNG layers, and crisp native HTML/CSS/SVG UI/typography on separate `transform: translate3d(...)` parallax depth planes inside the same HyperFrames composition, locked to `hyperframes beats <audio-file>` downbeats and obeying every Step 3 60fps redline.
 
 ## End-to-End Production Workflow
 
