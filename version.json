@@ -1,10 +1,10 @@
 {
-  "version": "1.5.0",
+  "version": "2.0.0",
   "style_count": 26,
   "updated_at": "2026-12-15",
   "changelog": [
-    "Document how on-demand AI transparent layering integrates seamlessly with native HTML/CSS/SVG elements inside the unified HyperFrames 60fps beat-locked workflow in SKILL.md and README.md.",
-    "Add scripts/chroma-unmix.py for zero-extra-dependency linear #00FF00 green-screen color unmixing and 3px edge-band warm despill.",
-    "Add two 1080p 60fps live showcase demos (Cyberpunk AAA and Ghibli Pastoral Hybrid Layering) in a 2x2 showcase grid."
+    "Upgrade SKILL.md and README.md to v2.0.0 Cinematic 4-Layer Hybrid Production Architecture: Archival/Live <video> montage with cross-era grading (16mm yellowed silent film -> silver-halide monochrome -> 4K modern), AI transparent PNG layering via scripts/chroma-unmix.py, 60fps GPU-safe HTML/CSS/SVG typography with offline CJK/English fonts, and Google Flow Music (Lyria 3.5) + physical Foley SFX synced to a shared millisecond cue-sheet.",
+    "Add 60-second flagship brand cinema film showcase (demos/yunzhi-60s-cinema-film.mp4, web-optimized 1080p 60fps with -movflags +faststart, and poster frame demos/yunzhi-60s-cinema-poster.jpg) linked to hollywood-imax and bottega-craft.",
+    "Add a full-width Featured v2.0.0 Cinema Showcase card at the top of the gallery's Live Showcase section above the 2x2 style demo grid, and sync styles/styles.json and styles/styles-data.js to v2.0.0."
   ]
 }

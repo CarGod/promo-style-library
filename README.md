@@ -11,9 +11,9 @@
 
 - **26 套跨行业大品牌风格配方 (`styles/`)**：覆盖科技硬件、SaaS / AI / 开发者工具、消费教育游戏化、时尚生活方式、强节奏潮流广告、奢品与服装高定、游戏行业、艺术与电影叙事八大类。每套配方均包含精准 Hex 色板、字体体系、GPU 无卡顿缓动参数、5 幕分镜结构、英文配乐 Prompt、推荐 BPM 与一键下单口令。
 - **零外部依赖可视化画廊 (`index.html`)**：支持分类筛选与关键词搜索；每张卡片内建实时 CSS / SVG 微型动态预览舞台；点击卡片打开详情抽屉即可复制色板、Music Prompt 与 Agent 口令。
-- **实拍成片样片 (`demos/`)**：内置 `apple-keynote`、`duolingo-launch`、`cyberpunk-aaa` 与 `ghibli-pastoral` 四条 1080p 60fps HyperFrames 实机渲染成片，直观展现同一套 60fps 节拍锁帧引擎在原生向量 UI、3A 电竞 HUD 与 AI 透明分层混合编排上的质感，可直接在画廊播放验看。
-- **按需引入 AI 透明分层素材 (`scripts/chroma-unmix.py`)**：v1.5.0 起正式内置线性绿幕 Color Unmixing 与 3px 边带暖色 Despill 抠图脚本（零多余依赖），在需要真实手绘笔触、微距材质或实物主体时，将绿幕素材无绿边抠成透明 PNG，并与 HTML/CSS/SVG 原生元素及动效自由组合在同一套 HyperFrames 60fps 视差时间轴中。
-- **开箱即用的标准 Agent Skill (`SKILL.md`)**：可直接接入 Claude Code、Codex、Antigravity、Cindy 等支持 `SKILL.md` 规范的 AI Agent，内置统一的 60fps 节拍锁帧工作流、AI 透明分层增补规范与工程红线。
+- **实拍成片样片 (`demos/`)**：内置 `v2.0.0` 旗舰代表作 **《云织 · 60 秒电影院级品牌大片》**（融合历史实拍胶片、AI 透明分层、原生 60fps 排版与 Google Flow Music + 物理建模音效），以及 `apple-keynote`、`duolingo-launch`、`cyberpunk-aaa`、`ghibli-pastoral` 共五支 1080p 60fps HyperFrames 实机渲染成片，可直接在画廊播放验看。
+- **电影级四层混合编排协议 (`v2.0.0`)**：从 `SKILL.md` 到工具链完整沉淀电影级多媒材混合制作方法论——真实视频片段层（跨时代胶片/4K 滤镜递进）+ AI 透明分层层（`scripts/chroma-unmix.py`）+ 原生 HTML/CSS/SVG 60fps 排版动效层 + Google Flow Music (`Lyria 3.5`) 与物理建模音效母带层，由共享毫秒级 `cue-sheet` 精准驱动。
+- **开箱即用的标准 Agent Skill (`SKILL.md`)**：可直接接入 Claude Code、Codex、Antigravity、Cindy 等支持 `SKILL.md` 规范的 AI Agent，内置统一的 60fps 节拍锁帧工作流、四层多媒材混合编排规范与工程红线。
 
 ---
 
@@ -35,7 +35,7 @@
 | 潮流 / 强节奏广告 | `nike-kinetic` | 高反差大字强鼓点 · Nike Kinetic Impact | 136 | — |
 | 奢品与服装高定 | `hermes-atelier` | 爱马仕手工工坊奢华 · Hermès Atelier | 72 | — |
 | 奢品与服装高定 | `chanel-monochrome` | 香奈儿黑白高定 · Chanel Monochrome | 84 | — |
-| 奢品与服装高定 | `bottega-craft` | BV 静奢编织工艺 · Bottega Veneta Craft | 96 | — |
+| 奢品与服装高定 | `bottega-craft` | BV 静奢编织工艺 · Bottega Veneta Craft | 96 | Featured Cinema Demo |
 | 奢品与服装高定 | `lululemon-motion` | 轻盈律动运动美学 · Lululemon Motion | 108 | — |
 | 奢品与服装高定 | `uniqlo-lifewear` | 极简功能服适人生 · UNIQLO LifeWear | 120 | — |
 | 奢品与服装高定 | `jacquemus-sunlit` | 南法阳光先锋时装 · Jacquemus Sunlit | 120 | — |
@@ -45,7 +45,7 @@
 | 游戏行业 | `nintendo-direct` | 任天堂 · 主机游戏直面会 · Nintendo Direct | 108 | — |
 | 艺术与电影叙事 | `little-prince-storybook` | 小王子 · 星空绘本童话 · Little Prince Storybook | 72 | — |
 | 艺术与电影叙事 | `ghibli-pastoral` | 宫崎骏 / 吉卜力 · 治愈系手绘动画 · Ghibli Pastoral | 84 | Live Demo |
-| 艺术与电影叙事 | `hollywood-imax` | 好莱坞 IMAX · 史诗大片预告片 · Hollywood IMAX | 96 | — |
+| 艺术与电影叙事 | `hollywood-imax` | 好莱坞 IMAX · 史诗大片预告片 · Hollywood IMAX | 96 | Featured Cinema Demo |
 | 艺术与电影叙事 | `monument-valley-iso` | 纪念碑谷 · 等距几何建筑美学 · Monument Valley Isometric | 108 | — |
 
 ### 艺术与电影叙事 / Cinema & Art
@@ -147,32 +147,29 @@ ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,pix_f
 
 ---
 
-## 统一的 HyperFrames 60fps 编排体系：原生向量 + 按需 AI 透明分层 (v1.5.0)
+## v2.0.0 电影级四层混合编排体系 / Cinematic 4-Layer Hybrid Architecture
 
-本库始终基于**同一套 HyperFrames 60fps + 节拍锁拍制作流**，不把项目割裂成互斥的“两套模式”——你可以自由地将 **AI 生图素材层** 与 **HTML / CSS / SVG 原生元素及动效** 组合编排在同一个镜头里：
+`v2.0.0` 在 HyperFrames 60fps 引擎之上沉淀了在**《云织 · 60 秒电影院级大片》**中验证跑通的四层多媒材混合制作协议。真实视频、AI 透明素材、原生向量 UI 与电影音画母带不再割裂，而是由同一份毫秒级 **cue-sheet** 同步驱动：
 
-- **原生 HTML / CSS / SVG 始终是核心骨架**：UI 卡片、Bento Grid、立体按压按钮、光学描边、HUD 准星与所有动态排版（如 `apple-keynote`、`duolingo-launch`、`linear-dark`、`stripe-fluid`、`vercel-mono`、`cyberpunk-aaa`）全部用原生 DOM + SVG 绘制，保证字号与边缘绝对锐利。
-- **按需引入 AI 生图与透明 PNG 分层**：当画面需要**真实画质、手绘水彩笔触、绘本纸纹、微距织物材质或实物主体**时（如 `ghibli-pastoral`、`little-prince-storybook`、`monument-valley-iso`、`hermes-atelier`、`bottega-craft`、`chanel-monochrome`、`lululemon-motion` 等，或任意风格中的产品实物特写），按需补入 AI 透明分层素材，再叠入原生 HTML/CSS/SVG 元素与标题动画：
-
-1. **生成同源 16:9 远景画布**：按对应配方的色板与构图留白生成干净的 16:9 远景底图（避免把需要独立运动的前景主体画死在底图里）。
-2. **生成纯 `#00FF00` 绿幕前景主体**：保持一致的光照方向与笔触，将云朵、道具、织物飘带或实物主体单独生成在均匀 `#00FF00` 绿幕上。
-3. **运行 `scripts/chroma-unmix.py` 零绿边抠透明 PNG**：脚本基于 Python 3 + `numpy` + `ffmpeg` 实现线性绿幕 Color Unmixing 与 3px 边带暖色 Despill（无需额外 Python 包），完整保留手绘水彩或织物毛绒抗锯齿边缘，零绿边零白边：
+1. **真实视频片段层（Archival / Live `<video>` Montage）**：按需引入实拍/纪录片无水印视频片段，使用 `ffmpeg` 预裁切并重编码为 1080p 60fps 无声 H.264 源以实现零冲突精准寻帧；支持**跨时代画质递进滤镜**（16mm 泛黄老默片 → 高对比银盐胶片 → 现代 4K 超清）。
+2. **AI 生图透明分层层（`scripts/chroma-unmix.py`）**：按需生成手绘插画、微距织物材质与纯 `#00FF00` 绿幕前景主体，运行零多余依赖的线性绿幕 Color Unmixing + 3px 边带暖色 Despill 脚本抠出零绿边透明 PNG，分置独立 `translate3d` 景深平面。
    ```bash
    python3 scripts/chroma-unmix.py input-green.png assets/foreground.png --despill-strength 0.8
    ```
-4. **组合编排进同一条 HyperFrames 60fps 节拍时间轴**：将远景底图、透明 PNG 分层与锐利 HTML/CSS/SVG 元素分置不同 `translate3d` 景深平面，对齐 `hyperframes beats` 实测重拍完成 60fps 渲染。
+3. **原生 HTML / CSS / SVG 60fps 精密排版与动效层**：UI 卡片、Bento Grid、产品工作台、光学描边与所有中英文标题正文全部采用原生 DOM + SVG 绘制；严格执行 **0 运动层 `backdrop-filter`**、纯 GPU `transform + opacity`、以及**离线完整中英字体**（无外部字体运行时闪烁与缺字）。
+4. **电影级音画母带与物理音效层**：使用 **Google Flow Music (`Lyria 3.5`)** 打造递进式情绪原声（克制叙事 → 静音留白气口 → 重拍管弦/电子大爆发），叠加**物理建模定制音效**（如机械键盘 Backspace 逐字删字声 + Sub-Bass 低频冲击），按共享 `cue-sheet` 毫秒级锁帧混音。
 
 ---
 
 ## 搭配 HyperFrames 与配乐锁拍工作流 / HyperFrames Workflow
 
 1. **选定风格配方**：在[在线画廊](https://luffyliu.com/promo-style-library/)挑选心仪风格，复制对应的 `style_id` 与口令，或让 Agent 读取 `styles/<style_id>.json`。
-2. **生成或导入配乐**：使用配方中的 `music.prompt` 与 `music.bpm`，通过 [Google Flow Music](https://flow.google.com)（进入 Music 模块）生成定制配乐并确认使用权限，或导入已获授权且节拍匹配的音乐。
-3. **精准节拍锁帧**：运行 `hyperframes beats <audio-file>` 提取真实节拍点，将 5 幕切换与视觉爆点精准对齐到重拍。
+2. **生成或导入配乐 + 物理音效**：使用配方中的 `music.prompt` 与 `music.bpm`，通过 [Google Flow Music](https://flow.google.com)（`Lyria 3.5`）生成递进式配乐并确认使用权限；长片可同步准备物理建模音效分轨。
+3. **共享 Cue-Sheet 与节拍锁帧**：运行 `hyperframes beats <audio-file>` 提取真实节拍点，建立共享毫秒级 cue-sheet 统一驱动转场、打字/删字事件、静音气口与视觉爆点。
 4. **严格执行 60fps 零卡顿红线**：
    - 运动层禁用 `backdrop-filter: blur()`；
    - 禁用布局属性（`width`/`height`/`top`/`left`）与 `box-shadow` 动画；
-   - 全程仅用 GPU 合成属性 `transform` + `opacity` 与物理弹簧缓动（`0.55–0.75s`）；
+   - 全程仅用 GPU 合成属性 `transform` + `opacity` 与离线完整中英字体；
    - 渲染后抽帧进行多帧视觉自检，确认无裁切、无遮挡后再交付。
 
 ---
@@ -191,7 +188,7 @@ promo-style-library/
 │   ├── styles.json     # Master catalog of all 26 style recipes
 │   ├── styles-data.js  # Browser bundle mirror for offline / GitHub Pages
 │   └── <style_id>.json # Individual structured style recipe files
-├── demos/              # 4x 1080p 60fps live showcase MP4s & poster frames
+├── demos/              # Flagship v2.0.0 60s cinema film + 4x 1080p 60fps showcase MP4s & posters
 ├── README.md
 └── LICENSE             # MIT
 ```

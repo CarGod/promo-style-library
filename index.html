@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>宣传片风格灵感库 · Promo Style Library</title>
-  <meta name="description" content="26 套跨行业大品牌产品发布会与宣传片动效风格配方，内置实时微预览画廊、实拍 60fps 样片、配乐 Prompt 与 Agent Skill。" />
+  <meta name="description" content="v2.0.0 电影级多媒材混合制作 Skill 与 26 套大品牌发布会宣传片风格配方：真实胶片蒙太奇 + AI 透明分层 + 原生 60fps 排版 + 配乐与物理音效。" />
   <style>
     :root {
       --bg: #f6f6f3;
@@ -1631,6 +1631,84 @@
       color: var(--ink-secondary);
     }
 
+    .showcase-featured {
+      margin-bottom: 24px;
+    }
+
+    .showcase-featured-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .showcase-featured-info {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: #141413;
+      color: #ffffff;
+    }
+
+    .showcase-featured-copy {
+      min-width: 0;
+    }
+
+    .featured-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e9f5ee;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      margin-bottom: 10px;
+    }
+
+    .showcase-featured-info h3 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      margin-bottom: 5px;
+      color: #ffffff;
+    }
+
+    .showcase-featured-info p {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .showcase-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .showcase-featured-info .btn-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .showcase-featured-info .btn-pill:hover {
+      background: #ffffff;
+      color: #141413;
+      border-color: #ffffff;
+    }
+
     .showcase-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2124,6 +2202,12 @@
 
     /* Responsive */
     @media (max-width: 1199px) {
+      .showcase-featured-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
       .showcase-info {
         flex-direction: column;
         align-items: flex-start;
@@ -2209,6 +2293,14 @@
 
       .showcase-grid {
         grid-template-columns: 1fr;
+      }
+
+      .showcase-featured-info {
+        padding: 16px;
+      }
+
+      .showcase-featured-info h3 {
+        font-size: 16.5px;
       }
 
       .drawer-content {
@@ -2303,7 +2395,7 @@
             <span>GPU 丝滑红线</span>
           </div>
           <div class="meta-stat">
-            <strong>4</strong>
+            <strong>5</strong>
             <span>实拍高清样片</span>
           </div>
         </div>
@@ -2328,9 +2420,10 @@
       <div class="section-header">
         <div>
           <h2>实拍成片样片</h2>
-          <p>以下四支 1080p 60fps 宣传片均直接基于本库配方与 HyperFrames 节拍锁帧渲染产出（含 AI 透明分层混合流样片），支持在线播放体验真实动效节奏。</p>
+          <p>顶部为 v2.0.0 旗舰代表作《云织 60 秒电影院级大片》（真实胶片蒙太奇 + AI 透明分层 + 原生排版 + Lyria 3.5 &amp; 物理音效），下方四支 1080p 60fps 样片同步覆盖原生向量与透明分层工艺，均可直接播放验看。</p>
         </div>
       </div>
+      <div class="showcase-featured" id="showcaseFeatured"></div>
       <div class="showcase-grid" id="showcaseGrid"></div>
     </section>
   </main>
@@ -2368,7 +2461,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./styles/styles-data.js?v=1.5.0"></script>
+  <script src="./styles/styles-data.js?v=2.0.0"></script>
   <script>
     (function () {
       const state = {
@@ -2383,6 +2476,7 @@
         searchInput: document.getElementById("searchInput"),
         searchClear: document.getElementById("searchClear"),
         galleryGrid: document.getElementById("galleryGrid"),
+        showcaseFeatured: document.getElementById("showcaseFeatured"),
         showcaseGrid: document.getElementById("showcaseGrid"),
         drawerBackdrop: document.getElementById("drawerBackdrop"),
         detailDrawer: document.getElementById("detailDrawer"),
@@ -3060,7 +3154,7 @@
               .join("");
 
             const demoBadge = s.demo
-              ? `<span class="demo-pill"><span class="demo-pill-dot"></span>实拍样片</span>`
+              ? `<span class="demo-pill"><span class="demo-pill-dot"></span>${s.demo.featured ? "电影大片" : "实拍样片"}</span>`
               : "";
 
             return `
@@ -3103,7 +3197,38 @@
 
       function renderShowcase() {
         const demoStyles = state.data.styles.filter((s) => s.demo);
-        els.showcaseGrid.innerHTML = demoStyles
+        const featuredDemo = demoStyles.find((s) => s.demo && s.demo.featured && !s.demo.featured_duplicate);
+        const gridDemos = demoStyles.filter((s) => s.demo && !s.demo.featured);
+
+        if (featuredDemo) {
+          const secondaryBtn = featuredDemo.demo.secondary_style_id
+            ? `<button class="btn-pill" type="button" data-open-style="${escapeHtml(featuredDemo.demo.secondary_style_id)}">${escapeHtml(featuredDemo.demo.secondary_button_label || "查看关联配方")}</button>`
+            : "";
+          els.showcaseFeatured.innerHTML = `
+            <div class="showcase-featured-card">
+              <div class="video-frame">
+                <video controls playsinline preload="metadata" poster="${escapeHtml(featuredDemo.demo.poster)}?v=${escapeHtml(state.data.version)}">
+                  <source src="${escapeHtml(featuredDemo.demo.video)}?v=${escapeHtml(state.data.version)}" type="video/mp4" />
+                  你的浏览器暂不支持 HTML5 视频播放。
+                </video>
+              </div>
+              <div class="showcase-featured-info">
+                <div class="showcase-featured-copy">
+                  <div class="featured-badge"><span class="demo-pill-dot"></span>${escapeHtml(featuredDemo.demo.badge || "v2.0.0 旗舰电影大片")}</div>
+                  <h3>${escapeHtml(featuredDemo.demo.title)}</h3>
+                  <p>${escapeHtml(featuredDemo.demo.subtitle)} · ${escapeHtml(featuredDemo.demo.duration)}</p>
+                </div>
+                <div class="showcase-actions">
+                  <button class="btn-pill" type="button" data-open-style="${escapeHtml(featuredDemo.id)}">${escapeHtml(featuredDemo.demo.button_label || `查看 ${featuredDemo.name_zh} 配方`)}</button>
+                  ${secondaryBtn}
+                </div>
+              </div>
+            </div>`;
+        } else {
+          els.showcaseFeatured.innerHTML = "";
+        }
+
+        els.showcaseGrid.innerHTML = gridDemos
           .map((s) => `
             <div class="showcase-card">
               <div class="video-frame">
@@ -3122,8 +3247,10 @@
             </div>`)
           .join("");
 
-        els.showcaseGrid.querySelectorAll("[data-open-style]").forEach((btn) => {
-          btn.addEventListener("click", () => openDrawer(btn.dataset.openStyle));
+        [els.showcaseFeatured, els.showcaseGrid].forEach((container) => {
+          container.querySelectorAll("[data-open-style]").forEach((btn) => {
+            btn.addEventListener("click", () => openDrawer(btn.dataset.openStyle));
+          });
         });
       }
 

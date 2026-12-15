@@ -1,6 +1,6 @@
 ---
 name: promo-style-library
-description: Use when creating, storyboarding, or rendering flagship product launch videos, promo reels, or keynote trailers with HyperFrames. Provides 26 benchmark cross-industry brand style recipes (palettes, typography, 5-act storyboards, BPM/music prompts, GPU-safe motion curves), strict 60fps beat-locked rendering redlines, and on-demand AI transparent layering (`scripts/chroma-unmix.py`) composed seamlessly with native HTML/CSS/SVG.
+description: Use when creating, storyboarding, or rendering flagship product launch videos, brand cinema films, or keynote trailers with HyperFrames (v2.0.0). Provides 26 benchmark cross-industry brand style recipes, a 4-layer cinematic hybrid architecture (archival/live <video> montage with era-progression grading, AI transparent PNG layering via scripts/chroma-unmix.py, 60fps GPU-safe HTML/CSS/SVG typography & UI, and Google Flow Music Lyria 3.5 + physical Foley SFX synced to a shared cue-sheet), plus strict 60fps rendering redlines.
 ---
 
 # Promo Style Library — Agent Skill
@@ -79,25 +79,28 @@ For Gaming (mobile, PC and console), use `hoyoverse-anime` for character and wor
 
 For Luxury & Fashion, choose the material or action first. Use `bottega-craft` for woven structure, `hermes-atelier` for hand finishing, and `lululemon-motion` for fabric in motion. Use the supplied product identity for the end card.
 
-## Unified HyperFrames 60fps Production Architecture (v1.5.0)
+## v2.0.0 Cinematic 4-Layer Hybrid Production Architecture
 
-Every style in this library shares **one unified production backbone**: **HyperFrames 60fps GPU-composited scenes locked to Google Flow Music beats**. Do **not** treat pure vector and AI imagery as two isolated, mutually exclusive modes — freely combine **native HTML/CSS/SVG elements** and **on-demand AI-generated transparent PNG layers** inside the same HyperFrames timeline:
+Every style in this library shares **one unified 60fps HyperFrames production backbone** upgraded in `v2.0.0` to a **4-layer cinematic mixed-media protocol** (proven in our 60-second flagship brand cinema film). Do **not** isolate real footage, AI imagery, vector UI, and sound design into separate workflows — compose all needed layers in a single HyperFrames timeline locked to one shared millisecond **cue-sheet**:
 
-- **Native HTML / CSS / SVG as the default backbone**: Use native DOM + SVG for crisp UI cards, Bento grids, optical hairline borders, glass/metallic surfaces, 3D tactile buttons, HUD reticles, and all typography (`apple-keynote`, `duolingo-launch`, `linear-dark`, `stripe-fluid`, `vercel-mono`, `cyberpunk-aaa`, `nothing-tech`, `figma-playful`, `nike-kinetic`, `supercell-arcade`, `nintendo-direct`, etc.).
-- **Add AI transparent layering on demand**: Whenever a scene calls for authentic hand-painted watercolor brushstrokes, storybook textures, macro woven fabric/leather grain, or physical/photographic subjects (`ghibli-pastoral`, `little-prince-storybook`, `monument-valley-iso`, `hermes-atelier`, `bottega-craft`, `chanel-monochrome`, `lululemon-motion`, `hoyoverse-anime`, or a hero product shot inside any style), generate layered AI plates + transparent PNG cutouts and compose them side-by-side with native HTML/CSS/SVG motion and typography.
-
-### On-Demand AI Transparent Layering (4 Steps Inside the Same Workflow)
-
-When a shot benefits from AI-generated painterly, macro-texture, or physical layers alongside HTML/CSS/SVG:
-
-1. **Generate a cohesive 16:9 far-background plate**: Generate a clean `16:9` base canvas matching the recipe's palette and horizon rules (keep foreground moving props out of this plate so parallax layers move independently).
-2. **Generate foreground subjects on pure `#00FF00` green screen**: Generate isolated mid/foreground props (clouds, paper airplanes, silk ribbons, fabric swatches, hero objects) on a uniform `#00FF00` chroma-key backdrop with matching light direction and texture.
-3. **Unmix halo-free transparent PNGs (`scripts/chroma-unmix.py`)**: Run the bundled linear green-screen color unmixing + 3px edge-band warm despill CLI (requires only Python 3, `numpy`, and `ffmpeg`/`ffprobe`):
-   ```bash
-   python3 scripts/chroma-unmix.py foreground-green.png assets/foreground.png --despill-strength 0.8
-   ```
-   This recovers true foreground RGB along anti-aliased watercolor/fabric edges with zero green spill and zero white halo, and tight-crops the RGBA PNG cleanly. Composite over a dark navy and sky-blue test card to verify edge cleanliness before animating.
-4. **Compose freely with HTML/CSS/SVG in HyperFrames + lock to Google Flow Music beats**: Place the background plate, transparent PNG layers, and crisp native HTML/CSS/SVG UI/typography on separate `transform: translate3d(...)` parallax depth planes inside the same HyperFrames composition, locked to `hyperframes beats <audio-file>` downbeats and obeying every Step 3 60fps redline.
+1. **Layer 1 — Archival & Live `<video>` Montage (`ffmpeg` 60fps Silent Clips + Era-Progression Grading)**
+   - Introduce licensed or authentic live-action / documentary footage (watermarks removed/avoided) when historical scale, human craft, or real-world environment enriches the narrative.
+   - Pre-normalize every clip with `ffmpeg` to silent `1080p` `60fps` H.264 (`-an -r 60 -c:v libx264 -pix_fmt yuv420p -g 30`) so `<video>` seeks frame-accurately inside HyperFrames without audio collisions.
+   - Support **cross-era visual grading progression** across acts (e.g., **16mm warm yellowed silent-film grain** → **high-contrast silver-halide monochrome** → **crisp modern 4K digital color**). Pre-bake heavy color/grain LUTs or static vignette masks where possible to stay within 60fps frame budgets.
+2. **Layer 2 — On-Demand AI Transparent Layering (`scripts/chroma-unmix.py`)**
+   - Whenever a scene needs hand-painted watercolor brushstrokes, storybook textures, macro woven fabric/leather grain, or floating physical hero objects (`ghibli-pastoral`, `little-prince-storybook`, `monument-valley-iso`, `hermes-atelier`, `bottega-craft`, `chanel-monochrome`, `lululemon-motion`, `hoyoverse-anime`, or a hero product shot inside any style), generate a clean 16:9 far-background plate + foreground props on pure `#00FF00` green screen.
+   - Unmix halo-free transparent RGBA PNGs with the bundled linear color-unmixing + 3px edge-band warm despill CLI (requires only Python 3, `numpy`, and `ffmpeg`/`ffprobe`):
+     ```bash
+     python3 scripts/chroma-unmix.py foreground-green.png assets/foreground.png --despill-strength 0.8
+     ```
+   - Composite over dark navy and sky-blue test cards to confirm zero green spill and zero white halo before animating on independent `translate3d` parallax planes.
+3. **Layer 3 — Native HTML / CSS / SVG 60fps Precision Typography & UI**
+   - Keep UI cards, Bento grids, product workbenches, optical hairline borders, HUD reticles, and all bilingual display/body typography in crisp native DOM + SVG (`apple-keynote`, `duolingo-launch`, `linear-dark`, `stripe-fluid`, `vercel-mono`, `cyberpunk-aaa`, `nothing-tech`, `figma-playful`, `nike-kinetic`, `supercell-arcade`, `nintendo-direct`, etc.).
+   - Enforce **0 animated `backdrop-filter`**, pure GPU `transform + opacity`, and **offline complete Chinese + English fonts** (local WOFF2/TTF/OTF `@font-face` or verified system fonts — never rely on runtime external CDNs during headless capture so glyphs never fallback or flicker).
+4. **Layer 4 — Cinematic Score Mastering & Physical Foley SFX (Shared Cue-Sheet Sync)**
+   - **Progressive Score**: Compose or source a dynamic multi-movement soundtrack in **Google Flow Music (`Lyria 3.5`)** that mirrors dramatic pacing — **restrained narrative opening** → **deliberate silent breath / pause** before the turning point → **heavy beat orchestral / electronic climax**.
+   - **Physical-Modeled Custom SFX**: Layer tactile, millisecond-accurate Foley accents alongside the score (e.g., mechanical keyboard `Backspace` per-character deletion ticks, fabric/shuttle clicks, optical chimes, and **Sub-Bass** low-frequency impacts at title reveals).
+   - **Shared Cue-Sheet Master**: Define one JSON/JS timestamp cue-sheet (`t_ms`) driving both HyperFrames DOM/video entrances and `ffmpeg` audio-stem mixing (`adelay` / `amix` / ducking) so visual hits, cut frames, music drops, and physical SFX lock to the exact millisecond.
 
 ## End-to-End Production Workflow
 
@@ -111,17 +114,18 @@ When a shot benefits from AI-generated painterly, macro-texture, or physical lay
    - Final CTA / URL / slogan
    - Target format (default `1920x1080`, `60fps`, `18–22s`; adapt cleanly to `1080x1920` for vertical feeds if requested)
 
-### Step 2 — Soundtrack & Beat-Locking
-Music drives pacing. Never leave a promo video silent or cut scenes on arbitrary round numbers when an audio track is present:
+### Step 2 — Soundtrack, Physical Foley & Cue-Sheet Sync
+Music and sound design drive emotional arc. Never leave a promo video silent or cut scenes on arbitrary round numbers when an audio track is present:
 
-1. **Generate or source the track**:
+1. **Generate or source the progressive score**:
    - Read `music.prompt`, `music.genre`, and `music.bpm` from `styles/<style_id>.json`.
-   - Generate a custom instrumental track in **Google Flow Music** (`https://flow.google.com` → **Music**) by pasting `music.prompt` (adjust duration to ~20–30s), **or** import any user-provided / royalty-free instrumental track matching the target BPM and energy.
-   - Trim cleanly with a short fade-out at the end frame (e.g., 0.8s fade-out matching Act 5).
-2. **Extract beats & lock cuts**:
+   - Generate a custom instrumental track in **Google Flow Music (`Lyria 3.5`)** (`https://flow.google.com` → **Music**) by pasting `music.prompt` (use ~20–30s for standard product promos, or multi-act 60s builds with a restrained opening, deliberate silent breath, and full orchestral/electronic climax for flagship brand films), **or** import a licensed instrumental track matching target BPM and energy.
+   - Trim cleanly with a short fade-out at the end frame (e.g., 0.8s fade-out matching the closing act).
+2. **Lock beats & build the shared millisecond cue-sheet**:
    - Run `hyperframes beats <audio-file>` to detect beat markers and downbeats.
-   - Align every Act transition (Acts 1–5) and hero kinetic punch to detected downbeats/bars rather than guessing timestamps.
-   - Keep Act proportions aligned with the recipe's `storyboard` (typically 5 acts across ~19–20s).
+   - Record key scene cuts, kinetic typing/deletion events, silent breath windows, and title reveals into one shared cue-sheet (`t_ms`), aligning every transition to detected downbeats/bars rather than guessing timestamps.
+   - For longer multi-media films (`45–60s`), layer **physical-modeled custom SFX** (e.g., mechanical keyboard `Backspace` clicks, woven shuttle taps, Sub-Bass impacts) onto the audio master aligned to the exact same cue-sheet milliseconds.
+   - Keep Act proportions aligned with the recipe's `storyboard` (typically 5 acts across ~19–20s, or extended 60s cinema narrative arcs).
 
 ### Step 3 — HyperFrames 60fps Silky-Smooth Engineering Redlines
 

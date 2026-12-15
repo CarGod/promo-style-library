@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "2.0.0",
   "updated_at": "2026-12-15",
   "categories": [
     {
@@ -1693,7 +1693,17 @@
         "编织包袋与皮具工艺",
         "手工艺品、家居织物与材质展"
       ],
-      "demo": null,
+      "demo": {
+        "featured": true,
+        "featured_duplicate": true,
+        "badge": "v2.0.0 旗舰电影大片",
+        "title": "云织 CloudWeave 3033 · 60 秒电影院级品牌大片",
+        "subtitle": "1080p 60fps · 四层多媒材混合（胶片历史蒙太奇 + AI 透明分层 + 原生排版 + Lyria 3.5 & 物理音效）",
+        "video": "demos/yunzhi-60s-cinema-film.mp4",
+        "poster": "demos/yunzhi-60s-cinema-poster.jpg",
+        "duration": "60.0s",
+        "button_label": "查看 BV 静奢编织 配方"
+      },
       "order_prompt": "请使用 promo-style-library 的 `bottega-craft` 风格，为【产品名称】制作 20 秒 1080p 60fps 宣传片。突出【卖点1】、【卖点2】、【卖点3】，落版【一句话 Slogan】。按 `styles/bottega-craft.json` 的五幕分镜表现翠绿皮条斜向交织，镜头从单个压纹退到完整的 Intrecciato 纹样。用 Google Flow Music 生成 96 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
     },
     {
@@ -2797,7 +2807,18 @@
         "大型展览与品牌开场",
         "自然地理、汽车和旗舰硬件揭幕"
       ],
-      "demo": null,
+      "demo": {
+        "featured": true,
+        "badge": "v2.0.0 旗舰电影大片",
+        "title": "云织 CloudWeave 3033 · 60 秒电影院级品牌大片",
+        "subtitle": "1080p 60fps · 四层多媒材混合（胶片历史蒙太奇 + AI 透明分层 + 原生排版 + Lyria 3.5 & 物理音效）",
+        "video": "demos/yunzhi-60s-cinema-film.mp4",
+        "poster": "demos/yunzhi-60s-cinema-poster.jpg",
+        "duration": "60.0s",
+        "button_label": "查看 好莱坞 IMAX 配方",
+        "secondary_style_id": "bottega-craft",
+        "secondary_button_label": "查看 BV 静奢编织 配方"
+      },
       "order_prompt": "请使用 promo-style-library 的 `hollywood-imax` 风格，为【作品名称】制作 20 秒 1080p 60fps 宣传片。突出【叙事主题】、【关键意象】、【情绪转折】，落版【一句话 Slogan】。按 `styles/hollywood-imax.json` 的五幕分镜表现2.39:1 宽银幕里青橙光束在山脊交汇，大字距金属标题随低频缓缓显影。用 Google Flow Music 生成 96 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
     },
     {
