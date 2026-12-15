@@ -3107,8 +3107,8 @@
           .map((s) => `
             <div class="showcase-card">
               <div class="video-frame">
-                <video controls playsinline preload="metadata" poster="${escapeHtml(s.demo.poster)}">
-                  <source src="${escapeHtml(s.demo.video)}" type="video/mp4" />
+                <video controls playsinline preload="metadata" poster="${escapeHtml(s.demo.poster)}?v=${escapeHtml(state.data.version)}">
+                  <source src="${escapeHtml(s.demo.video)}?v=${escapeHtml(state.data.version)}" type="video/mp4" />
                   你的浏览器暂不支持 HTML5 视频播放。
                 </video>
               </div>
@@ -3138,8 +3138,8 @@
             <div class="drawer-section">
               <h3>实拍成片样片 <span class="drawer-hint">${escapeHtml(s.demo.duration)} · 1080p 60fps</span></h3>
               <div class="drawer-video-box">
-                <video controls playsinline preload="metadata" poster="${escapeHtml(s.demo.poster)}">
-                  <source src="${escapeHtml(s.demo.video)}" type="video/mp4" />
+                <video controls playsinline preload="metadata" poster="${escapeHtml(s.demo.poster)}?v=${escapeHtml(state.data.version)}">
+                  <source src="${escapeHtml(s.demo.video)}?v=${escapeHtml(state.data.version)}" type="video/mp4" />
                 </video>
               </div>
             </div>`
