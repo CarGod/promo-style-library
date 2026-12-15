@@ -1,6 +1,6 @@
 ---
 name: promo-style-library
-description: Use when creating, storyboarding, or rendering flagship product launch videos, promo reels, or keynote trailers with HyperFrames. Provides 26 benchmark cross-industry brand style recipes (palettes, typography, 5-act storyboards, BPM/music prompts, GPU-safe motion curves) and strict 60fps rendering redlines.
+description: Use when creating, storyboarding, or rendering flagship product launch videos, promo reels, or keynote trailers with HyperFrames. Provides 26 benchmark cross-industry brand style recipes (palettes, typography, 5-act storyboards, BPM/music prompts, GPU-safe motion curves), strict 60fps rendering redlines, and the v1.5.0 AI Transparent Layering + HyperFrames 60fps Parallax Hybrid Pipeline (`scripts/chroma-unmix.py`).
 ---
 
 # Promo Style Library — Agent Skill
@@ -78,6 +78,28 @@ For Cinema & Art, choose `little-prince-storybook` for an intimate visual fable,
 For Gaming (mobile, PC and console), use `hoyoverse-anime` for character and world reveals, `supercell-arcade` for scoring, `cyberpunk-aaa` for sci-fi and `nintendo-direct` for gameplay roundups. Use original or licensed assets. Label concept footage clearly and confirm platform, player count and release details before publishing.
 
 For Luxury & Fashion, choose the material or action first. Use `bottega-craft` for woven structure, `hermes-atelier` for hand finishing, and `lululemon-motion` for fabric in motion. Use the supplied product identity for the end card.
+
+## Visual Pipeline Decision: Pure HTML/SVG vs. AI Hybrid Layering (v1.5.0)
+
+Choose the rendering pipeline based on visual texture requirements before writing any scene code:
+
+| Pipeline | Best-Fit Styles | Why & When to Use |
+| --- | --- | --- |
+| **Pure Vector HTML / SVG** | `apple-keynote`, `duolingo-launch`, `linear-dark`, `stripe-fluid`, `vercel-mono`, `cyberpunk-aaa`, `nothing-tech`, `figma-playful`, `nike-kinetic`, `supercell-arcade`, `nintendo-direct` | Crisp geometric UI, Bento grids, optical hairline borders, glass/metallic gradients, 3D tactile buttons, and sharp HUD typography look sharpest and render fastest as native DOM + SVG. |
+| **AI Transparent Layering + HyperFrames Parallax (`Hybrid Layering`)** | `ghibli-pastoral`, `little-prince-storybook`, `monument-valley-iso`, `hermes-atelier`, `bottega-craft`, `chanel-monochrome`, `lululemon-motion`, `hoyoverse-anime` | Hand-painted watercolor brushstrokes, storybook textures, woven leather/silk/knitwear macro grain, and painterly lighting cannot be convincingly faked with flat SVG gradients. |
+
+### Hybrid Layering Standard 4-Step Workflow
+
+When a project calls for **Hybrid Layering**:
+
+1. **Generate a cohesive 16:9 far-background canvas**: Generate a clean `16:9` base scene matching the recipe's palette and horizon rules (keep foreground subjects out of this plate so parallax layers move independently).
+2. **Generate foreground subjects on pure `#00FF00` green screen**: Generate isolated mid/foreground props (clouds, paper airplanes, silk ribbons, fabric swatches, characters) on a solid, unshaded `#00FF00` chroma-key backdrop with matching light direction and brush texture.
+3. **Unmix halo-free transparent PNGs (`scripts/chroma-unmix.py`)**: Run the bundled linear green-screen color unmixing + 3px edge-band warm despill CLI (requires only Python 3, `numpy`, and `ffmpeg`/`ffprobe`):
+   ```bash
+   python3 scripts/chroma-unmix.py foreground-green.png assets/foreground.png --despill-strength 0.8
+   ```
+   This recovers true foreground RGB along anti-aliased watercolor/fabric edges with zero green spill and zero white halo, and tight-crops the RGBA PNG cleanly. Composite over a dark navy and sky-blue test card to verify edge cleanliness before animating.
+4. **Compose 60fps multi-layer parallax in HyperFrames + lock to Google Flow Music beats**: Layer the background plate, mid-ground transparent PNGs, foreground transparent PNGs, and crisp HTML/SVG typography on separate `transform: translate3d(...)` depth planes driven by `hyperframes beats <audio-file>` downbeats (still strictly obeying every Step 3 60fps redline).
 
 ## End-to-End Production Workflow
 

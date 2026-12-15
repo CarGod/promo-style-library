@@ -2303,7 +2303,7 @@
             <span>GPU 丝滑红线</span>
           </div>
           <div class="meta-stat">
-            <strong>2</strong>
+            <strong>4</strong>
             <span>实拍高清样片</span>
           </div>
         </div>
@@ -2328,7 +2328,7 @@
       <div class="section-header">
         <div>
           <h2>实拍成片样片</h2>
-          <p>以下两支 1080p 60fps 宣传片均直接基于本库配方与 HyperFrames 节拍锁帧渲染产出，支持在线播放体验真实动效节奏。</p>
+          <p>以下四支 1080p 60fps 宣传片均直接基于本库配方与 HyperFrames 节拍锁帧渲染产出（含 AI 透明分层混合流样片），支持在线播放体验真实动效节奏。</p>
         </div>
       </div>
       <div class="showcase-grid" id="showcaseGrid"></div>
@@ -2368,7 +2368,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./styles/styles-data.js?v=1.4.1"></script>
+  <script src="./styles/styles-data.js?v=1.5.0"></script>
   <script>
     (function () {
       const state = {
@@ -3117,7 +3117,7 @@
                   <h3>${escapeHtml(s.demo.title)}</h3>
                   <p>${escapeHtml(s.demo.subtitle)} · ${escapeHtml(s.demo.duration)}</p>
                 </div>
-                <button class="btn-pill" type="button" data-open-style="${escapeHtml(s.id)}">查看 ${escapeHtml(s.name_zh)} 配方</button>
+                <button class="btn-pill" type="button" data-open-style="${escapeHtml(s.id)}">${escapeHtml(s.demo.button_label || `查看 ${s.name_zh} 配方`)}</button>
               </div>
             </div>`)
           .join("");

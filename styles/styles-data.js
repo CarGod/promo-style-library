@@ -1,6 +1,6 @@
 // Auto-generated from styles/styles.json — keep in sync.
 window.PROMO_STYLE_LIBRARY = {
-  "version": "1.4.1",
+  "version": "1.5.0",
   "updated_at": "2026-12-15",
   "categories": [
     {
@@ -2348,7 +2348,14 @@ window.PROMO_STYLE_LIBRARY = {
         "赛博城市探索与多人模式揭晓",
         "游戏展发布会与资料片首曝"
       ],
-      "demo": null,
+      "demo": {
+        "title": "租号王 · 赛博电竞风实拍样片",
+        "subtitle": "1080p 60fps · 战术黄硬切与 3A HUD",
+        "video": "demos/zuhaowang-promo.mp4",
+        "poster": "demos/zuhaowang-promo-poster.jpg",
+        "duration": "19.8s",
+        "button_label": "查看 赛博电竞风 配方"
+      },
       "order_prompt": "请使用 promo-style-library 的 `cyberpunk-aaa` 风格，为【游戏名称】制作 20 秒 1080p 60fps 宣传片。突出【核心玩法】、【视觉亮点】、【平台与发行信息】，落版【一句话 Slogan】。按 `styles/cyberpunk-aaa.json` 的五幕分镜表现高能战术黄切入暗色 HUD，准星框定虚构城市场景，数据流短暂错位。用 Google Flow Music 生成 132 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
     },
     {
@@ -2675,7 +2682,14 @@ window.PROMO_STYLE_LIBRARY = {
         "独立动画与自然教育",
         "生活器物、家居与食品短片"
       ],
-      "demo": null,
+      "demo": {
+        "title": "翻翻词卡 · 宫崎骏混合流实拍样片",
+        "subtitle": "1080p 60fps · AI 透明分层 + 视差合成",
+        "video": "demos/ghibli-hybrid-poc.mp4",
+        "poster": "demos/ghibli-hybrid-poc-poster.jpg",
+        "duration": "15.0s",
+        "button_label": "查看 宫崎骏治愈风 配方"
+      },
       "order_prompt": "请使用 promo-style-library 的 `ghibli-pastoral` 风格，为【作品名称】制作 20 秒 1080p 60fps 宣传片。突出【叙事主题】、【关键意象】、【情绪转折】，落版【一句话 Slogan】。按 `styles/ghibli-pastoral.json` 的五幕分镜表现夏日积雨云在远山上缓缓漂移，风沿草坡吹来，光斑越过屋顶和田埂。用 Google Flow Music 生成 84 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
     },
     {

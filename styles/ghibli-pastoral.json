@@ -104,6 +104,13 @@
     "独立动画与自然教育",
     "生活器物、家居与食品短片"
   ],
-  "demo": null,
+  "demo": {
+    "title": "翻翻词卡 · 宫崎骏混合流实拍样片",
+    "subtitle": "1080p 60fps · AI 透明分层 + 视差合成",
+    "video": "demos/ghibli-hybrid-poc.mp4",
+    "poster": "demos/ghibli-hybrid-poc-poster.jpg",
+    "duration": "15.0s",
+    "button_label": "查看 宫崎骏治愈风 配方"
+  },
   "order_prompt": "请使用 promo-style-library 的 `ghibli-pastoral` 风格，为【作品名称】制作 20 秒 1080p 60fps 宣传片。突出【叙事主题】、【关键意象】、【情绪转折】，落版【一句话 Slogan】。按 `styles/ghibli-pastoral.json` 的五幕分镜表现夏日积雨云在远山上缓缓漂移，风沿草坡吹来，光斑越过屋顶和田埂。用 Google Flow Music 生成 84 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
 }

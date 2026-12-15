@@ -11,8 +11,9 @@
 
 - **26 套跨行业大品牌风格配方 (`styles/`)**：覆盖科技硬件、SaaS / AI / 开发者工具、消费教育游戏化、时尚生活方式、强节奏潮流广告、奢品与服装高定、游戏行业、艺术与电影叙事八大类。每套配方均包含精准 Hex 色板、字体体系、GPU 无卡顿缓动参数、5 幕分镜结构、英文配乐 Prompt、推荐 BPM 与一键下单口令。
 - **零外部依赖可视化画廊 (`index.html`)**：支持分类筛选与关键词搜索；每张卡片内建实时 CSS / SVG 微型动态预览舞台；点击卡片打开详情抽屉即可复制色板、Music Prompt 与 Agent 口令。
-- **实拍成片样片 (`demos/`)**：内置 `apple-keynote` 与 `duolingo-launch` 两条 1080p 60fps HyperFrames 实机渲染成片，可直接在画廊播放验看动效与节奏质感。
-- **开箱即用的标准 Agent Skill (`SKILL.md`)**：可直接接入 Claude Code、Codex、Antigravity、Cindy 等支持 `SKILL.md` 规范的 AI Agent，内置配乐锁拍工作流与 60fps 工程红线。
+- **实拍成片样片 (`demos/`)**：内置 `apple-keynote`、`duolingo-launch`、`cyberpunk-aaa` 与 `ghibli-pastoral` 四条 1080p 60fps HyperFrames 实机渲染成片，覆盖纯向量 UI、3A 电竞硬核切帧与 AI 透明分层混合流，可直接在画廊播放验看。
+- **AI 生图透明分层 + 60fps 视差混合流 (`scripts/chroma-unmix.py`)**：v1.5.0 起正式内置线性绿幕 Color Unmixing 与 3px 边带暖色 Despill 抠图脚本（零多余依赖），支持将宫崎骏手绘水彩、绘本插画或奢品织物素材无绿边抠成透明 PNG，再与 HyperFrames 60fps 视差合成。
+- **开箱即用的标准 Agent Skill (`SKILL.md`)**：可直接接入 Claude Code、Codex、Antigravity、Cindy 等支持 `SKILL.md` 规范的 AI Agent，内置管线选型决策、配乐锁拍工作流与 60fps 工程红线。
 
 ---
 
@@ -40,10 +41,10 @@
 | 奢品与服装高定 | `jacquemus-sunlit` | 南法阳光先锋时装 · Jacquemus Sunlit | 120 | — |
 | 游戏行业 | `hoyoverse-anime` | 米哈游 · 二次元旗舰手游大片 · HoYoverse Anime | 120 | — |
 | 游戏行业 | `supercell-arcade` | Supercell · 休闲竞技手游爆发风 · Supercell Arcade | 144 | — |
-| 游戏行业 | `cyberpunk-aaa` | PC 3A 科幻 · 战术射击发布会 · Cyberpunk AAA | 132 | — |
+| 游戏行业 | `cyberpunk-aaa` | PC 3A 科幻 · 战术射击发布会 · Cyberpunk AAA | 132 | Live Demo |
 | 游戏行业 | `nintendo-direct` | 任天堂 · 主机游戏直面会 · Nintendo Direct | 108 | — |
 | 艺术与电影叙事 | `little-prince-storybook` | 小王子 · 星空绘本童话 · Little Prince Storybook | 72 | — |
-| 艺术与电影叙事 | `ghibli-pastoral` | 宫崎骏 / 吉卜力 · 治愈系手绘动画 · Ghibli Pastoral | 84 | — |
+| 艺术与电影叙事 | `ghibli-pastoral` | 宫崎骏 / 吉卜力 · 治愈系手绘动画 · Ghibli Pastoral | 84 | Live Demo |
 | 艺术与电影叙事 | `hollywood-imax` | 好莱坞 IMAX · 史诗大片预告片 · Hollywood IMAX | 96 | — |
 | 艺术与电影叙事 | `monument-valley-iso` | 纪念碑谷 · 等距几何建筑美学 · Monument Valley Isometric | 108 | — |
 
@@ -146,6 +147,25 @@ ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,pix_f
 
 ---
 
+## 视觉管线决策：纯向量 HTML/SVG vs. AI 透明分层混合流 (v1.5.0)
+
+并不是所有品牌风格都适合硬手写 SVG。v1.5.0 起，本库明确区分两条生产管线：
+
+- **纯向量 HTML / SVG 管线**：适合 `apple-keynote`、`duolingo-launch`、`linear-dark`、`stripe-fluid`、`vercel-mono`、`cyberpunk-aaa`、`nothing-tech`、`figma-playful`、`nike-kinetic`、`supercell-arcade`、`nintendo-direct` 等**几何 UI、玻璃金属、精密仪表盘与锐利字体排版**风格。
+- **AI 生图透明分层 + HyperFrames 60fps 视差混合流（Hybrid Layering）**：适合 `ghibli-pastoral`、`little-prince-storybook`、`monument-valley-iso` 以及奢品织物与服装高定（`hermes-atelier`、`bottega-craft`、`chanel-monochrome`、`lululemon-motion`）等需要**真实手绘水彩笔触、纸纹肌理或微距织物材质**的风格。
+
+### 混合流标准 4 步
+
+1. **生成同源 16:9 远景画布**：按对应配方的色板与构图留白生成干净的 16:9 远景底图（避免把前景运动主体画死在底图里）。
+2. **生成纯 `#00FF00` 绿幕前景主体**：保持一致的光照方向与笔触，将云朵、道具、织物飘带或主角单独生成在均匀 `#00FF00` 绿幕上。
+3. **运行 `scripts/chroma-unmix.py` 零绿边抠透明 PNG**：脚本基于 Python 3 + `numpy` + `ffmpeg` 实现线性绿幕 Color Unmixing 与 3px 边带暖色 Despill（无需额外 Python 包），完整保留手绘水彩或织物毛绒抗锯齿边缘，零绿边零白边：
+   ```bash
+   python3 scripts/chroma-unmix.py input-green.png assets/foreground.png --despill-strength 0.8
+   ```
+4. **HyperFrames 60fps 多层视差合成 + Google Flow Music 锁拍**：将远景底图、中景透明 PNG、前景透明 PNG 与锐利 HTML/SVG 标题分置不同 `translate3d` 景深平面，对齐 `hyperframes beats` 实测重拍完成 60fps 渲染。
+
+---
+
 ## 搭配 HyperFrames 与配乐锁拍工作流 / HyperFrames Workflow
 
 1. **选定风格配方**：在[在线画廊](https://luffyliu.com/promo-style-library/)挑选心仪风格，复制对应的 `style_id` 与口令，或让 Agent 读取 `styles/<style_id>.json`。
@@ -165,14 +185,15 @@ ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,pix_f
 promo-style-library/
 ├── version.json        # Version, style count, date and changelog
 ├── scripts/
-│   └── check-update.mjs # Per-invocation update check
+│   ├── check-update.mjs # Per-invocation update check
+│   └── chroma-unmix.py  # Linear green-screen unmixing + 3px warm despill CLI
 ├── index.html          # Zero-dependency interactive visual style gallery
-├── SKILL.md            # Standard Agent Skill definition & 60fps workflow
+├── SKILL.md            # Standard Agent Skill definition & hybrid/60fps workflow
 ├── styles/
 │   ├── styles.json     # Master catalog of all 26 style recipes
 │   ├── styles-data.js  # Browser bundle mirror for offline / GitHub Pages
 │   └── <style_id>.json # Individual structured style recipe files
-├── demos/              # 1080p 60fps live showcase MP4s & poster frames
+├── demos/              # 4x 1080p 60fps live showcase MP4s & poster frames
 ├── README.md
 └── LICENSE             # MIT
 ```
