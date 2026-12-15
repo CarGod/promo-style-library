@@ -86,6 +86,7 @@ Every style in this library shares **one unified 60fps HyperFrames production ba
 1. **Layer 1 — Archival & Live `<video>` Montage (`ffmpeg` 60fps Silent Clips + Era-Progression Grading)**
    - Introduce licensed or authentic live-action / documentary footage (watermarks removed/avoided) when historical scale, human craft, or real-world environment enriches the narrative.
    - Pre-normalize every clip with `ffmpeg` to silent `1080p` `60fps` H.264 (`-an -r 60 -c:v libx264 -pix_fmt yuv420p -g 30`) so `<video>` seeks frame-accurately inside HyperFrames without audio collisions.
+   - **Mandatory Overlap Rule (Zero Blank/Black Flash Frames)**: Never butt-cut adjacent `<video>` clips with zero overlap or leave empty timeline gaps between consecutive shots. Place consecutive clips on separate `data-track-index` tracks with **`0.25s–0.40s` real overlap** (extend outgoing tail / incoming head within file duration while preserving exact lip-sync), keep the outgoing clip at `opacity: 1` underneath, and crossfade the incoming clip `opacity: 0 -> 1` (`sine.inOut`) on top so composite alpha never dips to black. When using an intentional blackout veil between chapters, reach `opacity: 1` strictly *before* the outgoing clip ends and lift strictly *after* the incoming clip starts.
    - Support **cross-era visual grading progression** across acts (e.g., **16mm warm yellowed silent-film grain** → **high-contrast silver-halide monochrome** → **crisp modern 4K digital color**). Pre-bake heavy color/grain LUTs or static vignette masks where possible to stay within 60fps frame budgets.
 2. **Layer 2 — On-Demand AI Transparent Layering (`scripts/chroma-unmix.py`)**
    - Whenever a scene needs hand-painted watercolor brushstrokes, storybook textures, macro woven fabric/leather grain, or floating physical hero objects (`ghibli-pastoral`, `little-prince-storybook`, `monument-valley-iso`, `hermes-atelier`, `bottega-craft`, `chanel-monochrome`, `lululemon-motion`, `hoyoverse-anime`, or a hero product shot inside any style), generate a clean 16:9 far-background plate + foreground props on pure `#00FF00` green screen.
@@ -101,6 +102,11 @@ Every style in this library shares **one unified 60fps HyperFrames production ba
    - **Progressive Score**: Compose or source a dynamic multi-movement soundtrack in **Google Flow Music (`Lyria 3.5`)** that mirrors dramatic pacing — **restrained narrative opening** → **deliberate silent breath / pause** before the turning point → **heavy beat orchestral / electronic climax**.
    - **Physical-Modeled Custom SFX**: Layer tactile, millisecond-accurate Foley accents alongside the score (e.g., mechanical keyboard `Backspace` per-character deletion ticks, fabric/shuttle clicks, optical chimes, and **Sub-Bass** low-frequency impacts at title reveals).
    - **Shared Cue-Sheet Master**: Define one JSON/JS timestamp cue-sheet (`t_ms`) driving both HyperFrames DOM/video entrances and `ffmpeg` audio-stem mixing (`adelay` / `amix` / ducking) so visual hits, cut frames, music drops, and physical SFX lock to the exact millisecond.
+   - **Silky Audio Ducking & Seamless Score Mastering Redline**:
+     - Use **`0.7s–1.0s` smooth cosine/sine S-curves in the dB domain** for all ducking attack/release ramps (never abrupt `0.25s` linear volume cliffs that create audible "steps").
+     - When the gap between two adjacent spoken/voice segments is **`< 1.5s`**, hold the BGM steadily at the low ducked level instead of pumping up and slamming back down (and for short `1.5s–2.0s` chapter breaths, apply at most a gentle `+3–4 dB` swell).
+     - Whenever BGM requires looping or splicing, join segments with a **`1.5s–2.0s` equal-power crossfade** (`acrossfade=d=1.8:c1=qsin:c2=qsin`) so zero seam is audible.
+     - Master with **two-pass linear EBU R128 `loudnorm`** to **`-15 LUFS`** (`True Peak <= -1.2 dBTP`), using transparent pre-limiting if needed so Pass 2 stays in `linear` mode without dynamic-AGC pumping.
 
 ## End-to-End Production Workflow
 
@@ -167,6 +173,7 @@ Never deliver a video blindly after rendering. Always inspect rendered frames wi
    - Faithful color contrast and clean safe margins
    - Bento grids / cards / buttons visually balanced and aligned
    - Final Act 5 end-card cleanly centered and legible
+   - **Cut-point dense verification**: For multi-clip `<video>` montages, sample every `0.15s` (or full 60fps brightness profile) across critical shot transitions to verify **0 unexpected black/blank frames**.
 4. Fix any visual defect, re-render, and re-inspect before delivery.
 
 ### Step 5 — Delivery Checklist
