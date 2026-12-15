@@ -3,20 +3,20 @@
 **大品牌产品发布会 & 宣传片风格灵感库 · 可视化选型画廊 · Agent Skill**  
 *A curated benchmark style library, interactive visual gallery, and reusable Agent Skill for producing 60fps product launch videos with HyperFrames.*
 
-**[在线可视化画廊 / Live Gallery → https://cargod.github.io/promo-style-library/](https://cargod.github.io/promo-style-library/)**
+**[在线可视化画廊 / Live Gallery → https://luffyliu.com/promo-style-library/](https://luffyliu.com/promo-style-library/)**
 
 ---
 
 ## 核心特性 / Highlights
 
-- **12 套跨行业大品牌风格配方 (`styles/`)**：覆盖科技硬件、SaaS / AI / 开发者工具、消费教育游戏化、时尚生活方式与强节奏潮流广告 5 大类。每套配方均包含精准 Hex 色板、字体体系、GPU 无卡顿缓动参数、5 幕分镜结构、英文配乐 Prompt、推荐 BPM 与一键下单口令。
+- **18 套跨行业大品牌风格配方 (`styles/`)**：覆盖科技硬件、SaaS / AI / 开发者工具、消费教育游戏化、时尚生活方式、强节奏潮流广告、奢品与服装高定六大类。每套配方均包含精准 Hex 色板、字体体系、GPU 无卡顿缓动参数、5 幕分镜结构、英文配乐 Prompt、推荐 BPM 与一键下单口令。
 - **零外部依赖可视化画廊 (`index.html`)**：支持分类筛选与关键词搜索；每张卡片内建实时 CSS / SVG 微型动态预览舞台；点击卡片打开详情抽屉即可复制色板、Music Prompt 与 Agent 口令。
 - **实拍成片样片 (`demos/`)**：内置 `apple-keynote` 与 `duolingo-launch` 两条 1080p 60fps HyperFrames 实机渲染成片，可直接在画廊播放验看动效与节奏质感。
 - **开箱即用的标准 Agent Skill (`SKILL.md`)**：可直接接入 Claude Code、Codex、Antigravity、Cindy 等支持 `SKILL.md` 规范的 AI Agent，内置配乐锁拍工作流与 60fps 工程红线。
 
 ---
 
-## 收录风格一览 / 12 Benchmark Styles
+## 收录风格一览 / 18 Benchmark Styles
 
 | 行业分类 / Category | `style_id` | 风格名称 / Style | BPM | 样片 / Demo |
 | --- | --- | --- | --- | --- |
@@ -32,6 +32,16 @@
 | 时尚 / 美学 / 生活方式 | `aesop-minimal` | 克制出版物植物志 · Aesop Literary Minimal | 84 | — |
 | 时尚 / 美学 / 生活方式 | `airbnb-warm` | 温暖卡片生活故事 · Airbnb Warm Stories | 112 | — |
 | 潮流 / 强节奏广告 | `nike-kinetic` | 高反差大字强鼓点 · Nike Kinetic Impact | 136 | — |
+| 奢品与服装高定 | `hermes-atelier` | 爱马仕手工工坊奢华 · Hermès Atelier | 72 | — |
+| 奢品与服装高定 | `chanel-monochrome` | 香奈儿黑白高定 · Chanel Monochrome | 84 | — |
+| 奢品与服装高定 | `bottega-craft` | BV 静奢编织工艺 · Bottega Veneta Craft | 96 | — |
+| 奢品与服装高定 | `lululemon-motion` | 轻盈律动运动美学 · Lululemon Motion | 108 | — |
+| 奢品与服装高定 | `uniqlo-lifewear` | 极简功能服适人生 · UNIQLO LifeWear | 120 | — |
+| 奢品与服装高定 | `jacquemus-sunlit` | 南法阳光先锋时装 · Jacquemus Sunlit | 120 | — |
+
+### 奢品与服装高定 / Luxury & Fashion
+
+拍手工皮具可选 Hermès 的丝带与针脚特写，拍针织或提花可选 BV 的斜向编织。黑白秀场适合 Chanel，弹力面料适合 Lululemon。介绍多色基本款用 UNIQLO 的功能网格，度假配饰用 Jacquemus 的建筑错视。品牌名称仅作风格参考，预览为原创 CSS / SVG 动效。
 
 ---
 
@@ -59,7 +69,7 @@ ln -s "$(pwd)/promo-style-library" .agents/skills/promo-style-library
 
 ## 搭配 HyperFrames 与配乐锁拍工作流 / HyperFrames Workflow
 
-1. **选定风格配方**：在[在线画廊](https://cargod.github.io/promo-style-library/)挑选心仪风格，复制对应的 `style_id` 与口令，或让 Agent 读取 `styles/<style_id>.json`。
+1. **选定风格配方**：在[在线画廊](https://luffyliu.com/promo-style-library/)挑选心仪风格，复制对应的 `style_id` 与口令，或让 Agent 读取 `styles/<style_id>.json`。
 2. **生成或导入配乐**：使用配方中的 `music.prompt` 与 `music.bpm`，通过 [Google Flow Music](https://flow.google.com)（进入 Music 模块）生成无版权定制配乐，或使用任意匹配 BPM 的无版权音乐。
 3. **精准节拍锁帧**：运行 `hyperframes beats <audio-file>` 提取真实节拍点，将 5 幕切换与视觉爆点精准对齐到重拍。
 4. **严格执行 60fps 零卡顿红线**：
@@ -77,7 +87,7 @@ promo-style-library/
 ├── index.html          # Zero-dependency interactive visual style gallery
 ├── SKILL.md            # Standard Agent Skill definition & 60fps workflow
 ├── styles/
-│   ├── styles.json     # Master catalog of all 12 style recipes
+│   ├── styles.json     # Master catalog of all 18 style recipes
 │   ├── styles-data.js  # Browser bundle mirror for offline / GitHub Pages
 │   └── <style_id>.json # Individual structured style recipe files
 ├── demos/              # 1080p 60fps live showcase MP4s & poster frames

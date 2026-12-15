@@ -1,0 +1,109 @@
+{
+  "id": "hermes-atelier",
+  "name_zh": "爱马仕手工工坊奢华",
+  "name_en": "Hermès Atelier",
+  "category": "luxury-fashion",
+  "category_zh": "奢品与服装高定",
+  "tagline": "橙色丝带穿过象牙白画幅，镜头沿鞍革针脚缓慢起伏",
+  "tone": "温暖、细致，保留手工收线时的停顿",
+  "mode": "light",
+  "palette": [
+    {
+      "role": "丝带橙",
+      "name": "Atelier Orange",
+      "hex": "#F37021"
+    },
+    {
+      "role": "暖象牙丝绸白",
+      "name": "Silk Ivory",
+      "hex": "#FAF6F0"
+    },
+    {
+      "role": "深鞍革棕",
+      "name": "Saddle Brown",
+      "hex": "#2C1E16"
+    },
+    {
+      "role": "丝带背光",
+      "name": "Burnt Orange",
+      "hex": "#A43D10"
+    },
+    {
+      "role": "缝线金",
+      "name": "Flax Thread",
+      "hex": "#E7BD86"
+    },
+    {
+      "role": "高光",
+      "name": "Apricot",
+      "hex": "#FFAA60"
+    }
+  ],
+  "typography": {
+    "display": "Baskerville / Georgia / Songti SC Regular",
+    "body": "Optima / PingFang SC Light",
+    "mono": "Menlo Regular 标注工序编号",
+    "hierarchy": "衬线标题居中，细小工序名置于下沿，丝带绕开字面"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.33, 0, 0.2, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.72s – 0.90s",
+    "stagger": "120ms – 150ms",
+    "signature_moves": [
+      "丝带正反面交叠形成回环",
+      "每两小节将皮纹从 100% 缓推至 103%",
+      "针脚末端与落版基线相接"
+    ],
+    "anti_jank_rules": [
+      "丝带预绘为带明暗渐变的路径，整组平移",
+      "皮纹使用足够分辨率的静态贴图，禁用动态噪点",
+      "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "开盒",
+      "time": "0.00s – 3.33s",
+      "goal": "从橙色盒角沿丝带滑入，在象牙白衬纸上显出系列名"
+    },
+    {
+      "act": "Act 2",
+      "title": "选皮",
+      "time": "3.33s – 6.67s",
+      "goal": "斜光擦过两张皮样，停在选中皮革的毛孔上"
+    },
+    {
+      "act": "Act 3",
+      "title": "双针",
+      "time": "6.67s – 13.33s",
+      "goal": "微距跟随两根蜡线交错，第二小节随收紧动作露出完整缝线"
+    },
+    {
+      "act": "Act 4",
+      "title": "成形",
+      "time": "13.33s – 16.67s",
+      "goal": "沿缝线匹配切至成品提手，缓慢拉远交代轮廓"
+    },
+    {
+      "act": "Act 5",
+      "title": "封缄",
+      "time": "16.67s – 20.00s",
+      "goal": "丝带从边缘卷回，中央留下鞍棕色衬线签名与预约入口"
+    }
+  ],
+  "music": {
+    "genre": "Chamber Folk / Harp & Viola",
+    "bpm": 72,
+    "energy": "从独奏到弦乐齐入，最后只留一声拨弦",
+    "prompt": "20-second instrumental in 4/4 at 72 BPM, 6 bars. Open with a dry harp harmonic. Add a brushed leather pulse in bar 2, warm arco viola in bars 3–4, then a gentle lift and a single plucked resolution in bar 6. No vocals."
+  },
+  "use_cases": [
+    "手工皮具与马具",
+    "丝巾、礼盒与节庆包装",
+    "工坊纪实与定制服务"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `hermes-atelier` 风格，为【产品名称】制作 20 秒 1080p 60fps 宣传片。突出【卖点1】、【卖点2】、【卖点3】，落版【一句话 Slogan】。按 `styles/hermes-atelier.json` 的五幕分镜表现橙色丝带穿过象牙白画幅，镜头沿鞍革针脚缓慢起伏。用 Google Flow Music 生成 72 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+}

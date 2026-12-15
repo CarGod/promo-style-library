@@ -1,0 +1,109 @@
+{
+  "id": "uniqlo-lifewear",
+  "name_zh": "极简功能服适人生",
+  "name_en": "UNIQLO LifeWear",
+  "category": "luxury-fashion",
+  "category_zh": "奢品与服装高定",
+  "tagline": "瑞士网格承托超大功能标语，红白模块随节拍逐格翻页",
+  "tone": "清晰、明快，以通勤和日常穿搭展示功能",
+  "mode": "light",
+  "palette": [
+    {
+      "role": "品牌红",
+      "name": "LifeWear Red",
+      "hex": "#E60012"
+    },
+    {
+      "role": "纯白",
+      "name": "Pure White",
+      "hex": "#FFFFFF"
+    },
+    {
+      "role": "标题黑",
+      "name": "Type Black",
+      "hex": "#161616"
+    },
+    {
+      "role": "浅灰模块",
+      "name": "Cloud",
+      "hex": "#F1F1EF"
+    },
+    {
+      "role": "网格灰",
+      "name": "Grid",
+      "hex": "#DADAD8"
+    },
+    {
+      "role": "次级文字",
+      "name": "Slate",
+      "hex": "#555555"
+    }
+  ],
+  "typography": {
+    "display": "Helvetica Neue / Arial Bold，中文 PingFang SC Semibold",
+    "body": "Helvetica Neue / PingFang SC Regular",
+    "mono": "Menlo Medium 标注款号与尺码",
+    "hierarchy": "十二列瑞士网格，功能短句占八列，材质样本占四列"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.2, 0.75, 0.25, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.35s – 0.50s",
+    "stagger": "50ms – 75ms",
+    "signature_moves": [
+      "红白方块沿共享边翻页",
+      "大字在固定格内上推",
+      "同机位换色展示一衣多搭"
+    ],
+    "anti_jank_rules": [
+      "预设网格尺寸并固定翻页轴心",
+      "翻页仅旋转色块，文字单独淡入以免镜像",
+      "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "一句话",
+      "time": "0.00s – 4.00s",
+      "goal": "白底上打出一个功能词，红块沿左侧基线落位"
+    },
+    {
+      "act": "Act 2",
+      "title": "拆面料",
+      "time": "4.00s – 8.00s",
+      "goal": "左右分格同步展示纤维近景与成衣，标注已确认的材质"
+    },
+    {
+      "act": "Act 3",
+      "title": "进日常",
+      "time": "8.00s – 12.00s",
+      "goal": "红块翻开，通勤者从街角走进办公室"
+    },
+    {
+      "act": "Act 4",
+      "title": "换配色",
+      "time": "12.00s – 16.00s",
+      "goal": "人物姿势固定，每两拍替换一组搭配，末拍汇成四格"
+    },
+    {
+      "act": "Act 5",
+      "title": "选款",
+      "time": "16.00s – 20.00s",
+      "goal": "网格合回白底，左侧留款名，右下红块提示查看系列"
+    }
+  ],
+  "music": {
+    "genre": "Minimal Pop / Percussive Keys",
+    "bpm": 120,
+    "energy": "每两小节换一个信息点，收尾干净",
+    "prompt": "20-second instrumental in 4/4 at 120 BPM, 10 bars. Use a crisp rim click and a bright two-note electric piano hook. Add a dry kick in bar 3, clean muted guitar in bar 5 and alternating claps in bar 7. Repeat the opening hook in bars 9–10 with a hard stop. No vocals."
+  },
+  "use_cases": [
+    "基础款与功能服装上新",
+    "通勤穿搭、面料科技说明",
+    "多色 SKU 与电商系列页"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `uniqlo-lifewear` 风格，为【产品名称】制作 20 秒 1080p 60fps 宣传片。突出【卖点1】、【卖点2】、【卖点3】，落版【一句话 Slogan】。按 `styles/uniqlo-lifewear.json` 的五幕分镜表现瑞士网格承托超大功能标语，红白模块随节拍逐格翻页。用 Google Flow Music 生成 120 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+}

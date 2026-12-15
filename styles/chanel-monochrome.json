@@ -1,0 +1,109 @@
+{
+  "id": "chanel-monochrome",
+  "name_zh": "香奈儿黑白高定",
+  "name_en": "Chanel Monochrome",
+  "category": "luxury-fashion",
+  "category_zh": "奢品与服装高定",
+  "tagline": "黑白剪影与大字距标题交替显影，一根香槟金线勾出裁片",
+  "tone": "冷静、精确，带有黑白胶片的柔和明暗过渡",
+  "mode": "dark",
+  "palette": [
+    {
+      "role": "高定纯黑",
+      "name": "Couture Black",
+      "hex": "#0B0B0B"
+    },
+    {
+      "role": "象牙白",
+      "name": "Ivory White",
+      "hex": "#FFFFFF"
+    },
+    {
+      "role": "香槟金",
+      "name": "Champagne Gold",
+      "hex": "#C9A96E"
+    },
+    {
+      "role": "银盐灰",
+      "name": "Silver Gelatin",
+      "hex": "#BBBAB8"
+    },
+    {
+      "role": "暗部炭灰",
+      "name": "Charcoal",
+      "hex": "#242424"
+    },
+    {
+      "role": "珍珠灰",
+      "name": "Pearl",
+      "hex": "#ECEBE8"
+    }
+  ],
+  "typography": {
+    "display": "Helvetica Neue / Arial Medium 大写，字距 0.28em",
+    "body": "PingFang SC / Helvetica Neue Light",
+    "mono": "Menlo Light 标注镜号",
+    "hierarchy": "白色标题沿金框中轴排布，季节与场次缩至标题的四分之一"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.42, 0, 0.58, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.65s – 0.85s",
+    "stagger": "100ms – 140ms",
+    "signature_moves": [
+      "黑白画幅交叉溶解",
+      "金线从中心向两端伸展",
+      "珍珠高光与字标依次显影"
+    ],
+    "anti_jank_rules": [
+      "银盐颗粒预烘焙为静态纹理",
+      "金线固定为 1px，仅沿长度方向缩放",
+      "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "暗房",
+      "time": "0.00s – 2.86s",
+      "goal": "从黑场渐显一粒珍珠与系列首字"
+    },
+    {
+      "act": "Act 2",
+      "title": "裁片",
+      "time": "2.86s – 8.57s",
+      "goal": "侧光扫过黑色粗花呢，白色翻领从暗部浮现"
+    },
+    {
+      "act": "Act 3",
+      "title": "镜像",
+      "time": "8.57s – 14.29s",
+      "goal": "模特转身时以肩线为轴换至白底黑剪影，再停一拍"
+    },
+    {
+      "act": "Act 4",
+      "title": "镶边",
+      "time": "14.29s – 17.14s",
+      "goal": "沿衣领切到金属纽扣，极细金线延展为画框"
+    },
+    {
+      "act": "Act 5",
+      "title": "谢幕",
+      "time": "17.14s – 20.00s",
+      "goal": "熄去轮廓光，让白色大字距标题停留在黑场"
+    }
+  ],
+  "music": {
+    "genre": "Noir Jazz / Felt Piano",
+    "bpm": 84,
+    "energy": "克制的低音与短促琴键形成明暗反差",
+    "prompt": "20-second instrumental in 4/4 at 84 BPM, 7 bars. Start with isolated felt piano. Bow a low double bass through bars 2–3. Introduce brushed snare and a descending piano figure in bars 4–5. A muted cymbal glint leads to a final minor ninth chord. No vocals."
+  },
+  "use_cases": [
+    "黑白高定秀场",
+    "珠宝、珍珠与腕表",
+    "香水瓶身与美妆形象片"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `chanel-monochrome` 风格，为【产品名称】制作 20 秒 1080p 60fps 宣传片。突出【卖点1】、【卖点2】、【卖点3】，落版【一句话 Slogan】。按 `styles/chanel-monochrome.json` 的五幕分镜表现黑白剪影与大字距标题交替显影，一根香槟金线勾出裁片。用 Google Flow Music 生成 84 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+}

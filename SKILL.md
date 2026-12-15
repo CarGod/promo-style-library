@@ -1,11 +1,11 @@
 ---
 name: promo-style-library
-description: Use when creating, storyboarding, or rendering flagship product launch videos, promo reels, or keynote trailers with HyperFrames. Provides 12 benchmark cross-industry brand style recipes (palettes, typography, 5-act storyboards, BPM/music prompts, GPU-safe motion curves) and strict 60fps rendering redlines.
+description: Use when creating, storyboarding, or rendering flagship product launch videos, promo reels, or keynote trailers with HyperFrames. Provides 18 benchmark cross-industry brand style recipes (palettes, typography, 5-act storyboards, BPM/music prompts, GPU-safe motion curves) and strict 60fps rendering redlines.
 ---
 
 # Promo Style Library — Agent Skill
 
-Produce studio-grade, 60fps product launch videos and promo reels modeled after 12 cross-industry benchmark brand styles. Every recipe lives as structured JSON in `styles/<style_id>.json` alongside a master index at `styles/styles.json`.
+Produce studio-grade, 60fps product launch videos and promo reels modeled after 18 cross-industry benchmark brand styles. Every recipe lives as structured JSON in `styles/<style_id>.json` alongside a master index at `styles/styles.json`.
 
 ## Available Style IDs
 
@@ -23,12 +23,20 @@ Produce studio-grade, 60fps product launch videos and promo reels modeled after 
 | `aesop-minimal` | 克制出版物植物志 / Aesop Literary Minimal | Fashion & Lifestyle | Light | 84 | Skincare, luxury editorial, architecture, craft |
 | `airbnb-warm` | 温暖卡片生活故事 / Airbnb Warm Stories | Fashion & Lifestyle | Light | 112 | Travel, community, warm human storytelling apps |
 | `nike-kinetic` | 高反差大字强鼓点 / Nike Kinetic Impact | Streetwear & Kinetic | Dark | 136 | Streetwear, sports, teasers, high-impact short hooks |
+| `hermes-atelier` | 爱马仕手工工坊奢华 / Hermès Atelier | Luxury & Fashion | Light | 72 | Leather goods, silk scarves, artisan gift sets |
+| `chanel-monochrome` | 香奈儿黑白高定 / Chanel Monochrome | Luxury & Fashion | Dark | 84 | Couture, fine jewelry, fragrance films |
+| `bottega-craft` | BV 静奢编织工艺 / Bottega Veneta Craft | Luxury & Fashion | Dark | 96 | Knitwear, jacquard, woven leather, craft studies |
+| `lululemon-motion` | 轻盈律动运动美学 / Lululemon Motion | Luxury & Fashion | Light | 108 | Yoga, running, stretch fabrics |
+| `uniqlo-lifewear` | 极简功能服适人生 / UNIQLO LifeWear | Luxury & Fashion | Light | 120 | Everyday apparel, functional layers, colorways |
+| `jacquemus-sunlit` | 南法阳光先锋时装 / Jacquemus Sunlit | Luxury & Fashion | Light | 120 | Resort wear, accessories, playful campaigns |
+
+For Luxury & Fashion, choose the material or action first. Use `bottega-craft` for woven structure, `hermes-atelier` for hand finishing, and `lululemon-motion` for fabric in motion. Use the supplied product identity for the end card.
 
 ## End-to-End Production Workflow
 
 ### Step 1 — Load the Style Recipe & Brief
 1. If the user named a `style_id`, read `styles/<style_id>.json` relative to this skill's directory.
-2. If the user has not chosen a style yet, recommend 2–3 matching styles from `styles/styles.json` based on product category and mood (or point them to the live gallery at `https://cargod.github.io/promo-style-library/`).
+2. If the user has not chosen a style yet, recommend 2–3 matching styles from `styles/styles.json` based on product category and mood (or point them to the live gallery at `https://luffyliu.com/promo-style-library/`).
 3. Lock the product brief before coding:
    - Product name & 1-line positioning
    - 3–4 crisp core selling points (short punchy copy — never paragraphs)

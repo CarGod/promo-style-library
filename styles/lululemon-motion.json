@@ -1,0 +1,109 @@
+{
+  "id": "lululemon-motion",
+  "name_zh": "轻盈律动运动美学",
+  "name_en": "Lululemon Motion",
+  "category": "luxury-fashion",
+  "category_zh": "奢品与服装高定",
+  "tagline": "柔雾燕麦白映出面料曲线，红色细线跟随呼吸伸展回弹",
+  "tone": "轻盈、贴身，节奏从舒展过渡到连续步频",
+  "mode": "light",
+  "palette": [
+    {
+      "role": "柔雾燕麦白",
+      "name": "Oat Mist",
+      "hex": "#F6F2EB"
+    },
+    {
+      "role": "活力红",
+      "name": "Active Red",
+      "hex": "#D31334"
+    },
+    {
+      "role": "肌肤暖粉",
+      "name": "Blush",
+      "hex": "#EEC8BD"
+    },
+    {
+      "role": "面料暗面",
+      "name": "Clay Rose",
+      "hex": "#B77770"
+    },
+    {
+      "role": "文字炭灰",
+      "name": "Graphite",
+      "hex": "#312D2C"
+    },
+    {
+      "role": "柔光",
+      "name": "Shell",
+      "hex": "#FFFCF8"
+    }
+  ],
+  "typography": {
+    "display": "Avenir Next / Arial Medium",
+    "body": "PingFang SC / Helvetica Neue Regular",
+    "mono": "Menlo Light 标记动作拍数",
+    "hierarchy": "圆润小写标题偏左，动词沿动作方向留出一半画幅"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.22, 1.18, 0.36, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.55s – 0.72s",
+    "stagger": "65ms – 90ms",
+    "signature_moves": [
+      "流线沿脊背延伸",
+      "面料轻拉至 104% 后回弹",
+      "落脚时跟拍镜头缓慢降速"
+    ],
+    "anti_jank_rules": [
+      "仅弹性缩放面料层，人物保持原比例",
+      "曲线合并为静态矢量组，不逐帧计算控制点",
+      "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "吸气",
+      "time": "0.00s – 4.44s",
+      "goal": "从燕麦白织物的起伏切到肩胛抬起，浮现一个动词"
+    },
+    {
+      "act": "Act 2",
+      "title": "延伸",
+      "time": "4.44s – 8.89s",
+      "goal": "侧拍手臂舒展，红线贴合袖口并向画外延长"
+    },
+    {
+      "act": "Act 3",
+      "title": "转体",
+      "time": "8.89s – 13.33s",
+      "goal": "腰侧接缝成为转场轴，近景交代布料贴肤与伸缩"
+    },
+    {
+      "act": "Act 4",
+      "title": "迈步",
+      "time": "13.33s – 17.78s",
+      "goal": "连续两个落脚重拍匹配室内瑜伽垫与户外跑道"
+    },
+    {
+      "act": "Act 5",
+      "title": "呼气",
+      "time": "17.78s – 20.00s",
+      "goal": "曲线收回成短下划线，产品名与试穿入口安静落下"
+    }
+  ],
+  "music": {
+    "genre": "Airy Electronica / Soft Breaks",
+    "bpm": 108,
+    "energy": "由长气息过渡到轻快步频，收尾留白",
+    "prompt": "20-second instrumental in 4/4 at 108 BPM, 9 bars. Let an airy synth swell over two bars. Add soft heel taps in bar 3 and elastic sub bass in bar 5. Open into a brushed breakbeat for bars 7–8, then release into a clean pad in bar 9. No vocals."
+  },
+  "use_cases": [
+    "瑜伽服、跑步与普拉提系列",
+    "亲肤弹力面料与无缝内衣",
+    "运动生活方式短片"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `lululemon-motion` 风格，为【产品名称】制作 20 秒 1080p 60fps 宣传片。突出【卖点1】、【卖点2】、【卖点3】，落版【一句话 Slogan】。按 `styles/lululemon-motion.json` 的五幕分镜表现柔雾燕麦白映出面料曲线，红色细线跟随呼吸伸展回弹。用 Google Flow Music 生成 108 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+}

@@ -1,6 +1,6 @@
 // Auto-generated from styles/styles.json — keep in sync.
 window.PROMO_STYLE_LIBRARY = {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "updated_at": "2026-12-15",
   "categories": [
     {
@@ -32,6 +32,11 @@ window.PROMO_STYLE_LIBRARY = {
       "id": "kinetic",
       "name_zh": "潮流 / 强节奏广告",
       "name_en": "Streetwear & Kinetic"
+    },
+    {
+      "id": "luxury-fashion",
+      "name_zh": "奢品与服装高定",
+      "name_en": "Luxury & Fashion"
     }
   ],
   "styles": [
@@ -1354,6 +1359,660 @@ window.PROMO_STYLE_LIBRARY = {
       ],
       "demo": null,
       "order_prompt": "请使用 promo-style-library 的 `nike-kinetic` 风格，为我的产品【产品名称】制作一条 20 秒 1080p 60fps 宣传片。核心卖点是：【卖点1】、【卖点2】、【卖点3】，落版标语为【一句话 Slogan】。请按 `styles/nike-kinetic.json` 的极黑荧光绿高反差、满屏粗体动效大字与 136 BPM 强鼓点卡点节奏制作，严格遵守 HyperFrames 60fps 零卡顿红线。"
+    },
+    {
+      "id": "hermes-atelier",
+      "name_zh": "爱马仕手工工坊奢华",
+      "name_en": "Hermès Atelier",
+      "category": "luxury-fashion",
+      "category_zh": "奢品与服装高定",
+      "tagline": "橙色丝带穿过象牙白画幅，镜头沿鞍革针脚缓慢起伏",
+      "tone": "温暖、细致，保留手工收线时的停顿",
+      "mode": "light",
+      "palette": [
+        {
+          "role": "丝带橙",
+          "name": "Atelier Orange",
+          "hex": "#F37021"
+        },
+        {
+          "role": "暖象牙丝绸白",
+          "name": "Silk Ivory",
+          "hex": "#FAF6F0"
+        },
+        {
+          "role": "深鞍革棕",
+          "name": "Saddle Brown",
+          "hex": "#2C1E16"
+        },
+        {
+          "role": "丝带背光",
+          "name": "Burnt Orange",
+          "hex": "#A43D10"
+        },
+        {
+          "role": "缝线金",
+          "name": "Flax Thread",
+          "hex": "#E7BD86"
+        },
+        {
+          "role": "高光",
+          "name": "Apricot",
+          "hex": "#FFAA60"
+        }
+      ],
+      "typography": {
+        "display": "Baskerville / Georgia / Songti SC Regular",
+        "body": "Optima / PingFang SC Light",
+        "mono": "Menlo Regular 标注工序编号",
+        "hierarchy": "衬线标题居中，细小工序名置于下沿，丝带绕开字面"
+      },
+      "motion": {
+        "easing_primary": "cubic-bezier(0.33, 0, 0.2, 1)",
+        "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "duration_range": "0.72s – 0.90s",
+        "stagger": "120ms – 150ms",
+        "signature_moves": [
+          "丝带正反面交叠形成回环",
+          "每两小节将皮纹从 100% 缓推至 103%",
+          "针脚末端与落版基线相接"
+        ],
+        "anti_jank_rules": [
+          "丝带预绘为带明暗渐变的路径，整组平移",
+          "皮纹使用足够分辨率的静态贴图，禁用动态噪点",
+          "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+        ]
+      },
+      "storyboard": [
+        {
+          "act": "Act 1",
+          "title": "开盒",
+          "time": "0.00s – 3.33s",
+          "goal": "从橙色盒角沿丝带滑入，在象牙白衬纸上显出系列名"
+        },
+        {
+          "act": "Act 2",
+          "title": "选皮",
+          "time": "3.33s – 6.67s",
+          "goal": "斜光擦过两张皮样，停在选中皮革的毛孔上"
+        },
+        {
+          "act": "Act 3",
+          "title": "双针",
+          "time": "6.67s – 13.33s",
+          "goal": "微距跟随两根蜡线交错，第二小节随收紧动作露出完整缝线"
+        },
+        {
+          "act": "Act 4",
+          "title": "成形",
+          "time": "13.33s – 16.67s",
+          "goal": "沿缝线匹配切至成品提手，缓慢拉远交代轮廓"
+        },
+        {
+          "act": "Act 5",
+          "title": "封缄",
+          "time": "16.67s – 20.00s",
+          "goal": "丝带从边缘卷回，中央留下鞍棕色衬线签名与预约入口"
+        }
+      ],
+      "music": {
+        "genre": "Chamber Folk / Harp & Viola",
+        "bpm": 72,
+        "energy": "从独奏到弦乐齐入，最后只留一声拨弦",
+        "prompt": "20-second instrumental in 4/4 at 72 BPM, 6 bars. Open with a dry harp harmonic. Add a brushed leather pulse in bar 2, warm arco viola in bars 3–4, then a gentle lift and a single plucked resolution in bar 6. No vocals."
+      },
+      "use_cases": [
+        "手工皮具与马具",
+        "丝巾、礼盒与节庆包装",
+        "工坊纪实与定制服务"
+      ],
+      "demo": null,
+      "order_prompt": "请使用 promo-style-library 的 `hermes-atelier` 风格，为【产品名称】制作 20 秒 1080p 60fps 宣传片。突出【卖点1】、【卖点2】、【卖点3】，落版【一句话 Slogan】。按 `styles/hermes-atelier.json` 的五幕分镜表现橙色丝带穿过象牙白画幅，镜头沿鞍革针脚缓慢起伏。用 Google Flow Music 生成 72 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+    },
+    {
+      "id": "chanel-monochrome",
+      "name_zh": "香奈儿黑白高定",
+      "name_en": "Chanel Monochrome",
+      "category": "luxury-fashion",
+      "category_zh": "奢品与服装高定",
+      "tagline": "黑白剪影与大字距标题交替显影，一根香槟金线勾出裁片",
+      "tone": "冷静、精确，带有黑白胶片的柔和明暗过渡",
+      "mode": "dark",
+      "palette": [
+        {
+          "role": "高定纯黑",
+          "name": "Couture Black",
+          "hex": "#0B0B0B"
+        },
+        {
+          "role": "象牙白",
+          "name": "Ivory White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "role": "香槟金",
+          "name": "Champagne Gold",
+          "hex": "#C9A96E"
+        },
+        {
+          "role": "银盐灰",
+          "name": "Silver Gelatin",
+          "hex": "#BBBAB8"
+        },
+        {
+          "role": "暗部炭灰",
+          "name": "Charcoal",
+          "hex": "#242424"
+        },
+        {
+          "role": "珍珠灰",
+          "name": "Pearl",
+          "hex": "#ECEBE8"
+        }
+      ],
+      "typography": {
+        "display": "Helvetica Neue / Arial Medium 大写，字距 0.28em",
+        "body": "PingFang SC / Helvetica Neue Light",
+        "mono": "Menlo Light 标注镜号",
+        "hierarchy": "白色标题沿金框中轴排布，季节与场次缩至标题的四分之一"
+      },
+      "motion": {
+        "easing_primary": "cubic-bezier(0.42, 0, 0.58, 1)",
+        "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "duration_range": "0.65s – 0.85s",
+        "stagger": "100ms – 140ms",
+        "signature_moves": [
+          "黑白画幅交叉溶解",
+          "金线从中心向两端伸展",
+          "珍珠高光与字标依次显影"
+        ],
+        "anti_jank_rules": [
+          "银盐颗粒预烘焙为静态纹理",
+          "金线固定为 1px，仅沿长度方向缩放",
+          "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+        ]
+      },
+      "storyboard": [
+        {
+          "act": "Act 1",
+          "title": "暗房",
+          "time": "0.00s – 2.86s",
+          "goal": "从黑场渐显一粒珍珠与系列首字"
+        },
+        {
+          "act": "Act 2",
+          "title": "裁片",
+          "time": "2.86s – 8.57s",
+          "goal": "侧光扫过黑色粗花呢，白色翻领从暗部浮现"
+        },
+        {
+          "act": "Act 3",
+          "title": "镜像",
+          "time": "8.57s – 14.29s",
+          "goal": "模特转身时以肩线为轴换至白底黑剪影，再停一拍"
+        },
+        {
+          "act": "Act 4",
+          "title": "镶边",
+          "time": "14.29s – 17.14s",
+          "goal": "沿衣领切到金属纽扣，极细金线延展为画框"
+        },
+        {
+          "act": "Act 5",
+          "title": "谢幕",
+          "time": "17.14s – 20.00s",
+          "goal": "熄去轮廓光，让白色大字距标题停留在黑场"
+        }
+      ],
+      "music": {
+        "genre": "Noir Jazz / Felt Piano",
+        "bpm": 84,
+        "energy": "克制的低音与短促琴键形成明暗反差",
+        "prompt": "20-second instrumental in 4/4 at 84 BPM, 7 bars. Start with isolated felt piano. Bow a low double bass through bars 2–3. Introduce brushed snare and a descending piano figure in bars 4–5. A muted cymbal glint leads to a final minor ninth chord. No vocals."
+      },
+      "use_cases": [
+        "黑白高定秀场",
+        "珠宝、珍珠与腕表",
+        "香水瓶身与美妆形象片"
+      ],
+      "demo": null,
+      "order_prompt": "请使用 promo-style-library 的 `chanel-monochrome` 风格，为【产品名称】制作 20 秒 1080p 60fps 宣传片。突出【卖点1】、【卖点2】、【卖点3】，落版【一句话 Slogan】。按 `styles/chanel-monochrome.json` 的五幕分镜表现黑白剪影与大字距标题交替显影，一根香槟金线勾出裁片。用 Google Flow Music 生成 84 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+    },
+    {
+      "id": "bottega-craft",
+      "name_zh": "BV 静奢编织工艺",
+      "name_en": "Bottega Veneta Craft",
+      "category": "luxury-fashion",
+      "category_zh": "奢品与服装高定",
+      "tagline": "翠绿皮条斜向交织，镜头从单个压纹退到完整的 Intrecciato 纹样",
+      "tone": "安静、厚实，靠编织密度与侧光传达触感",
+      "mode": "dark",
+      "palette": [
+        {
+          "role": "标志翠绿",
+          "name": "Parakeet Green",
+          "hex": "#006B3C"
+        },
+        {
+          "role": "深缝",
+          "name": "Pine Shadow",
+          "hex": "#00331F"
+        },
+        {
+          "role": "皮面高光",
+          "name": "Leaf Glaze",
+          "hex": "#229061"
+        },
+        {
+          "role": "织带暗面",
+          "name": "Forest",
+          "hex": "#004F30"
+        },
+        {
+          "role": "标签底",
+          "name": "Unbleached Linen",
+          "hex": "#F3EEDF"
+        },
+        {
+          "role": "墨绿字",
+          "name": "Green Ink",
+          "hex": "#112D23"
+        }
+      ],
+      "typography": {
+        "display": "Optima / Helvetica Neue Regular",
+        "body": "PingFang SC / Arial Regular",
+        "mono": "Menlo 标注经纬密度与样号",
+        "hierarchy": "左下角只排一行小号品名，主画面留给经纬交点"
+      },
+      "motion": {
+        "easing_primary": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+        "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "duration_range": "0.60s – 0.75s",
+        "stagger": "90ms – 110ms",
+        "signature_moves": [
+          "两束皮条沿正负 45 度合拢",
+          "高光缓慢横过交点",
+          "从微距纹样匹配切到整件轮廓"
+        ],
+        "anti_jank_rules": [
+          "以一个可平铺的 SVG 单元表现上下穿插",
+          "整片织物统一移动，避免逐格生成动画层",
+          "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+        ]
+      },
+      "storyboard": [
+        {
+          "act": "Act 1",
+          "title": "单元",
+          "time": "0.00s – 2.50s",
+          "goal": "一条翠绿皮带横穿暗场，边缘露出细小切面"
+        },
+        {
+          "act": "Act 2",
+          "title": "交错",
+          "time": "2.50s – 7.50s",
+          "goal": "第二组斜带插入，停在一上一下两个交点"
+        },
+        {
+          "act": "Act 3",
+          "title": "重复",
+          "time": "7.50s – 12.50s",
+          "goal": "后拉至满幅编织面，斜光显出压边与厚度"
+        },
+        {
+          "act": "Act 4",
+          "title": "转角",
+          "time": "12.50s – 17.50s",
+          "goal": "沿纹样绕过包角或针织肩线，展示图案如何连续转折"
+        },
+        {
+          "act": "Act 5",
+          "title": "样签",
+          "time": "17.50s – 20.00s",
+          "goal": "纹样退至一侧，亚麻白样签落下品名与工艺编号"
+        }
+      ],
+      "music": {
+        "genre": "Organic Minimal / Marimba",
+        "bpm": 96,
+        "energy": "两组木质短音交错，重拍柔和",
+        "prompt": "20-second instrumental in 4/4 at 96 BPM, 8 bars. Interlock muted marimba and thumb piano on alternating eighth notes. Bring in a soft wood knock at bar 2, a rounded bass ostinato at bar 4 and quiet string harmonics at bar 6. Strip back to one dry tap in bar 8. No vocals."
+      },
+      "use_cases": [
+        "针织、提花与织物打样",
+        "编织包袋与皮具工艺",
+        "手工艺品、家居织物与材质展"
+      ],
+      "demo": null,
+      "order_prompt": "请使用 promo-style-library 的 `bottega-craft` 风格，为【产品名称】制作 20 秒 1080p 60fps 宣传片。突出【卖点1】、【卖点2】、【卖点3】，落版【一句话 Slogan】。按 `styles/bottega-craft.json` 的五幕分镜表现翠绿皮条斜向交织，镜头从单个压纹退到完整的 Intrecciato 纹样。用 Google Flow Music 生成 96 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+    },
+    {
+      "id": "lululemon-motion",
+      "name_zh": "轻盈律动运动美学",
+      "name_en": "Lululemon Motion",
+      "category": "luxury-fashion",
+      "category_zh": "奢品与服装高定",
+      "tagline": "柔雾燕麦白映出面料曲线，红色细线跟随呼吸伸展回弹",
+      "tone": "轻盈、贴身，节奏从舒展过渡到连续步频",
+      "mode": "light",
+      "palette": [
+        {
+          "role": "柔雾燕麦白",
+          "name": "Oat Mist",
+          "hex": "#F6F2EB"
+        },
+        {
+          "role": "活力红",
+          "name": "Active Red",
+          "hex": "#D31334"
+        },
+        {
+          "role": "肌肤暖粉",
+          "name": "Blush",
+          "hex": "#EEC8BD"
+        },
+        {
+          "role": "面料暗面",
+          "name": "Clay Rose",
+          "hex": "#B77770"
+        },
+        {
+          "role": "文字炭灰",
+          "name": "Graphite",
+          "hex": "#312D2C"
+        },
+        {
+          "role": "柔光",
+          "name": "Shell",
+          "hex": "#FFFCF8"
+        }
+      ],
+      "typography": {
+        "display": "Avenir Next / Arial Medium",
+        "body": "PingFang SC / Helvetica Neue Regular",
+        "mono": "Menlo Light 标记动作拍数",
+        "hierarchy": "圆润小写标题偏左，动词沿动作方向留出一半画幅"
+      },
+      "motion": {
+        "easing_primary": "cubic-bezier(0.22, 1.18, 0.36, 1)",
+        "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "duration_range": "0.55s – 0.72s",
+        "stagger": "65ms – 90ms",
+        "signature_moves": [
+          "流线沿脊背延伸",
+          "面料轻拉至 104% 后回弹",
+          "落脚时跟拍镜头缓慢降速"
+        ],
+        "anti_jank_rules": [
+          "仅弹性缩放面料层，人物保持原比例",
+          "曲线合并为静态矢量组，不逐帧计算控制点",
+          "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+        ]
+      },
+      "storyboard": [
+        {
+          "act": "Act 1",
+          "title": "吸气",
+          "time": "0.00s – 4.44s",
+          "goal": "从燕麦白织物的起伏切到肩胛抬起，浮现一个动词"
+        },
+        {
+          "act": "Act 2",
+          "title": "延伸",
+          "time": "4.44s – 8.89s",
+          "goal": "侧拍手臂舒展，红线贴合袖口并向画外延长"
+        },
+        {
+          "act": "Act 3",
+          "title": "转体",
+          "time": "8.89s – 13.33s",
+          "goal": "腰侧接缝成为转场轴，近景交代布料贴肤与伸缩"
+        },
+        {
+          "act": "Act 4",
+          "title": "迈步",
+          "time": "13.33s – 17.78s",
+          "goal": "连续两个落脚重拍匹配室内瑜伽垫与户外跑道"
+        },
+        {
+          "act": "Act 5",
+          "title": "呼气",
+          "time": "17.78s – 20.00s",
+          "goal": "曲线收回成短下划线，产品名与试穿入口安静落下"
+        }
+      ],
+      "music": {
+        "genre": "Airy Electronica / Soft Breaks",
+        "bpm": 108,
+        "energy": "由长气息过渡到轻快步频，收尾留白",
+        "prompt": "20-second instrumental in 4/4 at 108 BPM, 9 bars. Let an airy synth swell over two bars. Add soft heel taps in bar 3 and elastic sub bass in bar 5. Open into a brushed breakbeat for bars 7–8, then release into a clean pad in bar 9. No vocals."
+      },
+      "use_cases": [
+        "瑜伽服、跑步与普拉提系列",
+        "亲肤弹力面料与无缝内衣",
+        "运动生活方式短片"
+      ],
+      "demo": null,
+      "order_prompt": "请使用 promo-style-library 的 `lululemon-motion` 风格，为【产品名称】制作 20 秒 1080p 60fps 宣传片。突出【卖点1】、【卖点2】、【卖点3】，落版【一句话 Slogan】。按 `styles/lululemon-motion.json` 的五幕分镜表现柔雾燕麦白映出面料曲线，红色细线跟随呼吸伸展回弹。用 Google Flow Music 生成 108 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+    },
+    {
+      "id": "uniqlo-lifewear",
+      "name_zh": "极简功能服适人生",
+      "name_en": "UNIQLO LifeWear",
+      "category": "luxury-fashion",
+      "category_zh": "奢品与服装高定",
+      "tagline": "瑞士网格承托超大功能标语，红白模块随节拍逐格翻页",
+      "tone": "清晰、明快，以通勤和日常穿搭展示功能",
+      "mode": "light",
+      "palette": [
+        {
+          "role": "品牌红",
+          "name": "LifeWear Red",
+          "hex": "#E60012"
+        },
+        {
+          "role": "纯白",
+          "name": "Pure White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "role": "标题黑",
+          "name": "Type Black",
+          "hex": "#161616"
+        },
+        {
+          "role": "浅灰模块",
+          "name": "Cloud",
+          "hex": "#F1F1EF"
+        },
+        {
+          "role": "网格灰",
+          "name": "Grid",
+          "hex": "#DADAD8"
+        },
+        {
+          "role": "次级文字",
+          "name": "Slate",
+          "hex": "#555555"
+        }
+      ],
+      "typography": {
+        "display": "Helvetica Neue / Arial Bold，中文 PingFang SC Semibold",
+        "body": "Helvetica Neue / PingFang SC Regular",
+        "mono": "Menlo Medium 标注款号与尺码",
+        "hierarchy": "十二列瑞士网格，功能短句占八列，材质样本占四列"
+      },
+      "motion": {
+        "easing_primary": "cubic-bezier(0.2, 0.75, 0.25, 1)",
+        "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "duration_range": "0.35s – 0.50s",
+        "stagger": "50ms – 75ms",
+        "signature_moves": [
+          "红白方块沿共享边翻页",
+          "大字在固定格内上推",
+          "同机位换色展示一衣多搭"
+        ],
+        "anti_jank_rules": [
+          "预设网格尺寸并固定翻页轴心",
+          "翻页仅旋转色块，文字单独淡入以免镜像",
+          "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+        ]
+      },
+      "storyboard": [
+        {
+          "act": "Act 1",
+          "title": "一句话",
+          "time": "0.00s – 4.00s",
+          "goal": "白底上打出一个功能词，红块沿左侧基线落位"
+        },
+        {
+          "act": "Act 2",
+          "title": "拆面料",
+          "time": "4.00s – 8.00s",
+          "goal": "左右分格同步展示纤维近景与成衣，标注已确认的材质"
+        },
+        {
+          "act": "Act 3",
+          "title": "进日常",
+          "time": "8.00s – 12.00s",
+          "goal": "红块翻开，通勤者从街角走进办公室"
+        },
+        {
+          "act": "Act 4",
+          "title": "换配色",
+          "time": "12.00s – 16.00s",
+          "goal": "人物姿势固定，每两拍替换一组搭配，末拍汇成四格"
+        },
+        {
+          "act": "Act 5",
+          "title": "选款",
+          "time": "16.00s – 20.00s",
+          "goal": "网格合回白底，左侧留款名，右下红块提示查看系列"
+        }
+      ],
+      "music": {
+        "genre": "Minimal Pop / Percussive Keys",
+        "bpm": 120,
+        "energy": "每两小节换一个信息点，收尾干净",
+        "prompt": "20-second instrumental in 4/4 at 120 BPM, 10 bars. Use a crisp rim click and a bright two-note electric piano hook. Add a dry kick in bar 3, clean muted guitar in bar 5 and alternating claps in bar 7. Repeat the opening hook in bars 9–10 with a hard stop. No vocals."
+      },
+      "use_cases": [
+        "基础款与功能服装上新",
+        "通勤穿搭、面料科技说明",
+        "多色 SKU 与电商系列页"
+      ],
+      "demo": null,
+      "order_prompt": "请使用 promo-style-library 的 `uniqlo-lifewear` 风格，为【产品名称】制作 20 秒 1080p 60fps 宣传片。突出【卖点1】、【卖点2】、【卖点3】，落版【一句话 Slogan】。按 `styles/uniqlo-lifewear.json` 的五幕分镜表现瑞士网格承托超大功能标语，红白模块随节拍逐格翻页。用 Google Flow Music 生成 120 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+    },
+    {
+      "id": "jacquemus-sunlit",
+      "name_zh": "南法阳光先锋时装",
+      "name_en": "Jacquemus Sunlit",
+      "category": "luxury-fashion",
+      "category_zh": "奢品与服装高定",
+      "tagline": "奶油黄日轮越过陶土拱门，迷你包与巨幅建筑玩转尺度",
+      "tone": "明媚、俏皮，以硬边长影和一点错视制造惊喜",
+      "mode": "light",
+      "palette": [
+        {
+          "role": "地中海暖沙",
+          "name": "Warm Sand",
+          "hex": "#EED1A2"
+        },
+        {
+          "role": "陶土",
+          "name": "Terracotta",
+          "hex": "#C45C39"
+        },
+        {
+          "role": "奶油黄",
+          "name": "Butter Sun",
+          "hex": "#FFE994"
+        },
+        {
+          "role": "灰泥白",
+          "name": "Limewash",
+          "hex": "#FFF2D7"
+        },
+        {
+          "role": "赭石暗面",
+          "name": "Oxide",
+          "hex": "#873F2A"
+        },
+        {
+          "role": "晴空蓝",
+          "name": "Riviera Sky",
+          "hex": "#9AC9D9"
+        }
+      ],
+      "typography": {
+        "display": "Futura / Avenir Next Demi Bold 大写",
+        "body": "Avenir Next / PingFang SC Regular",
+        "mono": "Menlo Light 标记场次",
+        "hierarchy": "标题贴齐墙面水平线，日轮与单品分置画面对角"
+      },
+      "motion": {
+        "easing_primary": "cubic-bezier(0.18, 0.9, 0.32, 1)",
+        "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "duration_range": "0.55s – 0.70s",
+        "stagger": "80ms – 110ms",
+        "signature_moves": [
+          "日轮从拱顶后缓慢升起",
+          "硬边投影沿墙面斜移",
+          "单品在弱拍短跳并于重拍落定"
+        ],
+        "anti_jank_rules": [
+          "拱门和长影预绘成独立几何面",
+          "仅平移日轮与硬影，禁用动态投影和实时光照",
+          "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+        ]
+      },
+      "storyboard": [
+        {
+          "act": "Act 1",
+          "title": "正午",
+          "time": "0.00s – 4.00s",
+          "goal": "一轮奶油黄太阳从陶土墙后升起，地面只留一条斜影"
+        },
+        {
+          "act": "Act 2",
+          "title": "路过",
+          "time": "4.00s – 8.00s",
+          "goal": "模特穿过拱门，手袋的颜色先于人物进入阳光"
+        },
+        {
+          "act": "Act 3",
+          "title": "错视",
+          "time": "8.00s – 12.00s",
+          "goal": "切到相同拱门构图，让巨型手袋占满门洞"
+        },
+        {
+          "act": "Act 4",
+          "title": "玩笑",
+          "time": "12.00s – 16.00s",
+          "goal": "弱拍切回真实比例，小包轻跳落在暖沙台阶上"
+        },
+        {
+          "act": "Act 5",
+          "title": "明信片",
+          "time": "16.00s – 20.00s",
+          "goal": "墙影滑向右下角，在留白处印上系列名与目的地"
+        }
+      ],
+      "music": {
+        "genre": "Sunlit Disco / Nylon Guitar",
+        "bpm": 120,
+        "energy": "松弛切分与意外停拍交替",
+        "prompt": "20-second instrumental in 4/4 at 120 BPM, 10 bars. Play syncopated nylon guitar over a sandy shaker. Bring in a strolling bass at bar 3. Drop the groove for one beat at bar 5, answer with cheeky pizzicato in bars 7–8 and close with a bright guitar chord over the final two bars. No vocals."
+      },
+      "use_cases": [
+        "度假系列与夏季时装",
+        "迷你包、草帽与太阳镜",
+        "建筑外景、快闪橱窗与创意短片"
+      ],
+      "demo": null,
+      "order_prompt": "请使用 promo-style-library 的 `jacquemus-sunlit` 风格，为【产品名称】制作 20 秒 1080p 60fps 宣传片。突出【卖点1】、【卖点2】、【卖点3】，落版【一句话 Slogan】。按 `styles/jacquemus-sunlit.json` 的五幕分镜表现奶油黄日轮越过陶土拱门，迷你包与巨幅建筑玩转尺度。用 Google Flow Music 生成 120 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
     }
   ]
 };

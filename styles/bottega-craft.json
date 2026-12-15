@@ -1,0 +1,109 @@
+{
+  "id": "bottega-craft",
+  "name_zh": "BV 静奢编织工艺",
+  "name_en": "Bottega Veneta Craft",
+  "category": "luxury-fashion",
+  "category_zh": "奢品与服装高定",
+  "tagline": "翠绿皮条斜向交织，镜头从单个压纹退到完整的 Intrecciato 纹样",
+  "tone": "安静、厚实，靠编织密度与侧光传达触感",
+  "mode": "dark",
+  "palette": [
+    {
+      "role": "标志翠绿",
+      "name": "Parakeet Green",
+      "hex": "#006B3C"
+    },
+    {
+      "role": "深缝",
+      "name": "Pine Shadow",
+      "hex": "#00331F"
+    },
+    {
+      "role": "皮面高光",
+      "name": "Leaf Glaze",
+      "hex": "#229061"
+    },
+    {
+      "role": "织带暗面",
+      "name": "Forest",
+      "hex": "#004F30"
+    },
+    {
+      "role": "标签底",
+      "name": "Unbleached Linen",
+      "hex": "#F3EEDF"
+    },
+    {
+      "role": "墨绿字",
+      "name": "Green Ink",
+      "hex": "#112D23"
+    }
+  ],
+  "typography": {
+    "display": "Optima / Helvetica Neue Regular",
+    "body": "PingFang SC / Arial Regular",
+    "mono": "Menlo 标注经纬密度与样号",
+    "hierarchy": "左下角只排一行小号品名，主画面留给经纬交点"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.60s – 0.75s",
+    "stagger": "90ms – 110ms",
+    "signature_moves": [
+      "两束皮条沿正负 45 度合拢",
+      "高光缓慢横过交点",
+      "从微距纹样匹配切到整件轮廓"
+    ],
+    "anti_jank_rules": [
+      "以一个可平铺的 SVG 单元表现上下穿插",
+      "整片织物统一移动，避免逐格生成动画层",
+      "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "单元",
+      "time": "0.00s – 2.50s",
+      "goal": "一条翠绿皮带横穿暗场，边缘露出细小切面"
+    },
+    {
+      "act": "Act 2",
+      "title": "交错",
+      "time": "2.50s – 7.50s",
+      "goal": "第二组斜带插入，停在一上一下两个交点"
+    },
+    {
+      "act": "Act 3",
+      "title": "重复",
+      "time": "7.50s – 12.50s",
+      "goal": "后拉至满幅编织面，斜光显出压边与厚度"
+    },
+    {
+      "act": "Act 4",
+      "title": "转角",
+      "time": "12.50s – 17.50s",
+      "goal": "沿纹样绕过包角或针织肩线，展示图案如何连续转折"
+    },
+    {
+      "act": "Act 5",
+      "title": "样签",
+      "time": "17.50s – 20.00s",
+      "goal": "纹样退至一侧，亚麻白样签落下品名与工艺编号"
+    }
+  ],
+  "music": {
+    "genre": "Organic Minimal / Marimba",
+    "bpm": 96,
+    "energy": "两组木质短音交错，重拍柔和",
+    "prompt": "20-second instrumental in 4/4 at 96 BPM, 8 bars. Interlock muted marimba and thumb piano on alternating eighth notes. Bring in a soft wood knock at bar 2, a rounded bass ostinato at bar 4 and quiet string harmonics at bar 6. Strip back to one dry tap in bar 8. No vocals."
+  },
+  "use_cases": [
+    "针织、提花与织物打样",
+    "编织包袋与皮具工艺",
+    "手工艺品、家居织物与材质展"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `bottega-craft` 风格，为【产品名称】制作 20 秒 1080p 60fps 宣传片。突出【卖点1】、【卖点2】、【卖点3】，落版【一句话 Slogan】。按 `styles/bottega-craft.json` 的五幕分镜表现翠绿皮条斜向交织，镜头从单个压纹退到完整的 Intrecciato 纹样。用 Google Flow Music 生成 96 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+}

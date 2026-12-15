@@ -1,0 +1,109 @@
+{
+  "id": "jacquemus-sunlit",
+  "name_zh": "南法阳光先锋时装",
+  "name_en": "Jacquemus Sunlit",
+  "category": "luxury-fashion",
+  "category_zh": "奢品与服装高定",
+  "tagline": "奶油黄日轮越过陶土拱门，迷你包与巨幅建筑玩转尺度",
+  "tone": "明媚、俏皮，以硬边长影和一点错视制造惊喜",
+  "mode": "light",
+  "palette": [
+    {
+      "role": "地中海暖沙",
+      "name": "Warm Sand",
+      "hex": "#EED1A2"
+    },
+    {
+      "role": "陶土",
+      "name": "Terracotta",
+      "hex": "#C45C39"
+    },
+    {
+      "role": "奶油黄",
+      "name": "Butter Sun",
+      "hex": "#FFE994"
+    },
+    {
+      "role": "灰泥白",
+      "name": "Limewash",
+      "hex": "#FFF2D7"
+    },
+    {
+      "role": "赭石暗面",
+      "name": "Oxide",
+      "hex": "#873F2A"
+    },
+    {
+      "role": "晴空蓝",
+      "name": "Riviera Sky",
+      "hex": "#9AC9D9"
+    }
+  ],
+  "typography": {
+    "display": "Futura / Avenir Next Demi Bold 大写",
+    "body": "Avenir Next / PingFang SC Regular",
+    "mono": "Menlo Light 标记场次",
+    "hierarchy": "标题贴齐墙面水平线，日轮与单品分置画面对角"
+  },
+  "motion": {
+    "easing_primary": "cubic-bezier(0.18, 0.9, 0.32, 1)",
+    "easing_exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "duration_range": "0.55s – 0.70s",
+    "stagger": "80ms – 110ms",
+    "signature_moves": [
+      "日轮从拱顶后缓慢升起",
+      "硬边投影沿墙面斜移",
+      "单品在弱拍短跳并于重拍落定"
+    ],
+    "anti_jank_rules": [
+      "拱门和长影预绘成独立几何面",
+      "仅平移日轮与硬影，禁用动态投影和实时光照",
+      "60fps 下每帧预算 16.67ms，只动画 transform 与 opacity，禁止逐帧布局与实时模糊。"
+    ]
+  },
+  "storyboard": [
+    {
+      "act": "Act 1",
+      "title": "正午",
+      "time": "0.00s – 4.00s",
+      "goal": "一轮奶油黄太阳从陶土墙后升起，地面只留一条斜影"
+    },
+    {
+      "act": "Act 2",
+      "title": "路过",
+      "time": "4.00s – 8.00s",
+      "goal": "模特穿过拱门，手袋的颜色先于人物进入阳光"
+    },
+    {
+      "act": "Act 3",
+      "title": "错视",
+      "time": "8.00s – 12.00s",
+      "goal": "切到相同拱门构图，让巨型手袋占满门洞"
+    },
+    {
+      "act": "Act 4",
+      "title": "玩笑",
+      "time": "12.00s – 16.00s",
+      "goal": "弱拍切回真实比例，小包轻跳落在暖沙台阶上"
+    },
+    {
+      "act": "Act 5",
+      "title": "明信片",
+      "time": "16.00s – 20.00s",
+      "goal": "墙影滑向右下角，在留白处印上系列名与目的地"
+    }
+  ],
+  "music": {
+    "genre": "Sunlit Disco / Nylon Guitar",
+    "bpm": 120,
+    "energy": "松弛切分与意外停拍交替",
+    "prompt": "20-second instrumental in 4/4 at 120 BPM, 10 bars. Play syncopated nylon guitar over a sandy shaker. Bring in a strolling bass at bar 3. Drop the groove for one beat at bar 5, answer with cheeky pizzicato in bars 7–8 and close with a bright guitar chord over the final two bars. No vocals."
+  },
+  "use_cases": [
+    "度假系列与夏季时装",
+    "迷你包、草帽与太阳镜",
+    "建筑外景、快闪橱窗与创意短片"
+  ],
+  "demo": null,
+  "order_prompt": "请使用 promo-style-library 的 `jacquemus-sunlit` 风格，为【产品名称】制作 20 秒 1080p 60fps 宣传片。突出【卖点1】、【卖点2】、【卖点3】，落版【一句话 Slogan】。按 `styles/jacquemus-sunlit.json` 的五幕分镜表现奶油黄日轮越过陶土拱门，迷你包与巨幅建筑玩转尺度。用 Google Flow Music 生成 120 BPM 配乐，按实测重拍剪辑，遵守 HyperFrames 60fps 零卡顿红线。"
+}
