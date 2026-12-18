@@ -1,2446 +1,584 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-asset-base="">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>宣传片风格灵感库 · Promo Style Library</title>
-  <meta name="description" content="v2.1.0 自主导演级多媒材混合制作 Skill 与 26 套大品牌发布会宣传片风格配方：导演蓝图 + 媒材/音频自主决策矩阵 + 真实胶片蒙太奇 + AI 透明分层 + 原生 60fps 排版。" />
-  <style>
-    :root {
-      --bg: #f6f6f3;
-      --surface: #ffffff;
-      --surface-subtle: #f1f0ec;
-      --ink: #161615;
-      --ink-secondary: #5c5c58;
-      --ink-muted: #8b8b85;
-      --border: #e6e5e0;
-      --border-strong: #d3d2cb;
-      --accent: #161615;
-      --accent-ink: #ffffff;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --shadow-card: 0 1px 2px rgba(20, 20, 18, 0.04), 0 8px 24px rgba(20, 20, 18, 0.04);
-      --shadow-card-hover: 0 4px 12px rgba(20, 20, 18, 0.07), 0 18px 40px rgba(20, 20, 18, 0.08);
-      --shadow-drawer: -12px 0 48px rgba(10, 10, 10, 0.16);
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
-      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
-      --font-serif: Georgia, "Songti SC", "Noto Serif SC", "Times New Roman", serif;
-      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: clip;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-      min-height: 100vh;
-      overflow-x: clip;
-    }
-
-    body.drawer-open {
-      overflow: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
-      color: inherit;
-    }
-
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-
-    /* Top Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(246, 246, 243, 0.92);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-inner {
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 15px;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-mark {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      background: var(--ink);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .nav-link {
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-      padding: 7px 12px;
-      border-radius: 999px;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-
-    .nav-link:hover {
-      background: var(--surface-subtle);
-      color: var(--ink);
-    }
-
-    .btn-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      transition: border-color 0.18s ease, transform 0.18s var(--ease-out), background 0.18s ease;
-    }
-
-    .btn-pill:hover {
-      border-color: var(--ink);
-      transform: translateY(-1px);
-    }
-
-    .btn-pill.primary {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #ffffff;
-    }
-
-    .btn-pill.primary:hover {
-      background: #2b2b29;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 52px 0 28px;
-    }
-
-    .hero-grid {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-
-    .hero-copy {
-      max-width: 680px;
-    }
-
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(30px, 4.2vw, 44px);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      color: var(--ink);
-      margin-bottom: 12px;
-    }
-
-    .hero p {
-      font-size: 16px;
-      color: var(--ink-secondary);
-      line-height: 1.65;
-    }
-
-    .hero-meta {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      padding-bottom: 4px;
-    }
-
-    .meta-stat {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .meta-stat strong {
-      font-family: var(--font-display);
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-
-    .meta-stat span {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-    }
-
-    /* Controls Bar */
-    .controls-bar {
-      padding: 16px 0 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .filter-tabs {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .filter-tab {
-      padding: 7px 11px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-    }
-
-    .filter-tab:hover {
-      border-color: var(--border-strong);
-      color: var(--ink);
-    }
-
-    .filter-tab.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #ffffff;
-    }
-
-    .search-box {
-      position: relative;
-      width: 268px;
-      max-width: 100%;
-    }
-
-    .search-box svg {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--ink-muted);
-      pointer-events: none;
-    }
-
-    .search-input {
-      width: 100%;
-      height: 38px;
-      padding: 0 34px 0 36px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 13.5px;
-      font-family: inherit;
-      outline: none;
-      transition: border-color 0.18s ease;
-    }
-
-    .search-input::placeholder {
-      color: var(--ink-muted);
-    }
-
-    .search-input:focus {
-      border-color: var(--ink);
-    }
-
-    .search-clear {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--surface-subtle);
-      color: var(--ink-secondary);
-      font-size: 13px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .search-clear.visible {
-      display: inline-flex;
-    }
-
-    /* Style Gallery Grid */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-      padding-bottom: 64px;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 64px 20px;
-      background: var(--surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-lg);
-      color: var(--ink-secondary);
-    }
-
-    .style-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), border-color 0.2s ease;
-    }
-
-    .style-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-card-hover);
-      border-color: var(--border-strong);
-    }
-
-    .style-card:focus-visible {
-      outline: 2px solid var(--ink);
-      outline-offset: 2px;
-    }
-
-    /* Preview Stage Container */
-    .stage-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-      user-select: none;
-    }
-
-    .demo-pill {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      z-index: 6;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
-      background: rgba(16, 16, 16, 0.82);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .demo-pill-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #4ade80;
-    }
-
-    .card-body {
-      padding: 18px 20px 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 10px;
-    }
-
-    .card-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .card-title-group {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
-      min-width: 0;
-    }
-
-    .card-title {
-      font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 650;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-    }
-
-    .card-en {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      font-weight: 450;
-    }
-
-    .card-cat {
-      font-size: 11.5px;
-      color: var(--ink-secondary);
-      background: var(--surface-subtle);
-      padding: 3px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .card-tagline {
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-      line-height: 1.55;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      flex: 1;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 10px;
-      border-top: 1px solid var(--surface-subtle);
-      gap: 10px;
-    }
-
-    .swatches-mini {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .swatch-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.12);
-      flex-shrink: 0;
-    }
-
-    .card-meta-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
-    .bpm-tag {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--ink-secondary);
-    }
-
-    .inspect-hint {
-      font-weight: 500;
-      color: var(--ink);
-      opacity: 0.72;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-
-    .style-card:hover .inspect-hint {
-      opacity: 1;
-      transform: translateX(2px);
-    }
-
-    /* ======================================================
-       26 BESPOKE LIVE ANIMATED MINI STAGES (GPU transform/opacity only)
-       ====================================================== */
-    .stage {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* 1. apple-keynote */
-    .stage-apple-keynote {
-      background: radial-gradient(circle at 50% 25%, #192231 0%, #050608 55%, #000000 100%);
-      color: #f5f5f7;
-      padding: 18px;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .ak-title {
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      background: linear-gradient(180deg, #ffffff 0%, #9ca3af 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .ak-bento {
-      width: 88%;
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      grid-template-rows: 1fr 1fr;
-      gap: 7px;
-      height: 64%;
-    }
-
-    .ak-tile {
-      background: #111317;
-      border: 1px solid #262a33;
-      border-radius: 10px;
-      padding: 9px 11px;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .ak-tile.span-2 {
-      grid-row: span 2;
-      background: linear-gradient(150deg, #161b24 0%, #0d1015 100%);
-    }
-
-    .ak-sheen {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.14) 50%, transparent 65%);
-      transform: translateX(-120%);
-      animation: akSweep 4.2s var(--ease-out) infinite;
-    }
-
-    @keyframes akSweep {
-      0%, 25% { transform: translateX(-120%); }
-      65%, 100% { transform: translateX(120%); }
-    }
-
-    .ak-chip {
-      align-self: flex-start;
-      font-size: 9.5px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(41, 151, 255, 0.2);
-      color: #60b5ff;
-    }
-
-    .ak-big {
-      font-family: var(--font-display);
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #f5f5f7;
-    }
-
-    .ak-sub {
-      font-size: 10px;
-      color: #86868b;
-    }
-
-    /* 2. nothing-tech */
-    .stage-nothing-tech {
-      background-color: #0b0c0e;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-      background-size: 22px 22px;
-      color: #f4f4f0;
-      padding: 18px;
-    }
-
-    .nt-frame {
-      width: 88%;
-      height: 82%;
-      border: 1px solid #2e3138;
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      background: rgba(11, 12, 14, 0.72);
-    }
-
-    .nt-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: #8c9098;
-      letter-spacing: 0.08em;
-    }
-
-    .nt-red-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #d71921;
-      animation: ntPulse 1.4s ease-in-out infinite;
-    }
-
-    @keyframes ntPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.3; transform: scale(0.8); }
-    }
-
-    .nt-center {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .nt-word {
-      font-family: var(--font-mono);
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: #f4f4f0;
-    }
-
-    .nt-glyph {
-      width: 56px;
-      height: 56px;
-      animation: ntSpin 8s linear infinite;
-    }
-
-    @keyframes ntSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .nt-bars {
-      display: flex;
-      gap: 5px;
-      align-items: center;
-    }
-
-    .nt-bar {
-      height: 4px;
-      border-radius: 2px;
-      background: #f4f4f0;
-      flex: 1;
-      transform-origin: left;
-      animation: ntBar 2.2s ease-in-out infinite;
-    }
-
-    .nt-bar:nth-child(2) { animation-delay: 0.25s; opacity: 0.65; }
-    .nt-bar:nth-child(3) { animation-delay: 0.5s; background: #d71921; }
-
-    @keyframes ntBar {
-      0%, 100% { transform: scaleX(0.35); }
-      50% { transform: scaleX(1); }
-    }
-
-    /* 3. linear-dark */
-    .stage-linear-dark {
-      background: radial-gradient(ellipse at 50% 0%, rgba(94, 106, 210, 0.28) 0%, #08090a 62%);
-      color: #f7f8f8;
-      padding: 18px;
-    }
-
-    .ln-panel {
-      width: 88%;
-      background: #12141a;
-      border: 1px solid #262934;
-      border-radius: 11px;
-      padding: 12px;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .ln-beam {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 55%;
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent, #a5b4fc, #5e6ad2, transparent);
-      animation: lnBeam 3.4s ease-in-out infinite;
-    }
-
-    @keyframes lnBeam {
-      0% { transform: translateX(-80%); opacity: 0; }
-      35%, 65% { opacity: 1; }
-      100% { transform: translateX(220%); opacity: 0; }
-    }
-
-    .ln-cmd {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 9px;
-      border-radius: 7px;
-      background: #191c25;
-      border: 1px solid #2b2f3c;
-      font-size: 11px;
-      color: #c8ccd4;
-    }
-
-    .ln-kbd {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: #262a36;
-      color: #a5b4fc;
-    }
-
-    .ln-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      color: #8a8f98;
-    }
-
-    .ln-row.active {
-      background: rgba(94, 106, 210, 0.16);
-      color: #f7f8f8;
-      animation: lnFloat 3.4s ease-in-out infinite;
-    }
-
-    @keyframes lnFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(2px); }
-    }
-
-    .ln-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #5e6ad2;
-    }
-
-    /* 4. stripe-fluid */
-    .stage-stripe-fluid {
-      background: #ffffff;
-      color: #0a2540;
-      padding: 16px;
-    }
-
-    .sf-ribbon {
-      position: absolute;
-      top: -42%;
-      left: -15%;
-      width: 135%;
-      height: 74%;
-      background: linear-gradient(125deg, #635bff 0%, #00d4ff 48%, #ff6b6b 100%);
-      transform: rotate(-8deg);
-      animation: sfDrift 6s ease-in-out infinite;
-    }
-
-    @keyframes sfDrift {
-      0%, 100% { transform: rotate(-8deg) translate3d(0, 0, 0); }
-      50% { transform: rotate(-6deg) translate3d(12px, 6px, 0); }
-    }
-
-    .sf-card {
-      position: relative;
-      z-index: 2;
-      width: 84%;
-      background: #ffffff;
-      border: 1px solid #e3e8ee;
-      border-radius: 12px;
-      padding: 13px 15px;
-      box-shadow: 0 10px 26px rgba(10, 37, 64, 0.12);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    .sf-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }
-
-    .sf-num {
-      font-family: var(--font-display);
-      font-size: 19px;
-      font-weight: 700;
-      color: #0a2540;
-      letter-spacing: -0.02em;
-    }
-
-    .sf-badge {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      color: #0e8a5f;
-      background: #e3f9ef;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-
-    .sf-line {
-      stroke-dasharray: 220;
-      stroke-dashoffset: 220;
-      animation: sfDraw 3.6s var(--ease-out) infinite;
-    }
-
-    @keyframes sfDraw {
-      0% { stroke-dashoffset: 220; }
-      55%, 85% { stroke-dashoffset: 0; }
-      100% { stroke-dashoffset: 220; }
-    }
-
-    /* 5. vercel-mono */
-    .stage-vercel-mono {
-      background-color: #000000;
-      background-image:
-        linear-gradient(to right, #1b1b1b 1px, transparent 1px),
-        linear-gradient(to bottom, #1b1b1b 1px, transparent 1px);
-      background-size: 26px 26px;
-      color: #ffffff;
-      flex-direction: column;
-      gap: 12px;
-      padding: 18px;
-    }
-
-    .vm-prism {
-      width: 34px;
-      height: 30px;
-      animation: vmScale 3.2s var(--ease-out) infinite;
-    }
-
-    @keyframes vmScale {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.1); }
-    }
-
-    .vm-headline {
-      font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-    }
-
-    .vm-term {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid #2b2b2b;
-      background: #0a0a0a;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: #d4d4d4;
-    }
-
-    .vm-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #50e3c2;
-      animation: ntPulse 1.6s ease-in-out infinite;
-    }
-
-    /* 6. duolingo-launch */
-    .stage-duolingo-launch {
-      background: #ffffff;
-      padding: 16px;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .dl-fan {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 2px;
-    }
-
-    .dl-card {
-      width: 58px;
-      height: 74px;
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      color: #ffffff;
-      font-size: 12px;
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.16);
-    }
-
-    .dl-card.c1 {
-      background: #1cb0f6;
-      transform: rotate(-8deg) translateY(4px);
-    }
-
-    .dl-card.c2 {
-      background: #58cc02;
-      width: 68px;
-      height: 82px;
-      z-index: 2;
-      box-shadow: 0 5px 0 #46a302;
-      animation: dlBounce 2.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
-    }
-
-    .dl-card.c3 {
-      background: #ffc800;
-      color: #5b3c00;
-      transform: rotate(8deg) translateY(4px);
-    }
-
-    @keyframes dlBounce {
-      0%, 100% { transform: translateY(0) scale(1); }
-      45% { transform: translateY(-6px) scale(1.04); }
-    }
-
-    .dl-btn {
-      padding: 6px 20px;
-      border-radius: 11px;
-      background: #58cc02;
-      color: #ffffff;
-      font-size: 11.5px;
-      font-weight: 700;
-      border-bottom: 4px solid #46a302;
-      animation: dlPress 2.6s ease-in-out infinite;
-    }
-
-    @keyframes dlPress {
-      0%, 70%, 100% { transform: translateY(0); }
-      82% { transform: translateY(3px); }
-    }
-
-    .dl-xp {
-      position: absolute;
-      top: 14px;
-      right: 18px;
-      background: #fff4c2;
-      border: 1.5px solid #ffc800;
-      color: #9e6b00;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      animation: dlXp 2.6s ease-in-out infinite;
-    }
-
-    @keyframes dlXp {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-
-    /* 7. notion-editorial */
-    .stage-notion-editorial {
-      background: #fffefc;
-      color: #191919;
-      padding: 18px 22px;
-    }
-
-    .ne-page {
-      width: 90%;
-      background: #f7f6f3;
-      border: 1px solid #e3e2de;
-      border-radius: 10px;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .ne-title {
-      font-family: var(--font-serif);
-      font-size: 18px;
-      font-weight: 700;
-      color: #191919;
-      position: relative;
-      display: inline-block;
-      align-self: flex-start;
-    }
-
-    .ne-hl {
-      position: relative;
-      z-index: 1;
-      padding: 0 3px;
-    }
-
-    .ne-hl::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 2px;
-      height: 9px;
-      background: #fdecc8;
-      z-index: -1;
-      transform-origin: left;
-      animation: neMark 3.6s var(--ease-out) infinite;
-    }
-
-    @keyframes neMark {
-      0%, 15% { transform: scaleX(0); }
-      45%, 85% { transform: scaleX(1); }
-      100% { transform: scaleX(0); }
-    }
-
-    .ne-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .ne-line {
-      height: 6px;
-      border-radius: 3px;
-      background: #dedcd5;
-    }
-
-    .ne-tag {
-      align-self: flex-start;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: #e16259;
-      background: #fbe8e6;
-      padding: 2px 7px;
-      border-radius: 4px;
-    }
-
-    /* 8. figma-playful */
-    .stage-figma-playful {
-      background-color: #f5f5f5;
-      background-image: radial-gradient(#d4d4d4 1px, transparent 1px);
-      background-size: 14px 14px;
-      color: #1e1e1e;
-    }
-
-    .fp-box {
-      position: relative;
-      padding: 14px 22px;
-      background: #ffffff;
-      border: 1.5px solid #0d99ff;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.02em;
-      color: #1e1e1e;
-    }
-
-    .fp-handle {
-      position: absolute;
-      width: 7px;
-      height: 7px;
-      background: #ffffff;
-      border: 1.5px solid #0d99ff;
-    }
-    .fp-handle.tl { top: -4px; left: -4px; }
-    .fp-handle.tr { top: -4px; right: -4px; }
-    .fp-handle.bl { bottom: -4px; left: -4px; }
-    .fp-handle.br { bottom: -4px; right: -4px; }
-
-    .fp-dim {
-      position: absolute;
-      bottom: -20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0d99ff;
-      color: #fff;
-      font-family: var(--font-mono);
-      font-size: 9px;
-      padding: 1px 6px;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-
-    .fp-cursor {
-      position: absolute;
-      display: flex;
-      align-items: flex-start;
-      gap: 2px;
-      pointer-events: none;
-    }
-
-    .fp-cursor.c1 {
-      top: 22%;
-      left: 16%;
-      animation: fpMove1 4.2s ease-in-out infinite;
-    }
-
-    .fp-cursor.c2 {
-      bottom: 18%;
-      right: 16%;
-      animation: fpMove2 4.2s ease-in-out infinite;
-    }
-
-    @keyframes fpMove1 {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(26px, 12px, 0); }
-    }
-
-    @keyframes fpMove2 {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(-24px, -14px, 0); }
-    }
-
-    .fp-name {
-      margin-top: 10px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 9.5px;
-      font-weight: 600;
-      color: #ffffff;
-    }
-
-    /* 9. muji-tactile */
-    .stage-muji-tactile {
-      background: #f4f1ea;
-      color: #2b2927;
-      flex-direction: column;
-      gap: 14px;
-      padding: 24px;
-    }
-
-    .mj-seal {
-      width: 24px;
-      height: 24px;
-      background: #7f0019;
-      border-radius: 2px;
-      animation: mjBreathe 4.5s ease-in-out infinite;
-    }
-
-    @keyframes mjBreathe {
-      0%, 100% { transform: scale(1); opacity: 0.92; }
-      50% { transform: scale(1.06); opacity: 1; }
-    }
-
-    .mj-text {
-      font-size: 14px;
-      font-weight: 400;
-      letter-spacing: 0.24em;
-      color: #2b2927;
-    }
-
-    .mj-thread {
-      width: 56%;
-      height: 1px;
-      background: #b9b0a1;
-      transform-origin: center;
-      animation: mjLine 4.5s ease-in-out infinite;
-    }
-
-    @keyframes mjLine {
-      0%, 100% { transform: scaleX(0.55); opacity: 0.6; }
-      50% { transform: scaleX(1); opacity: 1; }
-    }
-
-    .mj-sub {
-      font-size: 10px;
-      color: #8f8576;
-      letter-spacing: 0.14em;
-    }
-
-    /* 10. aesop-minimal */
-    .stage-aesop-minimal {
-      background: #fffef2;
-      color: #252525;
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      align-items: stretch;
-      justify-items: stretch;
-    }
-
-    .ae-left {
-      padding: 20px 18px 20px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-right: 1px solid #d5cfc2;
-      height: 100%;
-    }
-
-    .ae-folio {
-      font-family: var(--font-serif);
-      font-size: 10px;
-      color: #7d5a3c;
-      letter-spacing: 0.12em;
-    }
-
-    .ae-mask {
-      overflow: hidden;
-    }
-
-    .ae-title {
-      font-family: var(--font-serif);
-      font-size: 20px;
-      font-weight: 400;
-      line-height: 1.25;
-      color: #252525;
-      animation: aeReveal 5s var(--ease-out) infinite;
-    }
-
-    @keyframes aeReveal {
-      0%, 62% { transform: translateY(0); opacity: 1; }
-      74% { transform: translateY(-16%); opacity: 0; }
-      82% { transform: translateY(85%); opacity: 0; }
-      100% { transform: translateY(0); opacity: 1; }
-    }
-
-    .ae-right {
-      background: linear-gradient(180deg, #252525 0%, #4b3828 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      height: 100%;
-    }
-
-    .ae-bottle {
-      width: 38px;
-      height: 62px;
-      border-radius: 6px 6px 3px 3px;
-      background: linear-gradient(135deg, #8b6342 0%, #4a311e 100%);
-      border: 1px solid rgba(255, 254, 242, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ae-label {
-      width: 28px;
-      height: 28px;
-      background: #fffef2;
-      border-radius: 1px;
-    }
-
-    /* 11. airbnb-warm */
-    .stage-airbnb-warm {
-      background: linear-gradient(160deg, #ffffff 0%, #fff4f6 100%);
-      color: #222222;
-      padding: 16px;
-    }
-
-    .ab-stack {
-      position: relative;
-      width: 78%;
-      height: 76%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ab-back {
-      position: absolute;
-      width: 82%;
-      height: 82%;
-      border-radius: 14px;
-      background: #ffe3e8;
-      transform: rotate(-5deg) translate(-8px, 4px);
-    }
-
-    .ab-card {
-      position: relative;
-      width: 86%;
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 12px 14px;
-      border: 1px solid #ececec;
-      box-shadow: 0 10px 24px rgba(34, 34, 34, 0.08);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      animation: abFloat 3.8s ease-in-out infinite;
-    }
-
-    @keyframes abFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-
-    .ab-img {
-      height: 52px;
-      border-radius: 9px;
-      background: linear-gradient(125deg, #ffd1dc 0%, #ff9eb1 55%, #ff385c 100%);
-      position: relative;
-    }
-
-    .ab-heart {
-      position: absolute;
-      top: 7px;
-      right: 8px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #ffffff;
-      color: #ff385c;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      animation: dlBounce 2.8s ease-in-out infinite;
-    }
-
-    .ab-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      font-weight: 600;
-    }
-
-    .ab-rate {
-      font-size: 10.5px;
-      color: #222222;
-    }
-
-    /* 12. nike-kinetic */
-    .stage-nike-kinetic {
-      background: #0a0a0a;
-      color: #ffffff;
-      flex-direction: column;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .nk-strip {
-      width: 140%;
-      background: #ceff00;
-      color: #0a0a0a;
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: 0.14em;
-      text-align: center;
-      padding: 3px 0;
-      transform: rotate(-5deg);
-      animation: nkSlide 3s linear infinite;
-    }
-
-    @keyframes nkSlide {
-      0%, 100% { transform: rotate(-5deg) translateX(-16px); }
-      50% { transform: rotate(-5deg) translateX(16px); }
-    }
-
-    .nk-punch {
-      font-family: var(--font-display);
-      font-size: 32px;
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      animation: nkHit 1.8s cubic-bezier(0.12, 0.98, 0.24, 1) infinite;
-    }
-
-    @keyframes nkHit {
-      0%, 15% { transform: scale(1.16); color: #ceff00; }
-      35%, 80% { transform: scale(1); color: #ffffff; }
-      100% { transform: scale(1.16); color: #ceff00; }
-    }
-
-    .nk-sub {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      color: #8a8a8a;
-    }
-
-    /* Each SVG composition shares a 400 × 250 artboard. */
-    .stage-art {
-      display: block;
-      width: 100%;
-      height: 100%;
-      font-family: "Helvetica Neue", Arial, sans-serif;
-    }
-
-    .atelier-silk { animation: silkDrift 5s ease-in-out infinite alternate; }
-    @keyframes silkDrift {
-      from { transform: translate(-10px, -5px); }
-      to { transform: translate(12px, 6px); }
-    }
-
-    .couture-film { animation: silverPrint 5.7s ease-in-out infinite; }
-    @keyframes silverPrint {
-      0%, 100% { opacity: .68; }
-      40%, 75% { opacity: 1; }
-    }
-
-    .couture-rule {
-      transform-origin: center;
-      animation: goldRule 5.7s ease-in-out infinite;
-    }
-    @keyframes goldRule {
-      0%, 100% { transform: scaleX(.25); }
-      42%, 76% { transform: scaleX(1); }
-    }
-
-    .craft-leather { animation: weaveShift 5s ease-in-out infinite alternate; }
-    @keyframes weaveShift {
-      to { transform: translate(12px, -12px); }
-    }
-
-    .motion-fabric {
-      transform-origin: center;
-      animation: fabricLift 4.44s cubic-bezier(.45, 0, .35, 1) infinite alternate;
-    }
-    .motion-thread { animation: elasticLine 4.44s ease-in-out infinite; }
-    @keyframes fabricLift {
-      to { transform: translateY(-8px) scale(1.04); }
-    }
-    @keyframes elasticLine {
-      44% { transform: translate(12px, -16px); }
-      62% { transform: translate(9px, -11px); }
-    }
-
-    .life-tile {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: pageFlip 4s cubic-bezier(.2, .75, .25, 1) infinite;
-    }
-    .life-tile:nth-child(2) { animation-delay: .1s; }
-    .life-tile:nth-child(3) { animation-delay: .2s; }
-    @keyframes pageFlip {
-      0%, 28%, 74%, 100% { transform: rotateY(0); }
-      40%, 62% { transform: rotateY(90deg); }
-    }
-
-    .riviera-sun { animation: noonRise 6s ease-in-out infinite alternate; }
-    .riviera-bag { animation: bagHop 4s ease-in-out infinite; }
-    @keyframes noonRise {
-      to { transform: translate(10px, -12px); }
-    }
-    @keyframes bagHop {
-      65%, 82%, 92% { transform: translateY(0); }
-      74% { transform: translateY(-13px); }
-      87% { transform: translateY(-3px); }
-    }
-
-    /* Collections with four previews in a balanced two-by-two selection. */
-    @media (min-width: 1081px) {
-      .gallery-grid[data-category="gaming"],
-      .gallery-grid[data-category="cinema-art"] {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f6f3">
+  <script>(()=>{try{const s=localStorage.getItem("luffy-theme");document.documentElement.dataset.theme=s==="dark"?"dark":"light";}catch(_){document.documentElement.dataset.theme="light";}})();</script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Luffy Liu">
+  <title>宣传片风格灵感库 v2.1 · 26 套大品牌发布会动效配方 | Luffy Liu</title>
+  <meta name="description" content="Promo Style Library v2.1.0：26 套大品牌发布会与宣传片风格配方、自主导演蓝图、四层混合制作协议与 HyperFrames 60fps 渲染 Agent Skill，含 4 支实拍成片样片。">
+  <link rel="canonical" href="https://luffyliu.com/promo-style-library/">
+  <link rel="alternate" hreflang="zh-CN" href="https://luffyliu.com/promo-style-library/">
+  <link rel="alternate" hreflang="en" href="https://luffyliu.com/promo-style-library/en/">
+  <link rel="alternate" hreflang="x-default" href="https://luffyliu.com/promo-style-library/">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://luffyliu.com/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://luffyliu.com/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="https://luffyliu.com/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://luffyliu.com/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Luffy Liu">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://luffyliu.com/promo-style-library/">
+  <meta property="og:title" content="宣传片风格灵感库 v2.1 · 26 套大品牌发布会动效配方 | Luffy Liu">
+  <meta property="og:description" content="Promo Style Library v2.1.0：26 套大品牌发布会与宣传片风格配方、自主导演蓝图、四层混合制作协议与 HyperFrames 60fps 渲染 Agent Skill，含 4 支实拍成片样片。">
+  <meta property="og:image" content="https://luffyliu.com/promo-style-library/demos/yunzhi-60s-cinema-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@luffyliux">
+  <meta name="twitter:title" content="宣传片风格灵感库 v2.1 · 26 套大品牌发布会动效配方 | Luffy Liu">
+  <meta name="twitter:description" content="Promo Style Library v2.1.0：26 套大品牌发布会与宣传片风格配方、自主导演蓝图、四层混合制作协议与 HyperFrames 60fps 渲染 Agent Skill。">
+  <meta name="twitter:image" content="https://luffyliu.com/promo-style-library/demos/yunzhi-60s-cinema-poster.jpg">
+  <link rel="stylesheet" href="./assets/promo-site.css?v=2.1.0">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://luffyliu.com/promo-style-library/#page",
+        "url": "https://luffyliu.com/promo-style-library/",
+        "name": "宣传片风格灵感库 v2.1 · 26 套大品牌发布会动效配方 | Luffy Liu",
+        "description": "Promo Style Library v2.1.0：26 套大品牌发布会与宣传片风格配方、自主导演蓝图、四层混合制作协议与 HyperFrames 60fps 渲染 Agent Skill，含 4 支实拍成片样片。",
+        "inLanguage": "zh-CN",
+        "datePublished": "2026-12-15T00:00:00+08:00",
+        "dateModified": "2026-12-18T00:00:00+08:00",
+        "isPartOf": { "@id": "https://luffyliu.com/#website" },
+        "about": { "@id": "https://luffyliu.com/promo-style-library/#app" },
+        "breadcrumb": { "@id": "https://luffyliu.com/promo-style-library/#breadcrumb" },
+        "author": { "@id": "https://luffyliu.com/#person" },
+        "publisher": { "@id": "https://luffyliu.com/#person" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://luffyliu.com/promo-style-library/#app",
+        "name": "Promo Style Library",
+        "alternateName": "宣传片风格灵感库",
+        "url": "https://luffyliu.com/promo-style-library/",
+        "softwareVersion": "2.1.0",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "macOS, Linux, Windows, Web",
+        "inLanguage": "zh-CN",
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "面向 Claude Code、Codex、Cursor 与 Gemini CLI 等 AI Agent 的开源宣传片制作风格库与导演级 Skill：内置 26 套跨行业标杆风格配方、v2.1.0 自主导演蓝图、四层混合 60fps HyperFrames 制作协议与 4 支实拍高清样片。",
+        "screenshot": "https://luffyliu.com/promo-style-library/demos/yunzhi-60s-cinema-poster.jpg",
+        "author": { "@id": "https://luffyliu.com/#person" },
+        "creator": { "@id": "https://luffyliu.com/#person" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://luffyliu.com/promo-style-library/#source",
+        "name": "Promo Style Library",
+        "codeRepository": "https://github.com/CarGod/promo-style-library",
+        "url": "https://luffyliu.com/promo-style-library/",
+        "version": "2.1.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "programmingLanguage": ["HTML", "CSS", "JavaScript", "Python", "JSON"],
+        "author": { "@id": "https://luffyliu.com/#person" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://luffyliu.com/promo-style-library/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首页",
+            "item": "https://luffyliu.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "代表作品",
+            "item": "https://luffyliu.com/#work"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "宣传片风格灵感库",
+            "item": "https://luffyliu.com/promo-style-library/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://luffyliu.com/promo-style-library/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Promo Style Library 与普通一键 AI 视频生成工具有什么核心区别？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "普通黑盒 AI 视频生成难以控制中文字体锐度、App UI 细节与精确音乐节拍；Promo Style Library v2.1.0 基于 HyperFrames 60fps 渲染流水线，把真实胶片视频、AI 绿幕透明分层（chroma-unmix.py）、原生 HTML/CSS/SVG 排版和四档音频母带统一锁在同一份毫秒级 cue-sheet 上，兼顾电影质感与像素级工程可控性。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "仅浏览 26 套风格配方需要安装 HyperFrames 或 FFmpeg 吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不需要。在线可视化画廊与详情抽屉零外部依赖，打开网页即可筛选 8 大行业分类、实时预览 26 套微动效舞台并复制色板、配乐 Prompt 与 Agent 下单口令。仅当需要在本地渲染输出 1080p 60fps MP4 成片时，才需准备 Node.js 22.19+、FFmpeg/FFprobe 与 HyperFrames CLI。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "支持哪些 AI Coding Agent 客户端？如何保持配方为最新版本？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "遵循标准 SKILL.md 规范，可直接接入 Claude Code、Codex、Cursor、Gemini CLI、Antigravity 与 Cindy 等 Agent。通过 npx skills add CarGod/promo-style-library 或 git clone 至 ~/.agents/skills/promo-style-library 即可安装；每次调用前 Agent 按 Step 0 运行 scripts/check-update.mjs 校验远端 version.json 并在干净的官方主分支自动快进更新。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "v2.1.0 的「自主导演蓝图」与「四档音频矩阵」具体解决什么痛点？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Step 1 强制导演蓝图要求 Agent 在写代码和找素材前先输出逐幕媒材与音频决策表，并禁止跨片套壳复用同一转场噱头；Step 2 的四档音频矩阵明确划分全静音、demucs htdemucs_ft 提取纯人声干声加 0.85–1.3s 余弦 S 曲线 Ducking、保留现场氛围并将配乐压低 -14~-15 dB、以及 Google Flow Music 纯器乐原声加 -15 LUFS 双通线性 loudnorm 母带，彻底消灭原片与配乐和声打架或音量陡降。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "用本风格库制作的宣传片能否商用？有哪些素材与版权边界？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Promo Style Library 仓库本体采用 MIT 开源协议，可自由用于个人与商业项目。画廊中出现的品牌名称仅作视觉美学参考，26 个预览舞台均为原创 CSS/SVG 示意；正式商业成片请确保所用的实拍视频片段、角色素材与 Google Flow Music / 第三方配乐均具备合法使用授权。"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://luffyliu.com/#person",
+        "name": "Luffy Liu",
+        "alternateName": ["刘路飞", "劉路飛"],
+        "url": "https://luffyliu.com/",
+        "image": "https://luffyliu.com/assets/luffy-avatar.png",
+        "jobTitle": "Independent Product Builder",
+        "knowsAbout": ["AI Agents", "Prompt Engineering", "Vibe Coding", "AI workflows", "Enterprise AI", "Model Context Protocol (MCP)", "Chrome extension development", "UI Micro-Interactions", "Product decision-making"],
+        "sameAs": ["https://github.com/CarGod", "https://x.com/luffyliux"],
+        "owns": [
+          { "@type": "SoftwareApplication", "@id": "https://luffyliu.com/fanfan-cards/#app", "name": "FanFan Cards", "alternateName": "翻翻词卡", "url": "https://luffyliu.com/fanfan-cards/", "sameAs": ["https://chromewebstore.google.com/detail/ejhmidlnfffkpolnaiflfaojgfbngjba", "https://github.com/CarGod/fanfan-cards"], "author": { "@id": "https://luffyliu.com/#person" } },
+          { "@id": "https://luffyliu.com/product-advisory-council/#skill" },
+          { "@id": "https://luffyliu.com/luffy-video-download-helper/#app" },
+          { "@id": "https://layq.dev/#app" },
+          { "@type": "WebSite", "@id": "https://gptpmt.com/#website", "name": "GPTPMT", "url": "https://gptpmt.com/", "sameAs": ["https://github.com/CarGod/gptpmt"], "author": { "@id": "https://luffyliu.com/#person" } }
+        ],
+        "subjectOf": [
+          { "@type": "SoftwareSourceCode", "name": "LayQ Skill", "codeRepository": "https://github.com/CarGod/layq-skill", "author": { "@id": "https://luffyliu.com/#person" } },
+          { "@type": "SoftwareSourceCode", "name": "Promo Style Library", "codeRepository": "https://github.com/CarGod/promo-style-library", "url": "https://luffyliu.com/promo-style-library/", "author": { "@id": "https://luffyliu.com/#person" } },
+          { "@type": "SoftwareSourceCode", "name": "FanFan Cards", "codeRepository": "https://github.com/CarGod/fanfan-cards", "author": { "@id": "https://luffyliu.com/#person" } },
+          { "@type": "SoftwareSourceCode", "name": "Product Advisory Council", "codeRepository": "https://github.com/CarGod/product-advisory-council", "author": { "@id": "https://luffyliu.com/#person" } },
+          { "@type": "SoftwareSourceCode", "name": "Luffy Video Download Helper", "codeRepository": "https://github.com/CarGod/luffy-video-download-helper", "author": { "@id": "https://luffyliu.com/#person" } }
+        ]
       }
-    }
-
-    .style-card:has(.stage-art) .card-title-group {
-      row-gap: 2px;
-    }
-
-    .star-emblem, .arcade-cup, .arcade-score, .sector-ring {
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .star-emblem { animation: starTurn 8s ease-in-out infinite; }
-    .star-portrait { animation: starReveal 8s ease-in-out infinite; }
-    @keyframes starTurn {
-      0%, 42% { transform: rotate(0); }
-      50%, 92% { transform: rotate(90deg); }
-      100% { transform: rotate(180deg); }
-    }
-    @keyframes starReveal {
-      0%, 40%, 100% { opacity: 1; transform: translateY(0); }
-      50%, 90% { opacity: 0; transform: translateY(9px); }
-    }
-
-    .arcade-cup { animation: cupBounce 1.667s ease-out infinite; }
-    .arcade-score { animation: scorePop 1.667s .12s ease-out infinite; }
-    @keyframes cupBounce {
-      0%, 45%, 100% { transform: translateY(0); }
-      18% { transform: translateY(-10px) rotate(-5deg); }
-      31% { transform: translateY(2px) rotate(3deg); }
-    }
-    @keyframes scorePop {
-      0%, 32%, 100% { transform: scale(1); }
-      10% { transform: scale(.94); }
-      19% { transform: scale(1.07); }
-    }
-
-    .sector-ring { animation: ringStep 7.27s steps(16) infinite; }
-    .sector-data { animation: dataTick 1.82s steps(4) infinite; }
-    .sector-type { animation: typeSlice 5.45s steps(1) infinite; }
-    @keyframes ringStep { to { transform: rotate(90deg); } }
-    @keyframes dataTick { to { transform: translateY(-32px); } }
-    @keyframes typeSlice {
-      0%, 71% { transform: translateX(0); }
-      70.4% { transform: translateX(5px); }
-    }
-
-    .play-wipe {
-      transform: translateX(-470px);
-      animation: playSlide 4.44s cubic-bezier(.22, 1, .36, 1) infinite;
-    }
-    .play-jump { animation: platformHop 2.22s ease-in-out infinite; }
-    .play-jump.second { animation-delay: .34s; }
-    @keyframes playSlide {
-      0%, 62% { transform: translateX(-470px); }
-      84%, 100% { transform: translateX(410px); }
-    }
-    @keyframes platformHop {
-      0%, 50%, 100% { transform: translateY(0); }
-      24% { transform: translateY(-22px); }
-    }
-
-    /* Cinema & Art */
-    .book-stars { animation: starlight 3.3s ease-in-out infinite alternate; }
-    .book-stars.late { animation-delay: -2.1s; }
-    .book-rose {
-      transform-origin: 274px 160px;
-      animation: roseSway 4.8s ease-in-out infinite alternate;
-    }
-    @keyframes starlight {
-      from { opacity: .28; }
-      to { opacity: 1; }
-    }
-    @keyframes roseSway {
-      from { transform: rotate(-3deg); }
-      to { transform: rotate(4deg); }
-    }
-
-    .summer-cloud { animation: cloudDrift 12s ease-in-out infinite alternate; }
-    .summer-light { animation: meadowLight 5.7s ease-in-out infinite alternate; }
-    .summer-grass {
-      transform-origin: bottom;
-      animation: grassSway 2.85s ease-in-out infinite alternate;
-    }
-    @keyframes cloudDrift {
-      from { transform: translateX(-12px); }
-      to { transform: translateX(14px); }
-    }
-    @keyframes meadowLight {
-      from { transform: translateX(-20px); opacity: .24; }
-      to { transform: translateX(32px); opacity: .64; }
-    }
-    @keyframes grassSway { to { transform: skewX(-9deg); } }
-
-    .epic-title, .epic-flare {
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-    .epic-title { animation: epicReveal 7.5s ease-in-out infinite; }
-    .epic-flare { animation: flareBloom 5s ease-in-out infinite alternate; }
-    @keyframes epicReveal {
-      0%, 100% { opacity: .75; transform: scale(.96); }
-      48%, 79% { opacity: 1; transform: scale(1); }
-    }
-    @keyframes flareBloom {
-      from { transform: scaleX(.7); opacity: .82; }
-      to { transform: scaleX(1.12); opacity: 1; }
-    }
-
-    .iso-turn {
-      transform-origin: 0 0;
-      animation: quarterTurn 8.88s cubic-bezier(.65, 0, .35, 1) infinite;
-    }
-    .iso-shadow { animation: towerShade 4.44s ease-in-out infinite alternate; }
-    @keyframes quarterTurn {
-      0%, 18% { transform: rotate(0); }
-      42%, 70% { transform: rotate(90deg); }
-      95%, 100% { transform: rotate(180deg); }
-    }
-    @keyframes towerShade {
-      from { opacity: .26; transform: translateX(-6px); }
-      to { opacity: .54; transform: translateX(4px); }
-    }
-
-    /* ======================================================
-       LIVE SHOWCASE SECTION
-       ====================================================== */
-    .showcase-section {
-      padding: 56px 0 72px;
-      border-top: 1px solid var(--border);
-    }
-
-    .section-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 26px;
-      flex-wrap: wrap;
-    }
-
-    .section-header h2 {
-      font-family: var(--font-display);
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 6px;
-    }
-
-    .section-header p {
-      font-size: 14.5px;
-      color: var(--ink-secondary);
-    }
-
-    .showcase-featured {
-      margin-bottom: 24px;
-    }
-
-    .showcase-featured-card {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .showcase-featured-info {
-      padding: 20px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      background: #141413;
-      color: #ffffff;
-    }
-
-    .showcase-featured-copy {
-      min-width: 0;
-    }
-
-    .featured-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      background: rgba(255, 255, 255, 0.1);
-      color: #e9f5ee;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      margin-bottom: 10px;
-    }
-
-    .showcase-featured-info h3 {
-      font-family: var(--font-display);
-      font-size: 19px;
-      font-weight: 650;
-      letter-spacing: -0.015em;
-      margin-bottom: 5px;
-      color: #ffffff;
-    }
-
-    .showcase-featured-info p {
-      font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.74);
-    }
-
-    .showcase-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      flex-shrink: 0;
-    }
-
-    .showcase-featured-info .btn-pill {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      white-space: nowrap;
-    }
-
-    .showcase-featured-info .btn-pill:hover {
-      background: #ffffff;
-      color: #141413;
-      border-color: #ffffff;
-    }
-
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .showcase-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .video-frame {
-      background: #09090b;
-      aspect-ratio: 16 / 9;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .video-frame video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .showcase-info {
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
-      flex: 1;
-    }
-
-    .showcase-info > div {
-      min-width: 0;
-    }
-
-    .showcase-info .btn-pill {
-      margin-top: auto;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
-    .showcase-info h3 {
-      font-family: var(--font-display);
-      font-size: 15.5px;
-      font-weight: 650;
-      line-height: 1.4;
-      margin-bottom: 4px;
-    }
-
-    .showcase-info p {
-      font-size: 13px;
-      color: var(--ink-secondary);
-    }
-
-    /* ======================================================
-       DETAIL SLIDE-OVER DRAWER
-       ====================================================== */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(15, 15, 14, 0.45);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-
-    .drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 90;
-      width: min(640px, 100vw);
-      background: var(--surface);
-      box-shadow: var(--shadow-drawer);
-      transform: translateX(100%);
-      transition: transform 0.34s var(--ease-out);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .drawer.open {
-      transform: translateX(0);
-    }
-
-    .drawer-top {
-      padding: 18px 24px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .drawer-id {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-      background: var(--surface-subtle);
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-
-    .drawer-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink-secondary);
-      background: var(--surface-subtle);
-      transition: background 0.16s ease, color 0.16s ease;
-    }
-
-    .drawer-close:hover {
-      background: var(--border);
-      color: var(--ink);
-    }
-
-    .drawer-content {
-      flex: 1;
-      overflow-y: auto;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 26px;
-    }
-
-    .drawer-content > * {
-      flex: none;
-      min-width: 0;
-    }
-
-    .drawer-stage {
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      aspect-ratio: 16 / 9;
-    }
-
-    .drawer-video-box {
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #09090b;
-      aspect-ratio: 16 / 9;
-    }
-
-    .drawer-video-box video {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-    }
-
-    .drawer-title-block h2 {
-      font-family: var(--font-display);
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 6px;
-    }
-
-    .drawer-subtitle {
-      font-size: 14.5px;
-      color: var(--ink-secondary);
-      margin-bottom: 10px;
-    }
-
-    .drawer-tone {
-      font-size: 13.5px;
-      color: var(--ink);
-      background: var(--surface-subtle);
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-    }
-
-    .drawer-section h3 {
-      font-family: var(--font-display);
-      font-size: 14.5px;
-      font-weight: 650;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .drawer-hint {
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--ink-muted);
-    }
-
-    /* Palette Grid */
-    .palette-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .swatch-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-align: left;
-      background: var(--surface);
-      transition: border-color 0.16s ease, transform 0.16s ease;
-    }
-
-    .swatch-card:hover {
-      border-color: var(--ink);
-      transform: translateY(-1px);
-    }
-
-    .swatch-chip {
-      width: 34px;
-      height: 34px;
-      border-radius: 7px;
-      border: 1px solid rgba(0, 0, 0, 0.12);
-      flex-shrink: 0;
-    }
-
-    .swatch-info {
-      min-width: 0;
-    }
-
-    .swatch-hex {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink);
-      display: block;
-    }
-
-    .swatch-role {
-      font-size: 11px;
-      color: var(--ink-muted);
-      display: block;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Storyboard List */
-    .storyboard-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .act-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 14px;
-      background: #fafaf8;
-      display: grid;
-      grid-template-columns: 92px 1fr;
-      gap: 12px;
-      align-items: start;
-    }
-
-    .act-time {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--ink-secondary);
-      padding-top: 2px;
-    }
-
-    .act-body strong {
-      font-size: 13.5px;
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .act-body p {
-      font-size: 13px;
-      color: var(--ink-secondary);
-      line-height: 1.5;
-    }
-
-    /* Spec Box */
-    .spec-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .spec-box {
-      background: #fafaf8;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-
-    .spec-label {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    .spec-value {
-      font-size: 12.5px;
-      color: var(--ink);
-      font-family: var(--font-mono);
-      word-break: break-word;
-    }
-
-    .bullet-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .bullet-list li {
-      font-size: 13px;
-      color: var(--ink-secondary);
-      padding-left: 14px;
-      position: relative;
-    }
-
-    .bullet-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--ink-muted);
-    }
-
-    /* Music Prompt Box */
-    .prompt-box {
-      background: #161615;
-      color: #f3f3ef;
-      border-radius: 11px;
-      padding: 14px 16px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      line-height: 1.65;
-      position: relative;
-    }
-
-    .prompt-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .music-pill {
-      font-size: 12px;
-      background: var(--surface-subtle);
-      color: var(--ink);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 500;
-    }
-
-    .copy-mini-btn {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 5px 11px;
-      border-radius: 7px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-    }
-
-    .copy-mini-btn:hover {
-      border-color: var(--ink);
-    }
-
-    /* Order Template Box */
-    .order-box {
-      background: #fafaf8;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px 15px;
-      font-size: 13px;
-      color: var(--ink);
-      line-height: 1.65;
-    }
-
-    /* Drawer Footer */
-    .drawer-footer {
-      padding: 14px 24px;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .btn-order {
-      flex: 1;
-      height: 44px;
-      border-radius: 11px;
-      background: var(--ink);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background 0.18s ease, transform 0.16s ease;
-    }
-
-    .btn-order:hover {
-      background: #2b2b29;
-    }
-
-    .btn-secondary {
-      height: 44px;
-      padding: 0 16px;
-      border-radius: 11px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 13.5px;
-      font-weight: 500;
-      white-space: nowrap;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--ink);
-    }
-
-    /* Footer */
-    .site-footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0 40px;
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 26px;
-      z-index: 120;
-      transform: translate(-50%, 16px);
-      opacity: 0;
-      pointer-events: none;
-      background: #161615;
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 500;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
-      transition: transform 0.24s var(--ease-out), opacity 0.24s ease;
-      max-width: 90vw;
-      text-align: center;
-    }
-
-    .toast.show {
-      transform: translate(-50%, 0);
-      opacity: 1;
-    }
-
-    /* Responsive */
-    @media (max-width: 1199px) {
-      .showcase-featured-info {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-      }
-
-      .showcase-info {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .showcase-info h3 {
-        font-size: 15px;
-        text-wrap: balance;
-      }
-
-      .showcase-info .btn-pill {
-        margin-top: auto;
-      }
-    }
-
-    @media (max-width: 1080px) {
-      .gallery-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 980px) {
-      .showcase-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 760px) {
-      .container {
-        padding: 0 16px;
-      }
-
-      .header-inner {
-        height: 58px;
-        gap: 10px;
-      }
-
-      .brand {
-        font-size: 14px;
-        gap: 8px;
-        white-space: nowrap;
-      }
-
-      .header-actions {
-        gap: 6px;
-      }
-
-      .nav-link {
-        font-size: 12.5px;
-        padding: 6px 8px;
-      }
-
-      .btn-pill {
-        font-size: 12px;
-        padding: 6px 11px;
-        white-space: nowrap;
-      }
-
-      .filter-tab {
-        font-size: 12.5px;
-        padding: 6px 11px;
-      }
-
-      .nav-link.hide-mobile {
-        display: none;
-      }
-
-      .hero {
-        padding: 32px 0 18px;
-      }
-
-      .hero-meta {
-        gap: 18px;
-      }
-
-      .controls-bar {
-        padding: 12px 0 22px;
-      }
-
-      .search-box {
-        width: 100%;
-      }
-
-      .gallery-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        padding-bottom: 44px;
-      }
-
-      .showcase-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .showcase-featured-info {
-        padding: 16px;
-      }
-
-      .showcase-featured-info h3 {
-        font-size: 16.5px;
-      }
-
-      .drawer-content {
-        padding: 18px 16px;
-      }
-
-      .drawer-top,
-      .drawer-footer {
-        padding-left: 16px;
-        padding-right: 16px;
-      }
-
-      .palette-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .spec-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .act-item {
-        grid-template-columns: 1fr;
-        gap: 4px;
-      }
-
-      .drawer-footer {
-        flex-direction: column;
-      }
-
-      .btn-order,
-      .btn-secondary {
-        flex: none;
-        width: 100%;
-      }
-    }
-
-    @media (max-width: 420px) {
-      .hero h1, .card-tagline { text-wrap: balance; }
-      .drawer-id { overflow-wrap: anywhere; }
-    }
-
-    @media (max-width: 370px) {
-      .brand-mark { display: none; }
-      .header-actions { gap: 2px; }
-      .header-actions .nav-link { padding-inline: 3px; }
-      .header-actions .btn-pill { padding-inline: 7px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+    ]
+  }
+  </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-            <path d="M3 2.8L13.5 8L3 13.2V2.8Z" fill="currentColor" />
-          </svg>
-        </span>
-        <span>宣传片风格灵感库</span>
-      </a>
+  <a class="skip-link" href="#main">跳到正文</a>
 
-      <nav class="header-actions" aria-label="主导航">
-        <a class="nav-link hide-mobile" href="#showcase">实拍样片</a>
-        <a class="nav-link" href="https://github.com/CarGod/promo-style-library" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <button class="btn-pill primary" id="copySkillBtn" type="button">安装 Agent Skill</button>
-      </nav>
-    </div>
+  <!-- Top 2px Cinema Amber Optical Scroll Progress Beam -->
+  <div class="scroll-progress-track" aria-hidden="true" data-pagefind-ignore>
+    <div class="scroll-progress-beam"></div>
+  </div>
+
+  <!-- Unified luffyliu.com Floating Optical Glass Capsule Top Banner -->
+  <header class="site-header" data-pagefind-ignore>
+    <a class="wordmark" href="https://luffyliu.com/" aria-label="Luffy Liu 首页">
+      <img class="wordmark-avatar" src="https://luffyliu.com/assets/luffy-avatar.png" width="38" height="38" alt="Luffy Liu">
+      <span>Luffy Liu</span>
+    </a>
+    <nav class="nav content-nav" aria-label="主要内容">
+      <a href="https://luffyliu.com/">首页</a>
+      <a href="https://luffyliu.com/tutorials/">教程</a>
+      <a href="https://luffyliu.com/blog/">博客</a>
+      <a class="nav-cmdk-trigger" href="https://luffyliu.com/blog/search/">
+        <svg class="ui-icon cmdk-trigger-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7.25" cy="7.25" r="4.5"/><path d="m10.5 10.5 2.75 2.75"/></svg>
+        <span>搜索</span>
+        <kbd class="cmdk-keycap" aria-hidden="true">⌘K</kbd>
+      </a>
+      <a class="nav-github" href="https://github.com/CarGod" target="_blank" rel="noreferrer" aria-label="在 GitHub 查看 Luffy Liu" title="在 GitHub 查看 Luffy Liu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 1C5.923 1 1 5.923 1 12c0 4.867 3.149 8.979 7.521 10.436.55.096.756-.233.756-.522 0-.262-.013-1.128-.013-2.049-2.764.509-3.479-.674-3.699-1.292-.124-.317-.66-1.293-1.127-1.554-.385-.207-.936-.715-.014-.729.866-.014 1.485.797 1.691 1.128.99 1.663 2.571 1.196 3.204.907.096-.715.385-1.196.701-1.471-2.448-.275-5.005-1.224-5.005-5.432 0-1.196.426-2.186 1.128-2.956-.111-.275-.496-1.402.11-2.915 0 0 .921-.288 3.024 1.128a10.193 10.193 0 0 1 2.75-.371c.936 0 1.871.123 2.75.371 2.104-1.43 3.025-1.128 3.025-1.128.605 1.513.221 2.64.111 2.915.701.77 1.127 1.747 1.127 2.956 0 4.222-2.571 5.157-5.019 5.432.399.344.743 1.004.743 2.035 0 1.471-.014 2.654-.014 3.025 0 .289.206.632.756.522C19.851 20.979 23 16.854 23 12c0-6.077-4.922-11-11-11Z"/></svg>
+      </a>
+      <div class="language-switch language-switch-six" role="group" aria-label="Language">
+        <a href="/promo-style-library/" data-language="zh-CN" lang="zh-CN" hreflang="zh-CN" aria-current="page" title="简体中文">中</a><span aria-hidden="true">/</span>
+        <a href="https://luffyliu.com/zh-tw/#work" data-language="zh-TW" lang="zh-TW" hreflang="zh-TW" title="繁體中文">繁</a><span aria-hidden="true">/</span>
+        <a href="/promo-style-library/en/" data-language="en" lang="en" hreflang="en" title="English">EN</a><span aria-hidden="true">/</span>
+        <a href="https://luffyliu.com/ja/#work" data-language="ja" lang="ja" hreflang="ja" title="日本語">日</a><span aria-hidden="true">/</span>
+        <a href="https://luffyliu.com/ko/#work" data-language="ko" lang="ko" hreflang="ko" title="한국어">한</a><span aria-hidden="true">/</span>
+        <a href="https://luffyliu.com/es/#work" data-language="es" lang="es" hreflang="es" title="Español">ES</a>
+      </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换暗黑 / 浅色主题" title="切换暗黑 / 浅色主题">
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/><path d="M18 4v3M16.5 5.5h3"/></svg>
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+      </button>
+    </nav>
   </header>
 
-  <main class="container">
+  <nav class="mobile-content-nav" aria-label="主要内容" data-pagefind-ignore>
+    <a href="https://luffyliu.com/tutorials/">教程</a>
+    <a href="https://luffyliu.com/blog/">博客</a>
+    <a href="https://luffyliu.com/blog/search/">搜索</a>
+  </nav>
+
+  <main class="container" id="main">
+    <!-- Hero Section: Integrated Shortcuts, Zero Duplicate Sub-Header -->
     <section class="hero">
       <div class="hero-grid">
         <div class="hero-copy">
-          <h1>大品牌发布会与宣传片风格库</h1>
-          <p>精选 26 套跨行业标杆动效配方，覆盖精准色板、5 幕分镜、配乐 Prompt 与 HyperFrames 60fps 零卡顿规范。点击任意风格即可预览细则并一键复制制作口令。</p>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Promo Style Library · v2.1.0 自主导演级 Agent Skill</span></p>
+          <h1>大品牌发布会与宣传片风格灵感库</h1>
+          <p class="hero-lead">面向 AI Coding Agent 与 HyperFrames 的 60fps 宣传片制作协议：收录 26 套跨行业标杆风格配方、v2.1.0 自主导演蓝图、四层多媒材混合制作栈与四档音频矩阵。点选卡片即可查阅色板、5 幕分镜、配乐 Prompt 并一键复制下单口令。</p>
+          <div class="hero-actions">
+            <button class="btn-pill primary" id="openInstallModalBtn" type="button">
+              <svg class="ui-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5"/><path d="m4.75 7.25 3.25 3.25 3.25-3.25"/><path d="M2.75 12.75h10.5"/></svg>
+              <span>安装 Agent Skill</span>
+            </button>
+            <a class="btn-pill" href="#gallery">
+              <span>26 套风格画廊</span>
+            </a>
+            <a class="btn-pill" href="#showcase">
+              <svg class="ui-icon" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M4.2 3.2 12.6 8l-8.4 4.8V3.2Z"/></svg>
+              <span>实拍样片</span>
+            </a>
+            <a class="btn-pill" href="https://github.com/CarGod/promo-style-library" target="_blank" rel="noopener noreferrer">
+              <span>GitHub 仓库</span>
+              <svg class="ui-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5"/><path d="M5.75 4.5h5.75v5.75"/></svg>
+            </a>
+          </div>
         </div>
-        <div class="hero-meta" aria-label="风格库统计">
+        <div class="hero-meta" aria-label="风格库核心规格">
           <div class="meta-stat">
             <strong>26</strong>
             <span>标杆风格配方</span>
           </div>
           <div class="meta-stat">
+            <strong>8</strong>
+            <span>覆盖行业大类</span>
+          </div>
+          <div class="meta-stat">
             <strong>60fps</strong>
-            <span>GPU 丝滑红线</span>
+            <span>GPU 渲染红线</span>
           </div>
           <div class="meta-stat">
             <strong>4</strong>
-            <span>实拍高清样片</span>
+            <span>实拍高清成片</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="controls-bar" aria-label="筛选与搜索">
-      <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="按行业分类筛选"></div>
-      <div class="search-box">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <path d="m21 21-4.3-4.3"></path>
-        </svg>
-        <input class="search-input" id="searchInput" type="search" placeholder="搜索风格、行业、调性或 BPM..." aria-label="搜索风格" />
-        <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索">×</button>
+    <!-- 26-Style Interactive Visual Gallery -->
+    <section class="gallery-section" id="gallery" aria-label="26 套风格卡片画廊">
+      <div class="controls-bar" aria-label="筛选与搜索">
+        <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="按行业分类筛选"></div>
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input class="search-input" id="searchInput" type="search" placeholder="搜索风格、行业、调性或 BPM..." aria-label="搜索风格">
+          <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索">×</button>
+        </div>
       </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
     </section>
 
-    <section class="gallery-grid" id="galleryGrid" aria-label="风格卡片画廊"></section>
-
-    <section class="showcase-section" id="showcase" aria-label="实拍成片样片">
+    <!-- Live Rendered MP4 Showcase -->
+    <section class="landing-section" id="showcase" aria-label="实拍成片样片">
       <div class="section-header">
-        <div>
-          <h2>实拍成片样片</h2>
-          <p>顶部为 v2.0.0 旗舰代表作《云织 60 秒电影院级大片》（真实胶片蒙太奇 + AI 透明分层 + 原生排版 + Lyria 3.5 &amp; 物理音效），下方三支 1080p 60fps 样片同步覆盖原生向量与透明分层工艺，均可直接播放验看。</p>
-        </div>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Live Rendered Showcase · 1080p 60fps</span></p>
+        <h2>实拍成片样片</h2>
+        <p>顶部为 v2.0.0 旗舰代表作《云织 60 秒电影院级品牌大片》（历史胶片蒙太奇、AI 绿幕透明分层、原生 60fps 排版与 Google Flow Music 物理音效同轴驱动），下方三支 1080p 60fps 样片同步覆盖原生向量与透明分层工艺，均可直接播放验看。</p>
       </div>
       <div class="showcase-featured" id="showcaseFeatured"></div>
       <div class="showcase-grid" id="showcaseGrid"></div>
     </section>
+
+    <!-- Core Architecture: v2.1.0 Autonomous Creative Director & 4-Layer Hybrid Stack -->
+    <section class="landing-section" id="architecture" aria-label="v2.1.0 自主导演级四层混合架构">
+      <div class="section-header">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Core Architecture · v2.1.0 Autonomous Creative Director</span></p>
+        <h2>v2.1.0 自主导演级四层混合架构</h2>
+        <p>让 AI Agent 在写下第一行代码或下载任何素材之前，先像电影导演一样完成顶层叙事规划与媒材/音频分层决策，把真实影像张力、AI 美术分层与原生 DOM 排版精度锁在同一条 60fps HyperFrames 毫秒级 cue-sheet 上。</p>
+      </div>
+
+      <div class="blueprint-banner">
+        <div class="blueprint-head">
+          <p class="eyebrow" style="margin-bottom:8px;">Step 1 · 强制导演蓝图（Mandatory Blueprint）</p>
+          <h3>开拍前必先输出「逐幕媒材与音频决策表」，严禁跨片套壳复用转场噱头</h3>
+          <p>每一幕的时间范围、情绪目标、画面来源、预处理规范、音频档位与专属转场机制必须在动工前白纸黑字锁死。不同题材必须生长出属于自身的转场语言，而不是机械套用同一套模板。</p>
+        </div>
+        <div class="blueprint-rules">
+          <div class="blueprint-rule">
+            <strong>软件与 AI 工具</strong>
+            <span>机械键盘 Backspace 逐字删字、终端命令扫屏或真实 UI 状态形变。</span>
+          </div>
+          <div class="blueprint-rule">
+            <strong>人物与音乐纪录片</strong>
+            <span>原声 J-Cut 提前 0.6–1.2s 入画，配合 4:3 至 16:9 动态画幅扩张。</span>
+          </div>
+          <div class="blueprint-rule">
+            <strong>运动与肢体工艺</strong>
+            <span>动作 Match Cut 顺势接剪，精准锁死重拍起拍点与瞬时切镜。</span>
+          </div>
+          <div class="blueprint-rule">
+            <strong>高定奢品与硬件</strong>
+            <span>微距材质肌理刮擦、轮廓光影揭幕或镜头从细节退至整机全貌。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-grid">
+        <article class="arch-card">
+          <div class="arch-card-top">
+            <span class="arch-num">Layer 01</span>
+            <span class="arch-tag">Archival &amp; Live &lt;video&gt;</span>
+          </div>
+          <h3>真实胶片 &lt;video&gt; 蒙太奇层</h3>
+          <p>引入授权实拍或历史纪录片素材，通过 ffmpeg 裁除台标水印并统一转码为 1080p 60fps 无声 H.264 源。相邻镜头跨 data-track-index 重叠 0.25s–0.40s 彻底消除黑闪帧，支持 16mm 泛黄默片至银盐黑白再到现代 4K 的跨时代调色递进。</p>
+          <div class="arch-code">ffmpeg -an -r 60 -c:v libx264 -pix_fmt yuv420p -g 30</div>
+        </article>
+
+        <article class="arch-card">
+          <div class="arch-card-top">
+            <span class="arch-num">Layer 02</span>
+            <span class="arch-tag">scripts/chroma-unmix.py</span>
+          </div>
+          <h3>AI 绿幕透明分层与景深视差层</h3>
+          <p>当画面需要手绘水彩、微距织物或高定前景道具时，生成纯 #00FF00 绿幕主体并调用仓库内置的 chroma-unmix.py 执行线性 Color Unmixing 与 3px 边带暖色 Despill，输出零绿边、零白晕的 RGBA 透明 PNG 置于独立 translate3d 视差平面。</p>
+          <div class="arch-code">python3 scripts/chroma-unmix.py input-green.png assets/fg.png --despill-strength 0.8</div>
+        </article>
+
+        <article class="arch-card">
+          <div class="arch-card-top">
+            <span class="arch-num">Layer 03</span>
+            <span class="arch-tag">Native HTML / CSS / SVG</span>
+          </div>
+          <h3>原生 60fps 精密排版与产品 UI 层</h3>
+          <p>所有中英大字标题、字幕、Bento Grid 卖点矩阵、3D 翻卡与 App 工作台均以原生 DOM 与矢量 SVG 渲染，彻底告别 AI 生图字体乱码。严格执行零运动层 backdrop-filter、纯 GPU transform + opacity 与离线完整中英字体红线。</p>
+          <div class="arch-code">GPU-only transform + opacity · 0 animated backdrop-filter · 8% safe margin</div>
+        </article>
+
+        <article class="arch-card">
+          <div class="arch-card-top">
+            <span class="arch-num">Layer 04</span>
+            <span class="arch-tag">Cue-Sheet + -15 LUFS Mastering</span>
+          </div>
+          <h3>四档音频决策与物理音效母带层</h3>
+          <p>所有转场、字幕、原声人声与物理建模 Foley 音效共享同一份毫秒级 cue-sheet，由 hyperframes beats 锁定真实鼓点与重拍，并以双通线性 EBU R128 loudnorm 将整片母带精准锁定至 -15 LUFS（True Peak 不高于 -1.2 dBTP）。</p>
+          <div class="arch-code">hyperframes beats score.wav · EBU R128 two-pass linear loudnorm (-15 LUFS)</div>
+        </article>
+      </div>
+
+      <div class="audio-matrix" aria-label="Step 2 四档音频自主处理决策矩阵">
+        <div class="audio-tier">
+          <span class="audio-tier-id">Tier 01 · 全静音</span>
+          <strong>Strip All Audio</strong>
+          <p>纯视觉空镜、历史机械蒙太奇与微距静物直接 -an 去声，交由统一器乐配乐与物理建模 Foley 驱动。</p>
+        </div>
+        <div class="audio-tier">
+          <span class="audio-tier-id">Tier 02 · 纯净人声干声</span>
+          <strong>demucs htdemucs_ft</strong>
+          <p>访谈与纪录片强制 AI 剥离原片冲突 BGM，叠加 0.85–1.3s 余弦 S 曲线 Ducking，句间不抽搐。</p>
+        </div>
+        <div class="audio-tier">
+          <span class="audio-tier-id">Tier 03 · 原声与现场氛围</span>
+          <strong>Keep Voice + Crowd</strong>
+          <p>演唱会呐喊或关键现场包袱完整保留原声，统一配乐平滑压低 -14 至 -15 dB 让现场情绪穿透。</p>
+        </div>
+        <div class="audio-tier">
+          <span class="audio-tier-id">Tier 04 · 统一原声母带</span>
+          <strong>Flow Music + -15 LUFS</strong>
+          <p>Google Flow Music (Lyria 3.5) 纯器乐递进配乐 + 1.8s 等功率交叉淡变 + 双通线性响度标准化。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Install: 3-Step Guide -->
+    <section class="landing-section" id="install" aria-label="3 步安装与调用指南">
+      <div class="section-header">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Quick Install · Claude Code / Codex / Cursor / Gemini CLI</span></p>
+        <h2>3 步安装与调用指南</h2>
+        <p>遵循标准 Agent Skill 协议，3 分钟即可将 26 套风格配方与 v2.1.0 自主导演大脑接入本机 AI Coding Agent，并衔接 HyperFrames 渲染出 1080p 60fps MP4 成片。</p>
+      </div>
+
+      <div class="install-grid">
+        <article class="install-card">
+          <div class="install-card-head">
+            <span class="install-kicker">01 · 安装风格库 Skill</span>
+            <button class="copy-mini-btn" type="button" data-copy-text="npx skills add CarGod/promo-style-library" data-copy-label="已复制 Skill 安装命令">复制</button>
+          </div>
+          <h3>接入本机 AI Agent</h3>
+          <p>使用 Skills CLI 一键安装至 Claude Code、Codex、Cursor 或 Gemini CLI；也可直接 git clone 到 ~/.agents/skills/promo-style-library。</p>
+          <div class="code-block"><pre>npx skills add CarGod/promo-style-library</pre></div>
+          <div class="code-block-foot">
+            <span class="code-note">或 git clone 至 ~/.agents/skills/promo-style-library</span>
+          </div>
+        </article>
+
+        <article class="install-card">
+          <div class="install-card-head">
+            <span class="install-kicker">02 · 配置 HyperFrames</span>
+            <button class="copy-mini-btn" type="button" data-copy-text="npx skills add heygen-com/hyperframes && npm install -g hyperframes && hyperframes doctor" data-copy-label="已复制 HyperFrames 安装命令">复制</button>
+          </div>
+          <h3>就绪 60fps 渲染管线</h3>
+          <p>准备 Node.js 22.19+、Git 与含 ffprobe 的 FFmpeg，安装 HyperFrames Core Skills 与 CLI，并用 hyperframes doctor 校验渲染依赖。</p>
+          <div class="code-block"><pre>npx skills add heygen-com/hyperframes
+npm install -g hyperframes
+hyperframes doctor</pre></div>
+          <div class="code-block-foot">
+            <span class="code-note">仅浏览画廊配方无需安装渲染依赖</span>
+          </div>
+        </article>
+
+        <article class="install-card">
+          <div class="install-card-head">
+            <span class="install-kicker">03 · 下达导演口令出片</span>
+            <button class="copy-mini-btn" type="button" data-copy-text="请使用 promo-style-library 的 apple-keynote 配方和 HyperFrames，为「FlowNote」制作 20 秒 1080p 60fps 宣传片。先输出 Step 1 导演蓝图与逐幕决策表，按配乐锁拍完成五幕并导出 MP4。" data-copy-label="已复制导演调用示例">复制</button>
+          </div>
+          <h3>锁拍编排与验证导出</h3>
+          <p>在项目目录执行 hyperframes init my-video --skip-skills 后向 Agent 发送口令，随后用 hyperframes check 与 render 输出 60fps MP4。</p>
+          <div class="code-block"><pre>请使用 promo-style-library 的 apple-keynote 配方和 HyperFrames，为「FlowNote」制作 20 秒 1080p 60fps 宣传片，按配乐锁拍完成五幕并导出 MP4。</pre></div>
+          <div class="code-block-foot">
+            <span class="code-note">导出：hyperframes check &amp;&amp; hyperframes render --fps 60 --format mp4</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Comparison Matrix -->
+    <section class="landing-section" id="comparison" aria-label="制作方案横向对比">
+      <div class="section-header">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Comparison Matrix</span></p>
+        <h2>为什么选择 v2.1.0 导演级混合工作流</h2>
+        <p>对比传统纯手工 After Effects 剪辑、单次黑盒 AI 视频生成与 Promo Style Library v2.1.0 在核心工程与审美维度上的真实差异。</p>
+      </div>
+
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">对比维度</th>
+              <th scope="col">传统纯手工 AE 剪辑</th>
+              <th scope="col">单次黑盒 AI 视频生成</th>
+              <th scope="col" class="col-featured">Promo Style Library v2.1.0</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">可控性与分镜精确度</th>
+              <td>逐帧手调精度高，但每次改稿需人工重拉关键帧与表达式</td>
+              <td>单次提示词抽卡式输出，难以指定每幕起止时间与构图边界</td>
+              <td class="col-featured"><strong>Step 1 逐幕决策表 + 共享毫秒级 cue-sheet</strong>，代码化时间轴精准修改单幕不牵连全局</td>
+            </tr>
+            <tr>
+              <th scope="row">中英文字体与 UI 锐度</th>
+              <td>矢量文字清晰，但复刻真实 Web/App 交互界面工作量巨大</td>
+              <td>小字与复杂汉字极易变形、闪烁或出现伪字幻觉，难以展示产品 UI</td>
+              <td class="col-featured"><strong>原生 HTML / CSS / SVG + 离线完整中英字体</strong>，App UI 与大字标题像素级锐利零幻觉</td>
+            </tr>
+            <tr>
+              <th scope="row">节拍与多轨音频对齐</th>
+              <td>依赖人工肉眼看波形打标、手画音频 Ducking 关键帧</td>
+              <td>音画分离或无节拍概念，多段实拍叠配乐容易出现双 BGM 和声打架</td>
+              <td class="col-featured"><strong>hyperframes beats 锁拍 + 四档音频矩阵</strong>（demucs 人声分离、余弦 Ducking、-15 LUFS 双通母带）</td>
+            </tr>
+            <tr>
+              <th scope="row">60fps 渲染稳定性</th>
+              <td>特效叠加后渲染耗时高，插件与工程文件跨机迁移成本大</td>
+              <td>常见 24–30fps 抽帧果冻感，长镜头跨幕风格与物体一致性难保持</td>
+              <td class="col-featured"><strong>强制纯 GPU transform + opacity 与零运动层 blur</strong>，实拍重叠 0.25–0.40s 零黑帧稳出 60fps H.264</td>
+            </tr>
+            <tr>
+              <th scope="row">跨项目复用与迭代成本</th>
+              <td>工程模板与品牌资产强耦合，换题材往往需要推倒重来</td>
+              <td>每次生成不可复现，修改一句文案或一个数字只能整段重抽</td>
+              <td class="col-featured"><strong>MIT 开源 + 26 套结构化 JSON 配方</strong>，改文案即改代码、按题材自动定制专属转场</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="landing-section" id="faq" aria-label="常见问题">
+      <div class="section-header">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Frequently Asked Questions</span></p>
+        <h2>常见问题</h2>
+        <p>关于工作流边界、本地环境依赖、版本更新机制与商业授权的直接说明。</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>
+            <span>Promo Style Library 与普通一键 AI 视频生成工具有什么核心区别？</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+          </summary>
+          <div class="faq-answer">普通黑盒 AI 视频生成难以控制中文字体锐度、App UI 细节与精确音乐节拍；Promo Style Library v2.1.0 基于 HyperFrames 60fps 渲染流水线，把真实胶片视频、AI 绿幕透明分层（<code>scripts/chroma-unmix.py</code>）、原生 HTML/CSS/SVG 排版和四档音频母带统一锁在同一份毫秒级 <code>cue-sheet</code> 上，兼顾电影质感与像素级工程可控性。</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>仅浏览 26 套风格配方需要安装 HyperFrames 或 FFmpeg 吗？</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+          </summary>
+          <div class="faq-answer">不需要。在线可视化画廊与详情抽屉零外部依赖，打开网页即可筛选 8 大行业分类、实时预览 26 套微动效舞台并复制色板、配乐 Prompt 与 Agent 下单口令。仅当需要在本地渲染输出 1080p 60fps MP4 成片时，才需准备 Node.js 22.19+、含 <code>ffprobe</code> 的 FFmpeg 与 HyperFrames CLI。</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>支持哪些 AI Coding Agent 客户端？如何保持配方为最新版本？</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+          </summary>
+          <div class="faq-answer">遵循标准 <code>SKILL.md</code> 规范，可直接接入 Claude Code、Codex、Cursor、Gemini CLI、Antigravity 与 Cindy 等 Agent。通过 <code>npx skills add CarGod/promo-style-library</code> 或 <code>git clone</code> 至 <code>~/.agents/skills/promo-style-library</code> 即可安装；每次调用前 Agent 按 Step 0 运行 <code>node scripts/check-update.mjs</code> 校验远端 <code>version.json</code>，在干净的官方主分支自动快进更新，无常驻后台进程。</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>v2.1.0 的「自主导演蓝图」与「四档音频矩阵」具体解决什么痛点？</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+          </summary>
+          <div class="faq-answer">Step 1 强制导演蓝图要求 Agent 在写代码和找素材前先输出逐幕媒材与音频决策表，并禁止跨片套壳复用同一转场噱头；Step 2 的四档音频矩阵明确划分全静音、<code>demucs htdemucs_ft</code> 提取纯人声干声叠加 0.85–1.3s 余弦 S 曲线 Ducking、保留现场氛围并将配乐压低 -14 至 -15 dB、以及 Google Flow Music 纯器乐原声与 -15 LUFS 双通线性 <code>loudnorm</code> 母带，彻底消灭双 BGM 和声打架与音量台阶感。</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>用本风格库制作的宣传片能否商用？有哪些素材与版权边界？</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+          </summary>
+          <div class="faq-answer">Promo Style Library 仓库本体采用 MIT 开源协议，可自由用于个人与商业项目。画廊中出现的品牌名称仅作审美风格参考，26 个预览舞台均为原创 CSS / SVG 示意；正式发布商业成片前，请确保替换并使用具备合法使用权限的实拍镜头、角色素材以及 Google Flow Music 或其他授权配乐。</div>
+        </details>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>Promo Style Library · MIT Open Source</span>
-      <span>搭配 HyperFrames 与 Google Flow Music 即可快速生成 60fps 节拍锁帧成片</span>
+  <!-- Unified Main-Site Publication Colophon Footer -->
+  <footer class="footer container" data-pagefind-ignore>
+    <div class="footer-brand">
+      <strong class="footer-name">© 2026 Luffy Liu</strong>
+      <p class="footer-bio">Promo Style Library v2.1.0 · MIT Open Source · 搭配 HyperFrames 与 Google Flow Music 打造 60fps 电影级产品宣传片。</p>
     </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a class="footer-back-link" href="https://luffyliu.com/#work">
+        <svg class="ui-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.75 8h-9.5"/><path d="m7.25 4-4 4 4 4"/></svg>
+        <span>全部作品</span>
+      </a>
+      <a href="https://luffyliu.com/">首页</a>
+      <a href="https://luffyliu.com/blog/">博客</a>
+      <a href="https://luffyliu.com/tutorials/">教程</a>
+      <a href="https://github.com/CarGod/promo-style-library" target="_blank" rel="noreferrer">GitHub</a>
+      <a class="footer-email" href="mailto:luffyliux@gmail.com">合作咨询 · luffyliux@gmail.com</a>
+    </nav>
   </footer>
 
   <!-- Detail Slide-Over Drawer -->
@@ -2467,1005 +605,49 @@
     </div>
   </aside>
 
+  <!-- Install Agent Skill Modal -->
+  <div class="modal-backdrop" id="installModalBackdrop" aria-hidden="true">
+    <div class="install-modal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="installModalTitle">安装 Promo Style Library v2.1.0</h2>
+          <p>支持 Claude Code、Codex、Cursor、Gemini CLI、Antigravity 与 Cindy，配套 HyperFrames 60fps 渲染。</p>
+        </div>
+        <button class="drawer-close" id="installModalCloseBtn" type="button" aria-label="关闭安装窗口">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-stack">
+        <div class="modal-cmd-card">
+          <div class="modal-cmd-top">
+            <strong>方式一 · Skills CLI 一键安装（推荐）</strong>
+            <button class="copy-mini-btn" type="button" data-copy-text="npx skills add CarGod/promo-style-library" data-copy-label="已复制 npx skills 安装命令">复制命令</button>
+          </div>
+          <div class="modal-cmd-code">npx skills add CarGod/promo-style-library</div>
+        </div>
+        <div class="modal-cmd-card">
+          <div class="modal-cmd-top">
+            <strong>方式二 · Git Clone 全局安装（支持自动快进检查更新）</strong>
+            <button class="copy-mini-btn" type="button" data-copy-text="git clone https://github.com/CarGod/promo-style-library.git ~/.agents/skills/promo-style-library" data-copy-label="已复制 Git Clone 安装命令">复制命令</button>
+          </div>
+          <div class="modal-cmd-code">git clone https://github.com/CarGod/promo-style-library.git ~/.agents/skills/promo-style-library</div>
+        </div>
+        <div class="modal-cmd-card">
+          <div class="modal-cmd-top">
+            <strong>配套渲染引擎 · HyperFrames Core Skills &amp; CLI</strong>
+            <button class="copy-mini-btn" type="button" data-copy-text="npx skills add heygen-com/hyperframes && npm install -g hyperframes && hyperframes doctor" data-copy-label="已复制 HyperFrames 安装命令">复制命令</button>
+          </div>
+          <div class="modal-cmd-code">npx skills add heygen-com/hyperframes &amp;&amp; npm install -g hyperframes &amp;&amp; hyperframes doctor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./styles/styles-data.js?v=2.1.0"></script>
-  <script>
-    (function () {
-      const state = {
-        data: null,
-        category: "all",
-        query: "",
-        activeStyle: null,
-      };
-
-      const els = {
-        filterTabs: document.getElementById("filterTabs"),
-        searchInput: document.getElementById("searchInput"),
-        searchClear: document.getElementById("searchClear"),
-        galleryGrid: document.getElementById("galleryGrid"),
-        showcaseFeatured: document.getElementById("showcaseFeatured"),
-        showcaseGrid: document.getElementById("showcaseGrid"),
-        drawerBackdrop: document.getElementById("drawerBackdrop"),
-        detailDrawer: document.getElementById("detailDrawer"),
-        drawerStyleId: document.getElementById("drawerStyleId"),
-        drawerContent: document.getElementById("drawerContent"),
-        drawerCloseBtn: document.getElementById("drawerCloseBtn"),
-        copyOrderBtn: document.getElementById("copyOrderBtn"),
-        copyIdBtn: document.getElementById("copyIdBtn"),
-        copySkillBtn: document.getElementById("copySkillBtn"),
-        toast: document.getElementById("toast"),
-      };
-
-      let toastTimer = null;
-      function showToast(msg) {
-        els.toast.textContent = msg;
-        els.toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          els.toast.classList.remove("show");
-        }, 2200);
-      }
-
-      async function copyText(text, successMsg) {
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-          } else {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-          }
-          showToast(successMsg);
-        } catch (_) {
-          showToast("复制失败，请手动选中复制");
-        }
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function stageArt(content) {
-        return `<svg class="stage-art" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${content}</svg>`;
-      }
-
-      // Drawer and card can coexist. Keep SVG paint servers local to each instance.
-      function renderMiniStage(id, scope = "card") {
-        switch (id) {
-          case "apple-keynote":
-            return `
-              <div class="stage stage-apple-keynote">
-                <div class="ak-title">为极致表达而生</div>
-                <div class="ak-bento">
-                  <div class="ak-tile span-2">
-                    <div class="ak-sheen"></div>
-                    <span class="ak-chip">Bento Grid</span>
-                    <div>
-                      <div class="ak-big">60fps</div>
-                      <div class="ak-sub">曜石钛金光学质感</div>
-                    </div>
-                  </div>
-                  <div class="ak-tile">
-                    <div class="ak-big" style="font-size:15px;">Aa</div>
-                    <div class="ak-sub">零噪点排版</div>
-                  </div>
-                  <div class="ak-tile">
-                    <div class="ak-big" style="font-size:14px;color:#2997ff;">PNG 2×</div>
-                    <div class="ak-sub">一键高清直出</div>
-                  </div>
-                </div>
-              </div>`;
-
-          case "nothing-tech":
-            return `
-              <div class="stage stage-nothing-tech">
-                <div class="nt-frame">
-                  <div class="nt-top">
-                    <span>SYS // 01</span>
-                    <span class="nt-red-dot"></span>
-                  </div>
-                  <div class="nt-center">
-                    <div class="nt-word">GLYPH</div>
-                    <svg class="nt-glyph" viewBox="0 0 60 60" fill="none">
-                      <circle cx="30" cy="30" r="22" stroke="#f4f4f0" stroke-width="2.5" stroke-dasharray="6 6"/>
-                      <circle cx="30" cy="30" r="11" stroke="#d71921" stroke-width="2.5" stroke-dasharray="12 8"/>
-                    </svg>
-                  </div>
-                  <div class="nt-bars">
-                    <div class="nt-bar"></div>
-                    <div class="nt-bar"></div>
-                    <div class="nt-bar"></div>
-                  </div>
-                </div>
-              </div>`;
-
-          case "linear-dark":
-            return `
-              <div class="stage stage-linear-dark">
-                <div class="ln-panel">
-                  <div class="ln-beam"></div>
-                  <div class="ln-cmd">
-                    <span>创建发布计划...</span>
-                    <span class="ln-kbd">⌘K</span>
-                  </div>
-                  <div class="ln-row active">
-                    <span class="ln-dot"></span>
-                    <span>自动同步里程碑与变更日志</span>
-                  </div>
-                  <div class="ln-row">
-                    <span class="ln-dot" style="background:#3e4352;"></span>
-                    <span>毫秒级键盘流工作区</span>
-                  </div>
-                </div>
-              </div>`;
-
-          case "stripe-fluid":
-            return `
-              <div class="stage stage-stripe-fluid">
-                <div class="sf-ribbon"></div>
-                <div class="sf-card">
-                  <div class="sf-head">
-                    <span class="sf-num">$128,490</span>
-                    <span class="sf-badge">+34.8%</span>
-                  </div>
-                  <svg width="100%" height="44" viewBox="0 0 220 44" fill="none">
-                    <path class="sf-line" d="M4 38 C 42 36, 56 24, 96 22 C 138 20, 158 10, 216 4" stroke="#635bff" stroke-width="2.6" stroke-linecap="round"/>
-                  </svg>
-                </div>
-              </div>`;
-
-          case "vercel-mono":
-            return `
-              <div class="stage stage-vercel-mono">
-                <svg class="vm-prism" viewBox="0 0 36 32" fill="none">
-                  <path d="M18 2L34 30H2L18 2Z" fill="#ffffff"/>
-                </svg>
-                <div class="vm-headline">Develop. Preview. Ship.</div>
-                <div class="vm-term">
-                  <span class="vm-dot"></span>
-                  <span>Ready · Deployed in 28ms</span>
-                </div>
-              </div>`;
-
-          case "duolingo-launch":
-            return `
-              <div class="stage stage-duolingo-launch">
-                <div class="dl-xp">★ +10 XP</div>
-                <div class="dl-fan">
-                  <div class="dl-card c1"><span>闪耀</span></div>
-                  <div class="dl-card c2"><span>认识!</span></div>
-                  <div class="dl-card c3"><span>雀跃</span></div>
-                </div>
-                <div class="dl-btn">继续连击</div>
-              </div>`;
-
-          case "notion-editorial":
-            return `
-              <div class="stage stage-notion-editorial">
-                <div class="ne-page">
-                  <span class="ne-tag">/workspace</span>
-                  <div class="ne-title">让想法<span class="ne-hl">清晰落笔</span></div>
-                  <div class="ne-lines">
-                    <div class="ne-line" style="width:92%;"></div>
-                    <div class="ne-line" style="width:70%;"></div>
-                  </div>
-                </div>
-              </div>`;
-
-          case "figma-playful":
-            return `
-              <div class="stage stage-figma-playful">
-                <div class="fp-box">
-                  <span class="fp-handle tl"></span>
-                  <span class="fp-handle tr"></span>
-                  <span class="fp-handle bl"></span>
-                  <span class="fp-handle br"></span>
-                  实时共创画布
-                  <span class="fp-dim">1920 × 1080</span>
-                </div>
-                <div class="fp-cursor c1">
-                  <svg width="12" height="14" viewBox="0 0 12 14" fill="none"><path d="M1 1L11 6L6 7.5L4.5 13L1 1Z" fill="#9747FF"/></svg>
-                  <span class="fp-name" style="background:#9747FF;">Alex</span>
-                </div>
-                <div class="fp-cursor c2">
-                  <svg width="12" height="14" viewBox="0 0 12 14" fill="none"><path d="M1 1L11 6L6 7.5L4.5 13L1 1Z" fill="#FF7262"/></svg>
-                  <span class="fp-name" style="background:#FF7262;">Mia</span>
-                </div>
-              </div>`;
-
-          case "muji-tactile":
-            return `
-              <div class="stage stage-muji-tactile">
-                <div class="mj-seal"></div>
-                <div class="mj-text">恰到好处的日常</div>
-                <div class="mj-thread"></div>
-                <div class="mj-sub">RAW LINEN · QUIET CRAFT</div>
-              </div>`;
-
-          case "aesop-minimal":
-            return `
-              <div class="stage stage-aesop-minimal">
-                <div class="ae-left">
-                  <div class="ae-folio">FOLIO IV</div>
-                  <div class="ae-mask">
-                    <div class="ae-title">克制而沉静的<br/>器物叙事</div>
-                  </div>
-                  <div class="ae-folio" style="color:#8b8577;">Botanical &amp; Form</div>
-                </div>
-                <div class="ae-right">
-                  <div class="ae-bottle"><div class="ae-label"></div></div>
-                </div>
-              </div>`;
-
-          case "airbnb-warm":
-            return `
-              <div class="stage stage-airbnb-warm">
-                <div class="ab-stack">
-                  <div class="ab-back"></div>
-                  <div class="ab-card">
-                    <div class="ab-img">
-                      <span class="ab-heart">♥</span>
-                    </div>
-                    <div class="ab-row">
-                      <span>海边木屋晨光</span>
-                      <span class="ab-rate">★ 4.98</span>
-                    </div>
-                  </div>
-                </div>
-              </div>`;
-
-          case "nike-kinetic":
-            return `
-              <div class="stage stage-nike-kinetic">
-                <div class="nk-strip">BREAK LIMITS · MOVE FAST · ZERO HESITATION</div>
-                <div class="nk-punch">JUST SHIP.</div>
-                <div class="nk-sub">136 BPM · HIGH IMPACT</div>
-              </div>`;
-
-          case "hermes-atelier":
-            return stageArt(`
-              <defs>
-                <linearGradient id="silk-${scope}" x2="0" y2="1">
-                  <stop stop-color="#A43D10"/><stop offset=".28" stop-color="#F37021"/>
-                  <stop offset=".52" stop-color="#FFAA60"/><stop offset=".86" stop-color="#F37021"/>
-                  <stop offset="1" stop-color="#A43D10"/>
-                </linearGradient>
-                <path id="ribbon-${scope}" d="M-36 54 C82 122 127 -32 203 13 S312 63 446 -13 M-50 271 C86 141 136 188 207 225 S353 256 453 141"/>
-              </defs>
-              <rect width="400" height="250" fill="#FAF6F0"/>
-              <g class="atelier-silk" fill="none">
-                <use href="#ribbon-${scope}" stroke="url(#silk-${scope})" stroke-width="38"/>
-                <use href="#ribbon-${scope}" stroke="#E7BD86" stroke-width="1.5" stroke-dasharray="5 3"/>
-                <path d="M-35 13 Q43 132 143 12 T421 26 M-22 241 Q109 261 215 196 T429 219" stroke="#F37021" stroke-width="3"/>
-              </g>
-              <g fill="#2C1E16" text-anchor="middle">
-                <text x="200" y="137" font-family="Baskerville, Georgia, serif" font-size="62" font-style="italic">Atelier</text>
-                <text x="202" y="163" font-size="10" letter-spacing="4">CUIR &amp; SOIE</text>
-              </g>`);
-
-          case "chanel-monochrome":
-            return stageArt(`
-              <defs>
-                <linearGradient id="satin-${scope}" x2="1" y2=".4">
-                  <stop stop-color="#0B0B0B"/><stop offset=".5" stop-color="#242424"/><stop offset="1" stop-color="#0B0B0B"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="250" fill="#0B0B0B"/>
-              <g class="couture-film">
-                <path d="M0 0H180L38 250H0ZM400 0H350L219 250H400Z" fill="url(#satin-${scope})"/>
-                <path d="M0 0H75L0 138ZM400 110V250H325Z" fill="#FFFFFF"/>
-                <g text-anchor="middle" fill="#FFFFFF">
-                  <text x="205" y="133" font-size="31" font-weight="500" letter-spacing="10">COUTURE</text>
-                  <text x="202" y="161" font-size="9" letter-spacing="4">PARIS</text>
-                  <circle cx="200" cy="79" r="4"/>
-                </g>
-              </g>
-              <g stroke="#C9A96E" fill="none">
-                <path d="M42 37V213M358 37V213"/>
-                <path class="couture-rule" d="M42 37H358M42 213H358"/>
-              </g>`);
-
-          case "bottega-craft":
-            return stageArt(`
-              <defs>
-                <linearGradient id="leather-${scope}">
-                  <stop stop-color="#00331F"/><stop offset=".12" stop-color="#004F30"/>
-                  <stop offset=".46" stop-color="#229061"/><stop offset=".78" stop-color="#006B3C"/>
-                  <stop offset="1" stop-color="#00331F"/>
-                </linearGradient>
-                <pattern id="weave-${scope}" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                  <g fill="url(#leather-${scope})">
-                    <rect width="64" height="31" rx="2"/>
-                    <rect y="32" width="64" height="31" rx="2"/>
-                    <g transform="translate(64 0) rotate(90)">
-                      <rect width="32" height="31" rx="1"/>
-                      <rect x="32" y="32" width="32" height="31" rx="1"/>
-                    </g>
-                  </g>
-                </pattern>
-              </defs>
-              <rect width="400" height="250" fill="#00331F"/>
-              <rect class="craft-leather" x="-24" y="-24" width="448" height="298" fill="url(#weave-${scope})"/>
-              <rect x="25" y="166" width="171" height="53" fill="#F3EEDF"/>
-              <text x="39" y="199" fill="#112D23" font-family="Optima, Georgia, serif" font-size="21">Intrecciato</text>
-              <text x="166" y="197" font-size="10" fill="#112D23">01</text>`);
-
-          case "lululemon-motion":
-            return stageArt(`
-              <defs>
-                <linearGradient id="stretch-${scope}" x2=".2" y2="1">
-                  <stop stop-color="#FFFCF8"/><stop offset=".54" stop-color="#EEC8BD"/><stop offset="1" stop-color="#B77770"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="250" fill="#F6F2EB"/>
-              <g class="motion-fabric" fill="url(#stretch-${scope})">
-                <path d="M-40 142 C185 310 219 33 441 52 V300 H-40Z"/>
-                <path d="M-40 238 C170 97 302 263 441 83 V300 H-40Z"/>
-                <path d="M-40 252 C167 127 224 345 441 145 V300 H-40Z"/>
-              </g>
-              <path class="motion-thread" d="M-40 156 C170 273 247 14 440 86" stroke="#D31334" stroke-width="3" fill="none"/>
-              <text x="33" y="100" font-size="60" letter-spacing="-3" font-weight="500" fill="#312D2C">breathe<tspan fill="#D31334">.</tspan></text>`);
-
-          case "uniqlo-lifewear":
-            return stageArt(`
-              <rect width="400" height="250" fill="#FFFFFF"/>
-              <path d="M260 0V250M0 180H400" stroke="#DADAD8"/>
-              <g fill="#161616" font-weight="bold" font-size="67" letter-spacing="-4">
-                <text x="24" y="86">Light.</text>
-                <text x="24" y="149">Warm.</text>
-              </g>
-              <text x="28" y="222" font-size="13" letter-spacing="2" font-weight="bold">DAILY LAYERS</text>
-              <path fill="#F1F1EF" d="M260 0H400V180H260Z"/>
-              <path fill="#E60012" d="M260 180H400V250H260Z"/>
-              <g>
-                <path class="life-tile" fill="#E60012" d="M260 0H400V110H260Z"/>
-                <path class="life-tile" fill="#161616" d="M330 110H400V180H330Z"/>
-                <path class="life-tile" fill="#FFFFFF" d="M330 180H400V250H330Z"/>
-              </g>`);
-
-          case "jacquemus-sunlit":
-            return stageArt(`
-              <rect width="400" height="250" fill="#9AC9D9"/>
-              <circle class="riviera-sun" cx="104" cy="102" r="65" fill="#FFE994"/>
-              <path d="M0 125H400V250H0Z" fill="#EED1A2"/>
-              <path d="M180 199V0H400V199H346V108A57 57 0 0 0 232 108V199Z" fill="#C45C39"/>
-              <path d="M232 199V108A57 57 0 0 1 326 65Q251 41 251 122V199Z" fill="#873F2A"/>
-              <path d="M0 199H400V250H0Z" fill="#FFF2D7"/>
-              <path d="M180 199H232L144 250H92ZM346 199H400V250H258Z" fill="#EED1A2"/>
-              <path d="M266 199H313L281 213H234Z" fill="#873F2A"/>
-              <g class="riviera-bag">
-                <path d="M276 169V157A13 13 0 0 1 302 157V169" fill="none" stroke="#873F2A" stroke-width="5"/>
-                <path d="M271 166H307L313 199H265Z" fill="#C45C39"/>
-                <path d="M271 166H307L303 181H275Z" fill="#873F2A"/>
-              </g>
-              <text x="26" y="168" font-size="20" letter-spacing="4" font-weight="bold" fill="#873F2A">SOLEIL</text>`);
-
-          case "hoyoverse-anime":
-            return stageArt(`
-              <defs>
-                <radialGradient id="nebula-${scope}" cx=".72" cy=".48" r=".72">
-                  <stop stop-color="#73C9FA"/><stop offset=".48" stop-color="#20386B"/><stop offset="1" stop-color="#0B1434"/>
-                </radialGradient>
-                <pattern id="stars-${scope}" width="89" height="67" patternUnits="userSpaceOnUse">
-                  <path fill="#FFF7DE" d="M23 11l1 4 3 1-3 1-1 4-1-4-3-1 3-1Z"/>
-                  <circle cx="65" cy="49" r=".9" fill="#E8C574"/>
-                  <circle cx="14" cy="40" r=".6" fill="#73C9FA"/>
-                </pattern>
-              </defs>
-              <rect width="400" height="250" fill="url(#nebula-${scope})"/>
-              <path fill="url(#stars-${scope})" d="M0 0H400V250H0Z M40 47V163H173V47Z" fill-rule="evenodd"/>
-              <path d="M0 196L76 159 138 202 232 140 285 165 362 120 400 141V250H0" fill="#20386B"/>
-              <path d="M0 178L98 211 149 191 240 215 400 155V250H0" fill="#0B1434"/>
-              <g stroke="#E8C574" fill="none">
-                <circle cx="287" cy="122" r="91" stroke-dasharray="1 6"/>
-                <path class="star-emblem" d="M287 23L386 122 287 221 188 122Z M287 32L377 122 287 212 197 122Z"/>
-              </g>
-              <path fill="#FFF7DE" d="M287 60Q292 115 327 122Q292 129 287 184Q282 129 247 122Q282 115 287 60"/>
-              <g class="star-portrait">
-                <path d="M287 43L366 122 287 201 208 122Z" fill="#0B1434"/>
-                <circle cx="287" cy="117" r="48" fill="#E8C574"/>
-                <path fill="#6958A2" d="M264 125Q243 99 268 84Q299 64 312 103Q313 132 344 138L316 141 325 151 288 190 245 151Z"/>
-                <path fill="#FFF7DE" d="M266 103L281 94 299 111 285 134 296 151 264 149 276 134 266 130 266 122 260 120Z"/>
-                <path fill="#0B1434" d="M260 109Q267 72 295 87Q320 92 308 129L286 106 289 119 274 101Z M240 154L275 134 287 149 295 135 332 155 287 201Z"/>
-                <path fill="#E8C574" d="M305 91l3 8 8 3-8 2-3 9-3-9-8-2 8-3Z M287 150l5 9-5 9-5-9Z"/>
-              </g>
-              <g fill="#E8C574" text-anchor="middle">
-                <path d="M101 59l3 12 10 3-10 3-3 12-3-12-10-3 10-3Z"/>
-                <text x="103" y="128" fill="#FFF7DE" font-family="Georgia, serif" font-size="32" letter-spacing="3">ASTRA</text>
-                <text x="103" y="151" font-size="9" letter-spacing="3">CHAPTER 01</text>
-              </g>`);
-
-          case "supercell-arcade":
-            return stageArt(`
-              <rect width="400" height="250" fill="#1161ED"/>
-              <path fill="#44D9FF" d="M0 37L200 129 0 86ZM0 157L200 129 0 206ZM122 0L200 129 73 0ZM286 0L200 129 358 0Z"/>
-              <path fill="#FFDF30" d="M400 0L308 0 189 250H400Z"/>
-              <path fill="#FF922E" d="M400 59L215 135 400 103ZM400 168L215 135 400 219Z"/>
-              <path fill="#FFFFFF" d="M70 45l5 17 16 4-16 5-5 17-5-17-15-5 15-4ZM316 66l4 13 12 3-12 4-4 13-4-13-12-4 12-3Z"/>
-              <g class="arcade-cup" stroke="#102249" stroke-width="6" stroke-linejoin="round">
-                <path fill="none" d="M165 62H133Q133 102 172 101M235 62H267Q267 102 228 101"/>
-                <path fill="#FF922E" d="M193 110H207V129H225V143H175V129H193Z"/>
-                <path fill="#FFDF30" d="M154 45H246L239 86Q231 118 200 118T161 86Z"/>
-                <path fill="#FF922E" stroke="none" d="M200 58L206 73 222 74 210 85 213 101 200 92 187 101 190 85 178 74 194 73Z"/>
-                <path stroke="#FFFFFF" stroke-width="4" d="M166 53H190"/>
-              </g>
-              <g transform="rotate(-5 200 169)" text-anchor="middle" font-size="55" font-weight="1000" font-family="Impact, Arial Black, sans-serif">
-                <g class="arcade-score" stroke="#102249" stroke-width="10" paint-order="stroke" stroke-linejoin="round">
-                  <text x="200" y="196" fill="#102249">COMBO ×3</text>
-                  <text x="200" y="190" fill="#FFFFFF">COMBO ×3</text>
-                </g>
-              </g>`);
-
-          case "cyberpunk-aaa":
-            return stageArt(`
-              <defs>
-                <pattern id="mesh-${scope}" width="25" height="25" patternUnits="userSpaceOnUse">
-                  <path d="M0 25V0H25" fill="none" stroke="#192733" stroke-width="1.5"/>
-                </pattern>
-                <pattern id="ticker-${scope}" width="23" height="32" patternUnits="userSpaceOnUse">
-                  <path d="M0 2H20M0 10H13M0 18H17M0 26H6" stroke="#54E5F8" stroke-width="2"/>
-                </pattern>
-              </defs>
-              <rect width="400" height="250" fill="#090D12"/>
-              <rect width="400" height="250" fill="url(#mesh-${scope})"/>
-              <path fill="#FCEE0A" d="M0 0H183L152 45H0Z"/>
-              <text x="23" y="35" font-family="monospace" font-weight="bold" font-size="11">SYS // ONLINE</text>
-              <rect class="sector-data" x="368" y="-8" width="21" height="314" fill="url(#ticker-${scope})" opacity=".65"/>
-              <path fill="#FCEE0A" d="M256 217H400V250H234Z"/>
-              <g fill="#192733" stroke="#526571">
-                <path d="M225 165V134H243V112H262V84H274V63H282V95H295V130H305V104H319V140H332V165Z"/>
-                <path stroke="#54E5F8" d="M270 104V138M277 88V116M310 115V129M248 124V132"/>
-              </g>
-              <g fill="none" stroke="#FCEE0A">
-                <circle cx="277" cy="125" r="65" stroke-dasharray="4 6.21"/>
-                <circle class="sector-ring" cx="277" cy="125" r="71" stroke-width="4" stroke-dasharray="26 85.53"/>
-                <path d="M277 45V74M277 176V205M197 125H226M328 125H357M267 125H287M277 115V135"/>
-              </g>
-              <g class="sector-type" font-family="Impact, Arial Black, sans-serif" font-weight="900" fill="#FCEE0A" font-size="40">
-                <text x="22" y="118">SECTOR</text><text x="22" y="165" font-size="51">07</text>
-              </g>
-              <text x="25" y="198" font-family="monospace" letter-spacing="2" font-size="10" fill="#DDE9E9">NIGHT DISTRICT</text>`);
-
-          case "nintendo-direct":
-            return stageArt(`
-              <rect width="400" height="250" fill="#FFFFFF"/>
-              <path d="M0 31H118L136 49 118 67H0Z" fill="#E60012"/>
-              <text x="25" y="54" fill="#FFFFFF" font-weight="bold" font-size="15">2 PLAYERS</text>
-              <rect x="28" y="79" width="344" height="134" rx="15" fill="#99DEFF"/>
-              <circle cx="331" cy="111" r="18" fill="#FFD653"/>
-              <path fill="#FFFFFF" d="M38 128Q39 112 54 114Q70 82 91 115Q107 112 109 128ZM239 111Q240 102 250 103Q263 80 274 103Q287 101 289 111Z"/>
-              <path fill="#58BC74" d="M29 186H154V213H43Q28 213 28 198ZM186 166H281V213H186ZM312 151H372V198Q372 213 357 213H312Z"/>
-              <path stroke="#FFFFFF" stroke-width="4" d="M28 186H154M186 166H281M312 151H372"/>
-              <path stroke="#20252B" stroke-width="3" d="M328 149V103"/>
-              <path fill="#E60012" d="M330 103L354 111 330 119Z"/>
-              <g class="play-jump">
-                <rect x="97" y="152" width="34" height="32" rx="11" fill="#E60012"/>
-                <path stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" d="M113 163V169M122 163V169"/>
-              </g>
-              <g class="play-jump second">
-                <rect x="214" y="132" width="34" height="32" rx="11" fill="#FFD653"/>
-                <path stroke="#20252B" stroke-width="4" stroke-linecap="round" d="M230 143V149M239 143V149"/>
-              </g>
-              <text x="365" y="59" text-anchor="end" font-size="29" font-weight="900" letter-spacing="-1" fill="#20252B">CO-OP HOP</text>
-              <g class="play-wipe" fill="#E60012">
-                <path d="M0 0H355L449 125 355 250H0L94 125Z"/>
-                <path fill="#FFFFFF" d="M178 88H203L240 125 203 162H178L215 125Z"/>
-              </g>`);
-
-          case "little-prince-storybook":
-            return stageArt(`
-              <defs>
-                <path id="spark-${scope}" d="M0 -8Q1 -1 6 0Q1 1 0 8Q-1 1 -6 0Q-1 -1 0 -8Z"/>
-                <linearGradient id="night-${scope}" x2="0" y2="1">
-                  <stop stop-color="#1B2845"/><stop offset="1" stop-color="#324D78"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="250" fill="url(#night-${scope})"/>
-              <path d="M-18 128Q110 15 186 53T427 44" fill="none" stroke="#FFF2CF" stroke-dasharray="1 6" opacity=".52"/>
-              <g class="book-stars" fill="#F2C14E">
-                <use href="#spark-${scope}" x="55" y="61"/>
-                <use href="#spark-${scope}" x="216" y="94"/>
-                <use href="#spark-${scope}" x="325" y="50"/>
-                <circle cx="162" cy="36" r="2"/><circle cx="28" cy="178" r="1.5"/>
-                <circle cx="235" cy="129" r="1.7"/><circle cx="344" cy="106" r="1.5"/>
-              </g>
-              <g class="book-stars late" fill="#FFF2CF">
-                <use href="#spark-${scope}" x="361" y="136"/>
-                <use href="#spark-${scope}" x="73" y="170"/>
-                <use href="#spark-${scope}" x="248" y="41"/>
-                <circle cx="187" cy="158" r="1.5"/><circle cx="35" cy="125" r="1.5"/>
-                <circle cx="92" cy="39" r="1.8"/><circle cx="378" cy="65" r="2"/>
-              </g>
-              <path d="M44 261Q233 76 438 220V260Z" fill="#1B2845" stroke="#F2C14E" stroke-width="2"/>
-              <path d="M82 245Q234 104 410 207" fill="none" stroke="#F2C14E" stroke-dasharray="2 5" opacity=".5"/>
-              <g class="book-rose">
-                <path d="M274 160Q266 138 282 113" fill="none" stroke="#9DAF7A" stroke-width="2.5"/>
-                <path fill="#9DAF7A" d="M273 149Q271 132 249 132Q257 151 273 149M274 141Q299 140 304 122Q281 122 274 141"/>
-                <path fill="#D94E4E" d="M280 119Q255 111 260 89L269 93Q279 73 296 89L302 87Q305 114 280 119"/>
-                <path fill="none" stroke="#F2C14E" stroke-width="1.4" d="M262 91Q286 96 287 114M268 94Q274 82 288 91Q296 100 281 101M301 90Q292 93 285 107"/>
-              </g>
-              <text x="66" y="130" font-family="Georgia, serif" font-style="italic" font-size="49" fill="#FFF2CF">B612</text>
-              <path d="M65 141Q114 137 163 142" fill="none" stroke="#F2C14E"/>`);
-
-          case "ghibli-pastoral":
-            return stageArt(`
-              <defs>
-                <linearGradient id="sky-${scope}" x2="0" y2="1">
-                  <stop stop-color="#4A90D9"/><stop offset=".75" stop-color="#D3F2F4"/>
-                </linearGradient>
-                <path id="sprig-${scope}" d="M0 0Q-1 -27 -15 -40Q-6 -25 -6 -12L-21 -25L-7 -4Z"/>
-              </defs>
-              <rect width="400" height="250" fill="url(#sky-${scope})"/>
-              <g class="summer-cloud" fill="#FFFDF7">
-                <path d="M-28 116Q0 96 31 100Q38 78 62 84Q76 56 103 74Q125 67 135 88Q169 83 181 111Z"/>
-                <path d="M117 126Q120 103 158 102Q152 82 177 79Q181 59 202 65Q193 40 221 41Q237 12 265 33Q294 29 293 55Q326 48 329 84Q348 76 357 96Q401 89 436 124Z"/>
-                <path fill="#B5DCEF" d="M123 124Q145 108 168 112Q176 94 193 100Q205 76 225 90Q253 75 272 96Q294 82 322 105Q350 93 372 114L430 124ZM198 69Q215 60 223 71Q238 55 260 64Q247 57 240 46Q232 64 214 53Z"/>
-                <path d="M161 127Q183 107 215 114Q233 93 263 112Q283 107 296 123Z"/>
-              </g>
-              <path d="M0 147L51 122 79 133 131 111 158 118 191 102 234 130 293 115 329 135 376 110 400 116V220H0Z" fill="#609CA2"/>
-              <path d="M0 128Q115 142 201 166Q307 119 400 136V250H0Z" fill="#6BAA75"/>
-              <path d="M0 158Q139 127 222 168Q341 197 400 173V250H0Z" fill="#D4E99A"/>
-              <g fill="#427F83">
-                <path d="M113 161Q116 64 128 157ZM132 158Q139 72 145 159ZM207 159Q215 70 223 159Z"/>
-                <path d="M148 161V132L163 117 202 132V161Z"/>
-              </g>
-              <path d="M146 160V133L161 117 176 132V160ZM178 135H200V160H178Z" fill="#FFFDF7"/>
-              <path fill="#C86649" d="M139 137L160 113H190L208 135H175L160 119 145 137Z"/>
-              <path d="M155 160V144H165V160M183 141H193V151H183Z" fill="#427F83"/>
-              <path fill="#FFFDF7" d="M152 159Q226 166 179 182Q122 199 285 226L205 224Q95 194 167 178Q211 167 152 159"/>
-              <path fill="#6BAA75" d="M0 174Q115 173 213 214Q309 180 400 163V250H0Z"/>
-              <g class="summer-light" fill="#D4E99A">
-                <ellipse cx="63" cy="195" rx="44" ry="4"/><ellipse cx="112" cy="205" rx="18" ry="3"/>
-                <ellipse cx="316" cy="209" rx="62" ry="5"/><ellipse cx="366" cy="189" rx="22" ry="3"/>
-              </g>
-              <path d="M0 208Q123 253 260 226T400 205V250H0Z" fill="#427F83"/>
-              <g class="summer-grass" fill="#427F83">
-                ${Array.from({length: 24}, (_, i) => `<use href="#sprig-${scope}" transform="translate(${i*18} 252) scale(${i%2 ? -.9 : 1} ${.7 + (i%5)*.14})"/>`).join("")}
-              </g>
-              <path d="M48 50q6 -2 9 4q2 -7 9 -7M76 41q4 -1 6 3q2 -5 6 -5M97 55q5 -1 7 3q2 -6 8 -5" fill="none" stroke="#1B2845" stroke-width="1.6"/>`);
-
-          case "hollywood-imax":
-            return stageArt(`
-              <defs>
-                <linearGradient id="metal-${scope}" x2="0" y2="1">
-                  <stop stop-color="#E6EEF3"/><stop offset=".47" stop-color="#D1B57E"/>
-                  <stop offset=".51" stop-color="#FFF4DC"/><stop offset="1" stop-color="#D1B57E"/>
-                </linearGradient>
-                <radialGradient id="ember-${scope}">
-                  <stop stop-color="#FFF4DC"/><stop offset=".17" stop-color="#E07A2F"/>
-                  <stop offset="1" stop-color="#E07A2F" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="summit-${scope}" x2="0" y2="1">
-                  <stop stop-color="#0A1118"/><stop offset=".48" stop-color="#173144"/>
-                  <stop offset=".74" stop-color="#38BDF8"/><stop offset="1" stop-color="#0A1118"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="250" fill="#000000"/>
-              <svg class="scope-window" y="41.318" width="400" height="167.364" overflow="hidden">
-                <rect width="400" height="167.364" fill="url(#summit-${scope})"/>
-                <g class="epic-flare" fill="url(#ember-${scope})">
-                  <ellipse cx="224" cy="113" rx="176" ry="54"/>
-                  <ellipse cx="224" cy="113" rx="176" ry="2"/>
-                </g>
-                <path d="M0 65L28 78 56 76 93 104 109 99 175 122 226 124 252 114 275 117 305 94 327 99 380 58 400 71V167.364H0Z" fill="#173144"/>
-                <path d="M0 88L43 114 89 109 130 135 184 125 220 138 276 119 308 118 359 92 400 103V167.364H0Z" fill="#0A1118"/>
-                <path d="M0 65L28 78 56 76 93 104M305 94L327 99 380 58 400 71" fill="none" stroke="#38BDF8" opacity=".65"/>
-                <g class="epic-title" fill="url(#metal-${scope})" text-anchor="middle" font-family="Georgia, serif">
-                  <text x="205" y="81" font-size="35" letter-spacing="10">HORIZON</text>
-                </g>
-              </svg>`);
-
-          case "monument-valley-iso":
-            return stageArt(`
-              <rect width="400" height="250" fill="#EAC9CF"/>
-              <circle cx="305" cy="67" r="31" fill="#FFF4DD"/>
-              <path class="iso-shadow" d="M66 175L142 145 232 153 296 167 364 207 268 229 158 219Z" fill="#AE8FA7"/>
-              <path fill="#548F96" d="M141 74L176 94V186L141 166Z"/>
-              <path fill="#91CFC4" d="M176 94L211 74V166L176 186Z"/>
-              <path fill="#FFF4DD" d="M141 74L176 54 211 74 176 94Z"/>
-              <path fill="#548F96" d="M185 116V103C185 88 202 78 202 93V106Z"/>
-              <path fill="#ED866B" d="M185 116L202 106 269 145 252 155Z"/>
-              <path fill="#AE8FA7" d="M185 116L252 155V162L185 123Z"/>
-              <path fill="#548F96" d="M228 141L266 163V221L228 199Z"/>
-              <path fill="#91CFC4" d="M266 163L304 141V199L266 221Z"/>
-              <path fill="#FFF4DD" d="M228 141L266 119 304 141 266 163Z"/>
-              <g transform="matrix(1 .57735 -1 .57735 266 141)">
-                <circle r="24" fill="#91CFC4"/>
-                <g class="iso-turn">
-                  <rect x="-33" y="-8" width="66" height="16" rx="2" fill="#ED866B"/>
-                  <circle r="4.5" fill="#FFF4DD"/>
-                </g>
-              </g>
-              <path fill="#91CFC4" d="M96 187L176 94V186L96 232Z"/>
-              <path fill="#548F96" d="M61 167L96 187V232L61 212Z"/>
-              ${Array.from({length: 8}, (_, i) => `
-                <g transform="translate(${61+i*10} ${167-i*11.625})">
-                  <path fill="#548F96" d="M10 -5.8L45 14.2V8.375L10 -11.625Z"/>
-                  <path fill="#FFF4DD" d="M0 0L35 20 45 14.2 10 -5.8Z"/>
-                </g>`).join("")}
-              <path d="M176 72V33" stroke="#548F96" stroke-width="2"/>
-              <path fill="#ED866B" d="M177 33L201 40 177 47Z"/>`);
-
-          default:
-            return `<div class="stage" style="background:#161615;color:#fff;">${escapeHtml(id)}</div>`;
-        }
-      }
-
-      function renderFilters() {
-        els.filterTabs.innerHTML = state.data.categories
-          .map((cat) => {
-            const active = state.category === cat.id ? " active" : "";
-            return `<button class="filter-tab${active}" type="button" role="tab" aria-selected="${state.category === cat.id}" data-cat="${escapeHtml(cat.id)}">${escapeHtml(cat.name_zh)}</button>`;
-          })
-          .join("");
-
-        els.filterTabs.querySelectorAll(".filter-tab").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.category = btn.dataset.cat;
-            renderFilters();
-            renderGallery();
-          });
-        });
-      }
-
-      function getFilteredStyles() {
-        const q = state.query.trim().toLowerCase();
-        return state.data.styles.filter((s) => {
-          const matchCat = state.category === "all" || s.category === state.category;
-          if (!matchCat) return false;
-          if (!q) return true;
-          const haystack = [
-            s.id,
-            s.name_zh,
-            s.name_en,
-            s.category,
-            state.data.categories.find((cat) => cat.id === s.category)?.name_en,
-            s.category_zh,
-            s.tagline,
-            s.tone,
-            String(s.music.bpm),
-            s.music.genre,
-            ...(s.use_cases || []),
-          ]
-            .join(" ")
-            .toLowerCase();
-          return haystack.includes(q);
-        });
-      }
-
-      function renderGallery() {
-        const list = getFilteredStyles();
-        els.galleryGrid.dataset.category = state.category;
-        if (!list.length) {
-          els.galleryGrid.innerHTML = `
-            <div class="empty-state">
-              <p>没有找到匹配的风格配方，试试清空搜索词或切换全部分类。</p>
-            </div>`;
-          return;
-        }
-
-        els.galleryGrid.innerHTML = list
-          .map((s) => {
-            const swatches = s.palette
-              .slice(0, 5)
-              .map((p) => `<span class="swatch-dot" style="background:${escapeHtml(p.hex)}" title="${escapeHtml(p.role)} ${escapeHtml(p.hex)}"></span>`)
-              .join("");
-
-            const demoBadge = s.demo
-              ? `<span class="demo-pill"><span class="demo-pill-dot"></span>${s.demo.featured ? "电影大片" : "实拍样片"}</span>`
-              : "";
-
-            return `
-              <article class="style-card" tabindex="0" role="button" aria-label="查看 ${escapeHtml(s.name_zh)} 风格详情" data-id="${escapeHtml(s.id)}">
-                <div class="stage-wrap">
-                  ${renderMiniStage(s.id)}
-                  ${demoBadge}
-                </div>
-                <div class="card-body">
-                  <div class="card-head">
-                    <div class="card-title-group">
-                      <h3 class="card-title">${escapeHtml(s.name_zh)}</h3>
-                      <span class="card-en">${escapeHtml(s.name_en)}</span>
-                    </div>
-                  </div>
-                  <p class="card-tagline">${escapeHtml(s.tagline)}</p>
-                  <div class="card-footer">
-                    <div class="swatches-mini" aria-label="色板预览">${swatches}</div>
-                    <div class="card-meta-right">
-                      <span class="bpm-tag">${escapeHtml(s.music.bpm)} BPM</span>
-                      <span class="inspect-hint">查看配方 →</span>
-                    </div>
-                  </div>
-                </div>
-              </article>`;
-          })
-          .join("");
-
-        els.galleryGrid.querySelectorAll(".style-card").forEach((card) => {
-          const open = () => openDrawer(card.dataset.id);
-          card.addEventListener("click", open);
-          card.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              open();
-            }
-          });
-        });
-      }
-
-      function renderShowcase() {
-        const demoStyles = state.data.styles.filter((s) => s.demo);
-        const featuredDemo = demoStyles.find((s) => s.demo && s.demo.featured && !s.demo.featured_duplicate);
-        const gridDemos = demoStyles.filter((s) => s.demo && !s.demo.featured);
-
-        if (featuredDemo) {
-          const secondaryBtn = featuredDemo.demo.secondary_style_id
-            ? `<button class="btn-pill" type="button" data-open-style="${escapeHtml(featuredDemo.demo.secondary_style_id)}">${escapeHtml(featuredDemo.demo.secondary_button_label || "查看关联配方")}</button>`
-            : "";
-          els.showcaseFeatured.innerHTML = `
-            <div class="showcase-featured-card">
-              <div class="video-frame">
-                <video controls playsinline preload="metadata" poster="${escapeHtml(featuredDemo.demo.poster)}?v=${escapeHtml(state.data.version)}">
-                  <source src="${escapeHtml(featuredDemo.demo.video)}?v=${escapeHtml(state.data.version)}" type="video/mp4" />
-                  你的浏览器暂不支持 HTML5 视频播放。
-                </video>
-              </div>
-              <div class="showcase-featured-info">
-                <div class="showcase-featured-copy">
-                  <div class="featured-badge"><span class="demo-pill-dot"></span>${escapeHtml(featuredDemo.demo.badge || "v2.0.0 旗舰电影大片")}</div>
-                  <h3>${escapeHtml(featuredDemo.demo.title)}</h3>
-                  <p>${escapeHtml(featuredDemo.demo.subtitle)} · ${escapeHtml(featuredDemo.demo.duration)}</p>
-                </div>
-                <div class="showcase-actions">
-                  <button class="btn-pill" type="button" data-open-style="${escapeHtml(featuredDemo.id)}">${escapeHtml(featuredDemo.demo.button_label || `查看 ${featuredDemo.name_zh} 配方`)}</button>
-                  ${secondaryBtn}
-                </div>
-              </div>
-            </div>`;
-        } else {
-          els.showcaseFeatured.innerHTML = "";
-        }
-
-        els.showcaseGrid.innerHTML = gridDemos
-          .map((s) => `
-            <div class="showcase-card">
-              <div class="video-frame">
-                <video controls playsinline preload="metadata" poster="${escapeHtml(s.demo.poster)}?v=${escapeHtml(state.data.version)}">
-                  <source src="${escapeHtml(s.demo.video)}?v=${escapeHtml(state.data.version)}" type="video/mp4" />
-                  你的浏览器暂不支持 HTML5 视频播放。
-                </video>
-              </div>
-              <div class="showcase-info">
-                <div>
-                  <h3>${escapeHtml(s.demo.title)}</h3>
-                  <p>${escapeHtml(s.demo.subtitle)} · ${escapeHtml(s.demo.duration)}</p>
-                </div>
-                <button class="btn-pill" type="button" data-open-style="${escapeHtml(s.id)}">${escapeHtml(s.demo.button_label || `查看 ${s.name_zh} 配方`)}</button>
-              </div>
-            </div>`)
-          .join("");
-
-        [els.showcaseFeatured, els.showcaseGrid].forEach((container) => {
-          container.querySelectorAll("[data-open-style]").forEach((btn) => {
-            btn.addEventListener("click", () => openDrawer(btn.dataset.openStyle));
-          });
-        });
-      }
-
-      function openDrawer(styleId) {
-        const s = state.data.styles.find((item) => item.id === styleId);
-        if (!s) return;
-        state.activeStyle = s;
-        els.drawerStyleId.textContent = `styles/${s.id}.json`;
-
-        const mediaBlock = s.demo
-          ? `
-            <div class="drawer-section">
-              <h3>实拍成片样片 <span class="drawer-hint">${escapeHtml(s.demo.duration)} · 1080p 60fps</span></h3>
-              <div class="drawer-video-box">
-                <video controls playsinline preload="metadata" poster="${escapeHtml(s.demo.poster)}?v=${escapeHtml(state.data.version)}">
-                  <source src="${escapeHtml(s.demo.video)}?v=${escapeHtml(state.data.version)}" type="video/mp4" />
-                </video>
-              </div>
-            </div>`
-          : `
-            <div class="drawer-stage">
-              ${renderMiniStage(s.id, "drawer")}
-            </div>`;
-
-        const paletteHtml = s.palette
-          .map(
-            (p) => `
-            <button class="swatch-card" type="button" data-copy-hex="${escapeHtml(p.hex)}">
-              <span class="swatch-chip" style="background:${escapeHtml(p.hex)}"></span>
-              <span class="swatch-info">
-                <span class="swatch-hex">${escapeHtml(p.hex)}</span>
-                <span class="swatch-role">${escapeHtml(p.role)}</span>
-              </span>
-            </button>`
-          )
-          .join("");
-
-        const storyboardHtml = s.storyboard
-          .map(
-            (act) => `
-            <div class="act-item">
-              <div class="act-time">${escapeHtml(act.act)}<br/>${escapeHtml(act.time)}</div>
-              <div class="act-body">
-                <strong>${escapeHtml(act.title)}</strong>
-                <p>${escapeHtml(act.goal)}</p>
-              </div>
-            </div>`
-          )
-          .join("");
-
-        const useCasesHtml = s.use_cases.map((u) => `<li>${escapeHtml(u)}</li>`).join("");
-        const movesHtml = s.motion.signature_moves.map((m) => `<li>${escapeHtml(m)}</li>`).join("");
-        const redlinesHtml = s.motion.anti_jank_rules.map((r) => `<li>${escapeHtml(r)}</li>`).join("");
-
-        els.drawerContent.innerHTML = `
-          ${mediaBlock}
-
-          <div class="drawer-title-block">
-            <h2 id="drawerTitle">${escapeHtml(s.name_zh)} · ${escapeHtml(s.name_en)}</h2>
-            <p class="drawer-subtitle">${escapeHtml(s.category_zh)} · ${escapeHtml(s.tagline)}</p>
-            <div class="drawer-tone"><strong>核心调性：</strong>${escapeHtml(s.tone)}</div>
-          </div>
-
-          <div class="drawer-section">
-            <h3>精准色板 <span class="drawer-hint">点击任意色块复制 Hex</span></h3>
-            <div class="palette-grid">${paletteHtml}</div>
-          </div>
-
-          <div class="drawer-section">
-            <h3>5 幕分镜结构 <span class="drawer-hint">推荐总时长 19–20s</span></h3>
-            <div class="storyboard-list">${storyboardHtml}</div>
-          </div>
-
-          <div class="drawer-section">
-            <h3>配乐与节拍 Prompt</h3>
-            <div class="prompt-meta">
-              <span class="music-pill">${escapeHtml(s.music.bpm)} BPM · ${escapeHtml(s.music.genre)}</span>
-              <button class="copy-mini-btn" type="button" id="copyMusicBtn">复制 Music Prompt</button>
-            </div>
-            <div class="prompt-box">${escapeHtml(s.music.prompt)}</div>
-          </div>
-
-          <div class="drawer-section">
-            <h3>字体与 60fps 动效参数</h3>
-            <div class="spec-grid">
-              <div class="spec-box">
-                <span class="spec-label">主缓动曲线</span>
-                <span class="spec-value">${escapeHtml(s.motion.easing_primary)}</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-label">标准时长 &amp; 错峰</span>
-                <span class="spec-value">${escapeHtml(s.motion.duration_range)} · ${escapeHtml(s.motion.stagger)}</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-label">标题字体</span>
-                <span class="spec-value" style="font-family:var(--font-sans);">${escapeHtml(s.typography.display)}</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-label">正文字体</span>
-                <span class="spec-value" style="font-family:var(--font-sans);">${escapeHtml(s.typography.body)}</span>
-              </div>
-            </div>
-            <ul class="bullet-list" style="margin-bottom:10px;">${movesHtml}</ul>
-            <ul class="bullet-list">${redlinesHtml}</ul>
-          </div>
-
-          <div class="drawer-section">
-            <h3>适用产品与场景</h3>
-            <ul class="bullet-list">${useCasesHtml}</ul>
-          </div>
-
-          <div class="drawer-section">
-            <h3>Agent 下单口令模板</h3>
-            <div class="order-box">${escapeHtml(s.order_prompt)}</div>
-          </div>
-        `;
-
-        els.drawerContent.scrollTop = 0;
-
-        els.drawerContent.querySelectorAll("[data-copy-hex]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const hex = btn.dataset.copyHex;
-            copyText(hex, `已复制色值 ${hex}`);
-          });
-        });
-
-        const copyMusicBtn = document.getElementById("copyMusicBtn");
-        if (copyMusicBtn) {
-          copyMusicBtn.addEventListener("click", () => {
-            copyText(s.music.prompt, "已复制英文 Music Prompt");
-          });
-        }
-
-        els.drawerBackdrop.classList.add("open");
-        els.detailDrawer.classList.add("open");
-        els.drawerBackdrop.setAttribute("aria-hidden", "false");
-        els.detailDrawer.setAttribute("aria-hidden", "false");
-        document.body.classList.add("drawer-open");
-      }
-
-      function closeDrawer() {
-        els.detailDrawer.querySelectorAll("video").forEach((v) => v.pause());
-        els.drawerBackdrop.classList.remove("open");
-        els.detailDrawer.classList.remove("open");
-        els.drawerBackdrop.setAttribute("aria-hidden", "true");
-        els.detailDrawer.setAttribute("aria-hidden", "true");
-        document.body.classList.remove("drawer-open");
-        state.activeStyle = null;
-      }
-
-      function bindEvents() {
-        els.searchInput.addEventListener("input", (e) => {
-          state.query = e.target.value;
-          els.searchClear.classList.toggle("visible", state.query.length > 0);
-          renderGallery();
-        });
-
-        els.searchClear.addEventListener("click", () => {
-          state.query = "";
-          els.searchInput.value = "";
-          els.searchClear.classList.remove("visible");
-          renderGallery();
-          els.searchInput.focus();
-        });
-
-        els.drawerCloseBtn.addEventListener("click", closeDrawer);
-        els.drawerBackdrop.addEventListener("click", closeDrawer);
-
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape" && state.activeStyle) {
-            closeDrawer();
-          }
-        });
-
-        els.copyOrderBtn.addEventListener("click", () => {
-          if (!state.activeStyle) return;
-          copyText(state.activeStyle.order_prompt, `已复制「${state.activeStyle.name_zh}」制作口令`);
-        });
-
-        els.copyIdBtn.addEventListener("click", () => {
-          if (!state.activeStyle) return;
-          copyText(state.activeStyle.id, `已复制 style_id: ${state.activeStyle.id}`);
-        });
-
-        els.copySkillBtn.addEventListener("click", () => {
-          const cmd = "git clone https://github.com/CarGod/promo-style-library.git ~/.agents/skills/promo-style-library";
-          copyText(cmd, "已复制 Agent Skill 安装命令");
-        });
-      }
-
-      async function init() {
-        if (window.PROMO_STYLE_LIBRARY) {
-          state.data = window.PROMO_STYLE_LIBRARY;
-        } else {
-          const res = await fetch("./styles/styles.json");
-          state.data = await res.json();
-        }
-        renderFilters();
-        renderGallery();
-        renderShowcase();
-        bindEvents();
-      }
-
-      init().catch((err) => {
-        els.galleryGrid.innerHTML = `<div class="empty-state"><p>加载风格库失败：${escapeHtml(err.message)}</p></div>`;
-      });
-    })();
-  </script>
+  <script src="./assets/promo-site.js?v=2.1.0"></script>
 </body>
 </html>
